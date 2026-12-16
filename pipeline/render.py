@@ -272,21 +272,22 @@ def build(ep_dir: Path):
     tmp.mkdir(parents=True, exist_ok=True)
     random.seed(ep.get("title", ""))
     visual = ep.get("visual", "stock")
-    style_prompt = ""
-    if visual == "images":
-        sys.path.insert(0, str(Path(__file__).parent))
-        from images import STYLES
-        style_prompt = STYLES.get(ep.get("style", "flat"), ep.get("style", ""))
 
     shots, audio_parts, timeline, overlays, scene_times = [], [], [], [], []
     t = 0.0
     gap = tmp / "gap.wav"
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono", "-t", str(SCENE_GAP), str(gap)])
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(SCENE_GAP), str(gap)])
 
     for i, sc in enumerate(ep["scenes"]):
         print(f"Szene {i + 1}/{len(ep['scenes'])}: {sc['search']}", flush=True)
-        wav = tmp / f"s{i:03d}.wav"
-        tts(sc["text"], wav)
+        raw = tmp / f"s{i:03d}_raw.wav"
+        cached = work / "audio" / f"s{i:03d}.wav"
+        if cached.exists():
+            shutil.copy(cached, raw)
+        else:
+            tts(sc["text"], raw)
+        wav = tmp / f"s{i:03d}.wav"   # einheitlich 44,1 kHz mono, damit das Zusammenfuegen sauber ist
+        run(["ffmpeg", "-y", "-i", str(raw), "-ar", "44100", "-ac", "1", str(wav)])
         secs = duration(wav) + SCENE_GAP
         audio_parts += [wav, gap]
         timeline.append((t, secs - SCENE_GAP, sc["text"]))
@@ -296,16 +297,16 @@ def build(ep_dir: Path):
 
         if visual == "images":
             # gezeichneter Stil: 1 Bild pro ~5 s, animiert
-            n = max(1, int(secs // MAX_SHOT_IMG) + (1 if secs % MAX_SHOT_IMG > 2.0 else 0))
+            imgs = sorted((work / "images").glob(f"img_{i:03d}_*.jpg"))
+            if not imgs:
+                if not DRY:
+                    raise RuntimeError(f"Keine Bilder fuer Szene {i + 1} (gen_images.py vorher laufen lassen)")
+                img = tmp / f"img_{i:03d}_00.jpg"
+                run(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc2=size=768x432", "-frames:v", "1", str(img)])
+                imgs = [img]
+            n = len(imgs)
             per = secs / n
-            prompts = sc.get("images") or [sc.get("image") or sc["search"]]
-            for k in range(n):
-                img = tmp / f"img_{i:03d}_{k:02d}.jpg"
-                if DRY:
-                    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc2=size=768x432", "-frames:v", "1", str(img)])
-                else:
-                    from images import generate
-                    generate(prompts[k % len(prompts)], img, seed=1000 + i * 10 + k, style=style_prompt)
+            for k, img in enumerate(imgs):
                 out = tmp / f"shot_{i:03d}_{k:02d}.mp4"
                 make_image_shot(img, per, out, fx=sc.get("fx"), variant=i + k)
                 shots.append(out)

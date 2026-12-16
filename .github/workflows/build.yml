@@ -1,75 +1,200 @@
 name: Video bauen und hochladen
 
+# Ablauf: 1) naechste Episode finden  2) Stimme + Bilder parallel erzeugen (Bilder auf 6 Rechnern)
+#         3) zusammenschneiden, Shorts, privat hochladen  4) falls noch Episoden offen: neu starten
 on:
   push:
     paths: ["episodes/**/episode.json"]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "Vorschau: Ordner unter previews/ (leer = naechste Episode)"
+        required: false
+        default: ""
+      style:
+        description: "Vorschau: Bildstil (flat, graphic_novel, clay, anime)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: build-videos
+  group: build-${{ inputs.preview != '' && format('{0}-{1}', inputs.preview, inputs.style) || 'videos' }}
   cancel-in-progress: false
 
 jobs:
-  build:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      dir: ${{ steps.find.outputs.dir }}
+      images: ${{ steps.find.outputs.images }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: find
+        run: |
+          if [ -n "${{ inputs.preview }}" ]; then
+            d="previews/${{ inputs.preview }}-${{ inputs.style }}"
+            mkdir -p "$d"
+            python3 - "previews/${{ inputs.preview }}/episode.json" "$d/episode.json" "${{ inputs.style }}" <<'PY'
+          import json, sys
+          e = json.load(open(sys.argv[1], encoding="utf-8"))
+          if sys.argv[3]:
+              e["style"] = sys.argv[3]
+              e["title"] = e["title"] + " (" + sys.argv[3] + ")"
+          json.dump(e, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+          else
+            d=""
+            for x in episodes/*/; do
+              x="${x%/}"
+              case "$(basename "$x")" in _*) continue;; esac
+              [ -f "$x/episode.json" ] && [ ! -f "$x/uploaded.json" ] && { d="$x"; break; }
+            done
+          fi
+          echo "dir=$d" >> "$GITHUB_OUTPUT"
+          img=no
+          [ -n "$d" ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('$d/episode.json')).get('visual')=='images' else 1)" && img=yes
+          echo "images=$img" >> "$GITHUB_OUTPUT"
+          echo "Episode: ${d:-keine offen}, Bilder: $img"
+      - uses: actions/upload-artifact@v4
+        if: steps.find.outputs.dir != ''
+        with:
+          name: episode
+          path: ${{ steps.find.outputs.dir }}/episode.json
+
+  voice:
+    needs: prepare
+    if: needs.prepare.outputs.dir != ''
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main   # immer den neuesten Stand (verhindert doppelte Uploads)
-
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Werkzeuge installieren (ffmpeg, Chatterbox-Stimme)
+      - uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: ${{ needs.prepare.outputs.dir }}
+      - name: Stimme installieren
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q requests
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts diffusers transformers accelerate safetensors
-
-      - name: Stimmvorlage entschluesseln
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+      - name: Sprechen
         env:
           VOICE_KEY: ${{ secrets.VOICE_KEY }}
-        run: openssl enc -d -aes-256-cbc -pbkdf2 -in voice/reference.wav.enc -out voice/reference.wav -pass "pass:$VOICE_KEY"
+          TTS_ENGINE: chatterbox
+          VOICE_REF: voice/reference.wav
+          VOICE_EXAGGERATION: "0.85"
+          VOICE_CFG: "0.3"
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/reference.wav.enc -out voice/reference.wav -pass "pass:$VOICE_KEY"
+          python pipeline/gen_voice.py "${{ needs.prepare.outputs.dir }}"
+          rm -f voice/reference.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio
+          path: ${{ needs.prepare.outputs.dir }}/build/audio/
 
-      - name: Neue Episoden bauen und privat hochladen
+  images:
+    needs: prepare
+    if: needs.prepare.outputs.images == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: ${{ needs.prepare.outputs.dir }}
+      - name: Bildmodell installieren
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch diffusers transformers accelerate safetensors pillow
+      - name: Bilder erzeugen
+        run: python pipeline/gen_images.py "${{ needs.prepare.outputs.dir }}" ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images-${{ matrix.part }}
+          path: ${{ needs.prepare.outputs.dir }}/build/images/
+
+  assemble:
+    needs: [prepare, voice, images]
+    if: always() && needs.prepare.outputs.dir != '' && needs.voice.result == 'success' && (needs.images.result == 'success' || needs.images.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: ${{ needs.prepare.outputs.dir }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: audio
+          path: ${{ needs.prepare.outputs.dir }}/build/audio
+      - uses: actions/download-artifact@v4
+        if: needs.prepare.outputs.images == 'yes'
+        with:
+          pattern: images-*
+          merge-multiple: true
+          path: ${{ needs.prepare.outputs.dir }}/build/images
+      - name: Schneiden, Shorts, privat hochladen
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          TTS_ENGINE: chatterbox
-          VOICE_REF: voice/reference.wav
-          VOICE_EXAGGERATION: "0.85"
-          VOICE_CFG: "0.3"
         run: |
-          for d in episodes/*/; do
-            case "$(basename "$d")" in _*) continue;; esac   # _beispiel usw. ueberspringen
-            [ -f "$d/episode.json" ] || continue
-            [ -f "$d/uploaded.json" ] && continue
-            echo "=== $d ==="
-            python pipeline/render.py "$d"
-            python pipeline/shorts.py "$d"
-            python pipeline/upload.py "$d"
-            git config user.name "yt-pipeline-bot"
-            git config user.email "bot@users.noreply.github.com"
-            cp "$d/build/thumbnail.jpg" "$d/thumbnail.jpg" 2>/dev/null || true
-            git add "$d/uploaded.json" "$d/thumbnail.jpg"
-            git commit -m "Hochgeladen: $d"
-            git pull --rebase -q && git push -q
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q requests
+          d="${{ needs.prepare.outputs.dir }}"
+          python pipeline/render.py "$d"
+          python pipeline/shorts.py "$d"
+          python pipeline/upload.py "$d"
+          cp "$d/build/thumbnail.jpg" "$d/thumbnail.jpg" 2>/dev/null || true
+          git config user.name "yt-pipeline-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "$d/episode.json" "$d/uploaded.json" "$d/thumbnail.jpg"
+          git commit -m "Hochgeladen: $d"
+          git pull --rebase -q && git push -q
+      - name: Weitere offene Episoden? Dann neu starten
+        if: inputs.preview == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q
+          for x in episodes/*/; do
+            x="${x%/}"
+            case "$(basename "$x")" in _*) continue;; esac
+            if [ -f "$x/episode.json" ] && [ ! -f "$x/uploaded.json" ]; then
+              gh workflow run build.yml --ref main; break
+            fi
           done
-
-      - name: Fertiges Video zum Download bereitstellen (falls Upload fehlschlaegt)
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: videos
-          path: episodes/*/build/
+          name: fertiges-video
+          path: ${{ needs.prepare.outputs.dir }}/build/*.mp4
           retention-days: 7
           if-no-files-found: ignore
