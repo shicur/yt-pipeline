@@ -153,7 +153,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{FONT_NAME},100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
-Style: Hook,{FONT_NAME},66,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,18,0,8,70,70,210,1
+Style: Hook,{FONT_NAME},66,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,18,0,8,70,70,270,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -189,15 +189,30 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 # ---------------- Schritt 3: Clips schneiden ----------------
 def cut_one(src, tr, c, n, d):
     import cv2
-    start, end = float(c["start"]), float(c["end"])
+    # "parts": mehrere Stuecke hintereinander, z. B. die staerkste Zeile als Teaser vorne
+    parts = [(float(a), float(b)) for a, b in c.get("parts") or [(c["start"], c["end"])]]
     w, h, fps, _ = probe(src)
     crop_w = int(h * 9 / 16) // 2 * 2
     tmp = d / "build" / f"tmp_{n}"
     tmp.mkdir(parents=True, exist_ok=True)
     seg = tmp / "seg.mp4"
-    run(["ffmpeg", "-y", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{end - start:.3f}",
-         "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
-         "-c:a", "aac", "-b:a", "192k", str(seg)])
+    pieces, words, off = [], [], 0.0
+    for k, (a, b) in enumerate(parts):
+        pc = tmp / f"part_{k}.mp4"
+        run(["ffmpeg", "-y", "-ss", f"{a:.3f}", "-i", str(src), "-t", f"{b - a:.3f}",
+             "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", str(pc)])
+        pieces.append(pc)
+        words += [{"w": x["w"], "s": x["s"] - a + off, "e": min(x["e"], b) - a + off} for x in words_in(tr, a, b)]
+        off += b - a
+    if len(pieces) == 1:
+        pieces[0].rename(seg)
+    else:
+        inp = sum((["-i", str(pc)] for pc in pieces), [])
+        fc = "".join(f"[{k}:v][{k}:a]" for k in range(len(pieces))) + f"concat=n={len(pieces)}:v=1:a=1[v][a]"
+        run(["ffmpeg", "-y", *inp, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "aac", "-b:a", "192k", str(seg)])
+    start, end = 0.0, off
     track = None if c.get("layout") == "blur" or crop_w >= w else smooth_track(
         face_track(seg, 0, end - start, w, h), w, crop_w)
     video = tmp / "video.mp4"
@@ -235,7 +250,7 @@ def cut_one(src, tr, c, n, d):
              "[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p",
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(video)])
     ass = tmp / "subs.ass"
-    write_ass(words_in(tr, start, end), start, end, c.get("hook", ""), ass)
+    write_ass(words, start, end, c.get("hook", ""), ass)
     out = d / "build" / f"clip_{n}.mp4"
     run(["ffmpeg", "-y", "-i", str(video), "-i", str(seg), "-map", "0:v", "-map", "1:a",
          "-vf", f"subtitles='{ass}':fontsdir='{FONT_FILE.parent}'",

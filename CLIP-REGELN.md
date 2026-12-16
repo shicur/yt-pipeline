@@ -1,0 +1,74 @@
+# Clip-Regeln (Momente aussuchen, Hook, Text, Hashtags, Posting)
+
+Gilt für jeden Clip-Auftrag unter `clips/`. Stand 16.12.2026, aus Recherche zu Clipping-Guides
+(Quellen unten; das meiste sind Erfahrungswerte von Tool-Anbietern, keine offiziellen Plattform-Zahlen).
+Neue Erkenntnisse aus echten Zahlen (Aufrufe, Haltequote) gehen vor und werden hier nachgetragen.
+
+## 1. Momente finden und bewerten
+Mitschrift komplett lesen. Kandidaten markieren, dann jeden mit 0–2 Punkten in 5 Tests bewerten:
+
+| Test | 2 Punkte, wenn … |
+|---|---|
+| **Steht für sich** (wichtigster Test) | jemand, der das Video nie gesehen hat, sofort versteht, worum es geht |
+| **Erster Satz** | in den ersten 3 Sekunden eine Behauptung, Zahl oder Frage kommt, die zum Stoppen bringt |
+| **Gefühl/Reibung** | man zustimmt, widerspricht, lacht oder zusammenzuckt |
+| **Auflösung** | es mit einem fertigen Gedanken endet: Pointe, Antwort, Story-Ende. Nie mitten im Satz |
+| **Länge** | die ganze Idee in 20–60 Sekunden passt |
+
+**8–10 Punkte posten, 6–7 nur wenn sonst nichts da ist, darunter weglassen.**
+
+Was am besten läuft: steile Thesen und Widerspruch, lustige oder peinliche Momente, überraschende
+Zahlen und Fakten, Geschichten mit Ende, starke Reaktionen. Aus einer Stunde Material sind 5–15
+Kandidaten normal, etwa die Hälfte übersteht die Bewertung.
+
+Tabu: Füllwörter-Einstiege („Also, ja, ich…“), Momente, die Vorwissen brauchen, Enden mitten im Satz,
+Stellen, die den Sprecher bloßstellen oder aus dem Zusammenhang verdrehen.
+
+## 2. Einstieg (die ersten 3 Sekunden)
+- Clip dort anfangen lassen, wo der starke Satz beginnt, nicht davor.
+- Kommt die stärkste Zeile erst später: als **Teaser nach vorne** ziehen (`parts`, siehe unten),
+  1–3 Sekunden, dann der Clip von Anfang an.
+- **Hook-Zeile** oben (läuft die ersten 4,5 s): max. ca. 6 Wörter, macht neugierig, verrät die Auflösung nicht.
+  Muster: Behauptung („Er hat alles verkauft“), Frage („Warum macht das keiner?“), Zahl („3 Jahre derselbe Fehler“),
+  Konflikt („Er widerspricht dem Gast komplett“). Keine Clickbait-Lügen: die Hook muss im Clip eingelöst werden.
+
+## 3. Länge
+TikTok und YouTube Shorts 30–60 s, Instagram Reels 15–45 s. Ein Clip mit 30–45 s passt überall.
+Kampagnen-Vorgaben (Mindest-/Höchstlänge) gehen immer vor.
+
+## 4. Text und Hashtags
+- Beschreibung: 1 Satz, der neugierig macht oder eine Frage an die Zuschauer stellt (Kommentare!).
+  Suchbegriffe einbauen, nach denen Leute suchen würden (Name des Creators, Thema).
+- **3–5 Hashtags**: 1 großer (Themenfeld), 2 mittlere, 1–2 kleine/spezielle (Creator, Format).
+  Nicht `#fyp`/`#viral`/`#foryou`: bringt nach allen Guides nichts.
+- YouTube Shorts: Hashtags wichtig sind hier v. a. Titel-Stichwörter; 2–3 Hashtags reichen.
+- **Pflicht-Hashtags, Erwähnungen und Links der Kampagne immer übernehmen**, sonst wird nicht bezahlt.
+
+## 5. Originalität
+- Auf einer Plattform nie denselben Clip zweimal. Pro Konto eigene Momente.
+- TikTok nimmt laut eigenen Regeln „unoriginal or reused material without anything new“ aus der Für-dich-Seite;
+  Instagram empfiehlt bei Dopplungen nur das Original. Rahmen, Filter, Tempo-Änderungen machen nichts original;
+  eigene Auswahl, eigener Schnitt, Hook und Untertitel sind der Mehrwert.
+
+## 6. Posten
+- Erste Woche nach dem Aufwärmen: **1 Clip pro Tag und Plattform**, danach **2–3 pro Tag**, über den Tag verteilt.
+  Mehr bringt laut Anbieter-Daten deutlich weniger Aufrufe pro Clip.
+- Immer dasselbe Handy, kein VPN, Profil vollständig (Bild, Name, Bio passend zur Nische).
+- YouTube-Kanal hat ein Upload-Tageslimit: lieber verteilen als bündeln.
+
+## clips.json (Format)
+```json
+{"credit": "Original: @creator (Link)",
+ "clips": [{"start": 812.4, "end": 851.0,
+            "parts": [[848.2, 850.9], [812.4, 851.0]],
+            "hook": "Er hat ALLES verkauft",
+            "title": "…", "caption": "…", "hashtags": ["#…"],
+            "score": 9, "warum": "steile These + Auflösung am Ende"}]}
+```
+`parts` ist optional (Teaser vorne). `score`/`warum` dienen der Nachvollziehbarkeit.
+
+## Quellen
+- Videotto, How to Find the Most Viral Clips in a Podcast: https://www.videotto.com/blog/how-to-find-the-most-viral-clips-in-a-podcast
+- Klap, Account Warm-Up 2026: https://klap.app/blog/account-warm-up
+- Clyper, Multiple Clip Accounts: https://www.clyper.io/guides/how-to-run-multiple-clip-accounts
+- ShortSync, Hashtag Strategy 2026: https://www.shortsync.app/guides/hashtag-strategy-short-form-video
