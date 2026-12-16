@@ -10,7 +10,6 @@ Das Video landet **privat** auf YouTube. Du schaust es in der YouTube-App an und
 
 ## Offen
 
-- [ ] Die Geisterbahnhöfe von Berlin: U-Bahnhöfe, die 28 Jahre lang niemand betreten durfte (Züge fuhren durch, Grenzsoldaten auf dem Bahnsteig)
 - [ ] Der Big Bang von Helgoland: Wie die Briten 1947 versuchten, eine ganze Insel zu sprengen (größte nicht-nukleare Explosion, warum Helgoland heute noch existiert)
 - [ ] Kaspar Hauser: Das Kind, das aus dem Nichts kam (Rätsel von Nürnberg 1828, Prinzen-Theorie, was neue DNA-Analysen zeigen)
 
@@ -33,3 +32,4 @@ Das Video landet **privat** auf YouTube. Du schaust es in der YouTube-App an und
 ## Erledigt
 
 - [x] Warum ist der Himmel blau? (Test) → episodes/2026-12-16-test
+- [x] Die Geisterbahnhöfe von Berlin: U-Bahnhöfe, die 28 Jahre lang niemand betreten durfte (Züge fuhren durch, Grenzsoldaten auf dem Bahnsteig) → episodes/2026-12-16-geisterbahnhoefe-berlin
