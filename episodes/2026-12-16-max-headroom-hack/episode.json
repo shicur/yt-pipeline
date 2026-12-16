@@ -1,0 +1,360 @@
+{
+  "title": "Er hackte 2 TV-Sender und wurde nie gefasst",
+  "thumbnail_text": "Bis heute anonym",
+  "description": "1987 kapert ein Mann mit Max-Headroom-Maske zwei Fernsehsender in Chicago – und wird nie gefunden.\n\nWie man ein TV-Signal kapert, ohne ein Gebäude zu betreten, warum Max Headroom selbst gar nicht aus dem Computer kam und warum der berühmteste ungelöste TV-Hack vielleicht gar nicht so genial war. Plus: der Hacker Captain Midnight, der wegen eines Münztelefons aufflog.\n\nWer war es deiner Meinung nach?\n\nQuellen:\nWikipedia, Max Headroom signal hijacking: https://en.wikipedia.org/wiki/Max_Headroom_signal_hijacking\nVice, The Max Headroom Hacker (Chris Knittel, 2013): https://www.vice.com/en/article/headroom-hacker\nWTTW News, 30 Years Later: https://news.wttw.com/2017/11/21/30-years-later-notorious-max-headroom-incident-remains-mystery\nWikipedia, Captain Midnight: https://en.wikipedia.org/wiki/Captain_Midnight_broadcast_signal_intrusion\n\n#maxheadroom #ungelöst #hacker #mystery #fernsehen",
+  "tags": [
+    "max headroom",
+    "max headroom incident",
+    "max headroom zwischenfall",
+    "tv hack 1987",
+    "ungelöste fälle",
+    "ungelöste rätsel",
+    "fernsehsender gehackt",
+    "signal hijacking",
+    "captain midnight",
+    "hacker nie gefasst",
+    "lost media",
+    "creepy tv",
+    "cutsignal"
+  ],
+  "category_id": 27,
+  "ambience": "none",
+  "scenes": [
+    {
+      "text": "Am zweiundzwanzigsten November neunzehnhundertsiebenundachtzig laufen in Chicago gerade Sportnachrichten. Plötzlich ist das Bild weg, und da sitzt ein Typ mit Gummimaske und Sonnenbrille.",
+      "image": "1980s living room, old CRT television glowing in the dark, on screen a grinning man in a rubber mask and sunglasses, family silhouettes on a couch",
+      "overlay": "22.11.1987",
+      "fx": "glitch"
+    },
+    {
+      "text": "Kein Ton, nur ein lautes Brummen. Er wackelt hin und her, hinter ihm dreht sich eine Wand aus Wellblech.",
+      "image": "close up of a CRT screen showing a masked figure with sunglasses swaying in front of rotating corrugated metal panel, scan lines, static noise",
+      "fx": "glitch"
+    },
+    {
+      "text": "Zwei Stunden später passiert es noch mal, bei einem anderen Sender. Diesmal mit Ton, und diesmal anderthalb Minuten lang.",
+      "image": "second vintage television in a different apartment at night, clock on the wall showing late evening, screen with static interference"
+    },
+    {
+      "text": "Wer das war, weiß bis heute niemand. Kein Geständnis, keine Festnahme, nichts.",
+      "image": "empty police evidence board with a blank silhouette in the center, string and pins, dim office light",
+      "overlay": "nie gefasst",
+      "fx": "dark"
+    },
+    {
+      "text": "Und die eigentliche Frage ist nicht nur, wer es war. Sondern wie man zwei Fernsehsender kapert, ohne je ein Gebäude zu betreten.",
+      "image": "night skyline of a big american city with two tall skyscrapers topped with antennas, faint invisible radio waves drawn as light lines"
+    },
+    {
+      "text": "Die Antwort ist überraschend simpel. Und warum er damit durchkam, ist fast noch absurder. Dazu später mehr.",
+      "image": "silhouette of a person on a rooftop at night next to a small satellite dish, city lights below"
+    },
+    {
+      "text": "Erst mal zu der Figur, die er spielte. Die Maske sollte Max Headroom darstellen, in den Achtzigern ein riesiger Popstar.",
+      "image": "retro 1980s poster wall in a teenager bedroom, glowing neon colors, a stylized blond man with slick hair and sunglasses on a TV screen, no text"
+    },
+    {
+      "text": "Max war angeblich der erste Fernsehmoderator aus dem Computer. Kantiges Gesicht, glänzende Haut, eine Stimme, die ständig hängen blieb wie eine kaputte Platte.",
+      "image": "stylized digital-looking blond man with angular shiny face and sunglasses inside a television, colorful rotating geometric lines behind him"
+    },
+    {
+      "text": "Er moderierte Musiksendungen, hatte eine eigene Talkshow und machte Werbung für Coca-Cola. Sein Spruch: Catch the wave.",
+      "image": "1980s TV commercial set, a soda can on a pedestal under studio lights, retro neon colors"
+    },
+    {
+      "text": "Jetzt kommt der erste Witz an der Sache. Max Headroom kam gar nicht aus dem Computer.",
+      "image": "a computer monitor from the 1980s with a question mark made of light reflected in it, dark studio",
+      "fx": "distort"
+    },
+    {
+      "text": "Das war ein Schauspieler namens Matt Frewer, in Latex, Kontaktlinsen und einem Anzug aus Plastik. Viereinhalb Stunden saß er dafür jedes Mal in der Maske.",
+      "image": "makeup artist applying latex prosthetics to an actor's face in a mirror lit by bulbs, brushes and foam pieces on the table, no recognizable face",
+      "overlay": "4,5 Stunden Maske"
+    },
+    {
+      "text": "Echt digital waren eigentlich nur die bunten Linien im Hintergrund. Der Rest war Schminke.",
+      "image": "old 1980s computer workstation with a bulky monitor showing simple colorful line graphics, engineer's hands on keyboard"
+    },
+    {
+      "text": "Der Hacker hat also einen Menschen nachgemacht, der so tat, als wäre er ein Computer. Und für den Hintergrund nahm er Wellblech.",
+      "image": "split image: on the left an actor in latex, on the right a cheap rubber mask lying on a workbench next to a sheet of corrugated metal"
+    },
+    {
+      "text": "Zurück nach Chicago. Neun Uhr vierzehn abends, der Sender WGN zeigt seine Nachrichten, der Sportreporter Dan Roan redet über ein Footballspiel.",
+      "image": "1980s TV news studio, sports anchor at a desk with monitors behind him, warm studio lights, no faces in detail",
+      "overlay": "21:14 Uhr"
+    },
+    {
+      "text": "Dann bricht das Bild weg. Nach ein paar Sekunden Schwarz kommt der Mann mit der Maske.",
+      "image": "CRT television screen going black with a thin white line in the middle, dark living room",
+      "fx": "glitch"
+    },
+    {
+      "text": "Im Sender hat das Team schnell eine Idee: Sie schalten die Frequenz um, über die ihr Studio das Bild zum Sendemast schickt.",
+      "image": "broadcast control room in the 1980s, engineers flipping switches on a wall of equipment, red warning light"
+    },
+    {
+      "text": "Nach etwa einer halben Minute ist der Spuk vorbei. Dan Roan schaut in die Kamera und sagt sinngemäß: Falls ihr euch fragt, was das gerade war, ich auch.",
+      "image": "news anchor at a desk looking puzzled into the camera, studio lights, view from behind the camera"
+    },
+    {
+      "text": "Kurz darauf durchsuchen Techniker das Gebäude. Sie glauben, der Typ sitzt irgendwo bei ihnen im Haus.",
+      "image": "technicians with flashlights walking down a dim corridor of a television station, cables on the floor",
+      "fx": "dark"
+    },
+    {
+      "text": "Da saß er aber nicht. Und genau das ist der Trick.",
+      "image": "empty office chair in a dark control room lit only by monitors"
+    },
+    {
+      "text": "Ein Fernsehsender funkt sein Programm nicht direkt aus dem Studio. Das Bild wandert erst per Richtfunk zu einem Sendemast, und der verteilt es dann über die ganze Stadt.",
+      "image": "diagram-like illustration: a studio building sending a narrow beam of light to an antenna on top of a skyscraper, which then spreads waves over a city",
+      "overlay": "Richtfunk"
+    },
+    {
+      "text": "Bei WGN stand dieser Mast auf dem John Hancock Center, einem Wolkenkratzer, rund elf Kilometer vom Studio entfernt.",
+      "image": "tall dark skyscraper with two antennas on top at night, chicago style, city lights",
+      "overlay": "John Hancock Center"
+    },
+    {
+      "text": "Richtfunk kannst du dir vorstellen wie eine unsichtbare Taschenlampe, die von einem Dach aufs andere zielt. Der Empfänger nimmt einfach das stärkste Licht, das ankommt.",
+      "image": "two rooftops at night connected by a visible beam of light, a receiver dish catching it"
+    },
+    {
+      "text": "Wenn also jemand von woanders mit einer stärkeren Taschenlampe auf denselben Empfänger zielt, gewinnt der. Das nennt man Capture-Effekt.",
+      "image": "a second brighter beam of light from a hidden rooftop overpowering the first beam, hitting a receiver dish",
+      "overlay": "Capture-Effekt"
+    },
+    {
+      "text": "Der Empfänger merkt nichts. Er sendet brav weiter, was am stärksten reinkommt, an Zehntausende Fernseher.",
+      "image": "many apartment windows at night, each glowing blue with a television, view from across the street"
+    },
+    {
+      "text": "Was braucht man dafür? Ein Ingenieur der Funkbehörde FCC, Michael Marcus, schätzte später: eine Satellitenschüssel und Technik für ungefähr zehntausend Dollar.",
+      "image": "small satellite dish and 1980s electronic equipment on a cluttered workbench, soldering iron, warm lamp light",
+      "overlay": "ca. 10.000 Dollar"
+    },
+    {
+      "text": "Und Sichtkontakt. Wer das gemacht hat, saß irgendwo mit freier Sicht auf die Türme. Also irgendwo in einer Stadt mit fast drei Millionen Menschen.",
+      "image": "view from a window over a huge city at night, countless windows and rooftops, binocular perspective",
+      "fx": "tunnel"
+    },
+    {
+      "text": "Der erste Versuch war trotzdem eher peinlich. Kein Ton, nur Brummen, und nach Sekunden abgeschnitten.",
+      "image": "vintage television showing static with a frustrated silhouette of a person in front of a dish, comic tone"
+    },
+    {
+      "text": "Für die meisten wäre das das Ende gewesen. Er hat zwei Stunden gewartet und es woanders noch mal probiert.",
+      "image": "wall clock in a dark room, hands moving from nine to eleven, motion blur"
+    },
+    {
+      "text": "Gegen elf Uhr zwanzig läuft auf WTTW, einem öffentlichen Sender, gerade eine alte Folge Doctor Who.",
+      "image": "1980s living room late at night, a person in pajamas watching a science fiction show on an old TV, blue light",
+      "overlay": "ca. 23:20 Uhr"
+    },
+    {
+      "text": "Dessen Sendemast steht auf dem Sears Tower, damals das höchste Gebäude der Welt. Und an diesem Sonntagabend sitzt dort oben niemand.",
+      "image": "extremely tall black skyscraper at night with antennas, empty observation level, lonely atmosphere",
+      "fx": "dark"
+    },
+    {
+      "text": "Die Leute im Sender sehen alles live auf ihren Monitoren. Aber sie kommen nicht an den Mast ran. Sie können nur zuschauen.",
+      "image": "control room operators staring helplessly at monitors showing a masked figure, hands raised, red lights"
+    },
+    {
+      "text": "Einer von ihnen sagte später, je schräger es wurde, desto gestresster wurden sie, weil sie absolut nichts tun konnten.",
+      "image": "close up of a worried technician's hands gripping the edge of a control desk, monitors glowing"
+    },
+    {
+      "text": "Und schräg wird es. Diesmal hat der Typ Ton, verzerrt und schwer zu verstehen, aber man hört ihn.",
+      "image": "masked man with sunglasses leaning into the camera, distorted image, rotating metal background",
+      "fx": "distort"
+    },
+    {
+      "text": "Er lästert über einen Sportmoderator von WGN, Chuck Swirsky, und nennt ihn einen Liberalen. Swirsky war an dem Abend gar nicht auf Sendung.",
+      "image": "masked man pointing at the viewer, cheap studio setup, corrugated metal background",
+      "fx": "glitch"
+    },
+    {
+      "text": "Er hält eine Getränkedose hoch und ruft Catch the wave. Der Werbespruch von Coca-Cola. Die Dose ist von Pepsi.",
+      "image": "gloved hand holding up a generic blue soda can in front of a masked face, harsh light"
+    },
+    {
+      "text": "Er summt die Titelmelodie einer alten Zeichentrickserie, Clutch Cargo, und ruft: Ich sehe immer noch das X.",
+      "image": "old black and white cartoon style television on a shelf, a masked man humming in front of it",
+      "overlay": "Clutch Cargo"
+    },
+    {
+      "text": "Er zieht einen Handschuh an und erzählt, sein Bruder habe den anderen.",
+      "image": "close up of a hand pulling on a knitted glove, dim light, masked face blurred in the background"
+    },
+    {
+      "text": "Er sagt, er habe ein Meisterwerk gemacht für alle Greatest World Newspaper Nerds. WGN steht nämlich für World's Greatest Newspaper.",
+      "image": "masked figure throwing his arms up triumphantly, stacks of old newspapers around him",
+      "overlay": "World's Greatest Newspaper"
+    },
+    {
+      "text": "Am Ende hält er der Kamera den Hintern hin, und eine Frau im Dienstmädchenkostüm haut mit einer Fliegenklatsche drauf.",
+      "image": "a fly swatter lying on a cheap carpet next to a rubber mask, cluttered amateur set, comic absurd tone"
+    },
+    {
+      "text": "Dann ist das Bild weg, und Doctor Who läuft weiter, als wäre nichts gewesen.",
+      "image": "old television returning to a science fiction scene, living room calm again, blue light",
+      "fx": "glitch"
+    },
+    {
+      "text": "Klingt wie ein Haufen Unsinn. Ist aber ziemlich gezielt Unsinn. Und mehrere Anspielungen zielen genau auf WGN.",
+      "image": "detective style desk with notes and photos of a television tower connected by red string"
+    },
+    {
+      "text": "Der Spott über den eigenen Sportmoderator, das Wortspiel mit dem Sendernamen. Das klingt nicht nach einem Fremden, sondern nach jemandem mit einer Rechnung.",
+      "image": "shadowy figure looking at a TV station building from across the street at night, hands in pockets",
+      "fx": "dark"
+    },
+    {
+      "text": "Die Bundesbehörde FCC ermittelte, das FBI in Chicago half mit. Mögliche Strafe: bis zu hunderttausend Dollar und ein Jahr Gefängnis.",
+      "image": "1980s federal office, investigators examining a videotape on a monitor, file folders on the desk",
+      "overlay": "100.000 Dollar + 1 Jahr"
+    },
+    {
+      "text": "Und jetzt wird es interessant, denn so ein Fall war schon mal gelöst worden. Nur anderthalb Jahre vorher.",
+      "image": "calendar pages flipping back from 1987 to 1986, desk lamp light"
+    },
+    {
+      "text": "Im April neunzehnhundertsechsundachtzig unterbricht jemand den Bezahlsender HBO, kurz nach Mitternacht, gerade als ein Film angefangen hat.",
+      "image": "dark bedroom at night, television showing color bars interrupting a movie",
+      "overlay": "April 1986"
+    },
+    {
+      "text": "Auf dem Bildschirm steht eine Protestbotschaft gegen den Abopreis, zwölf Dollar fünfundneunzig im Monat. Unterschrift: Captain Midnight.",
+      "image": "television screen with blocky glowing shapes over color bars, no readable text, man in pajamas staring at it",
+      "overlay": "Captain Midnight"
+    },
+    {
+      "text": "Dahinter steckte John MacDougall, ein Techniker, der nachts eine riesige Satellitenschüssel auf den HBO-Satelliten gedreht hatte.",
+      "image": "huge satellite dish at night under the stars, a small technician figure below it at a control hut"
+    },
+    {
+      "text": "Die Ermittler grenzten das über die Technik ein. Welches Gerät hat diese Schrift erzeugt? Von welcher Station aus geht so ein Signal überhaupt?",
+      "image": "investigator comparing printouts on a light table, magnifying glass, 1980s office"
+    },
+    {
+      "text": "Am Ende half aber Zufall. Ein Mann hörte an einer Raststätte, wie MacDougall am Münztelefon mit der Aktion prahlte, und schrieb sich sein Kennzeichen auf.",
+      "image": "highway rest area at night, a man at a payphone, another man in the background writing on a notepad next to a car",
+      "overlay": "Münztelefon"
+    },
+    {
+      "text": "MacDougall stellte sich. Er bekam fünftausend Dollar Strafe und ein Jahr Bewährung.",
+      "image": "man walking into a government office building in the morning, briefcase in hand"
+    },
+    {
+      "text": "Bei Max Headroom gab es all das nicht. Keine Botschaft, keine Forderung, kein Motiv. Nur eine Maske und Wellblech.",
+      "image": "rubber mask lying on a dark floor next to a sheet of corrugated metal, single beam of light",
+      "fx": "dark"
+    },
+    {
+      "text": "Und kein Typ an einem Münztelefon, der zu laut prahlt. Wer auch immer das war, hat die Klappe gehalten.",
+      "image": "empty payphone booth on a dark street corner, receiver hanging",
+      "fx": "dark"
+    },
+    {
+      "text": "Jetzt kommt der Teil, der mich am meisten überrascht hat. Man hat ihn nicht nur nicht gefunden. So richtig hart gesucht hat man offenbar auch nicht.",
+      "image": "investigator leaning back in his chair, feet on the desk, closed file folder"
+    },
+    {
+      "text": "Michael Marcus von der FCC sagte später sinngemäß: Wie soll man darüber nicht schlafen können? Niemand ist gestorben, nichts ist kaputtgegangen.",
+      "image": "older official sitting calmly in an office, cup of coffee, relaxed posture, window with city view"
+    },
+    {
+      "text": "Der zuständige Ermittler in Chicago wollte laut Marcus nicht einfach anfangen, an Türen zu klopfen. Ohne konkrete Spur hätte man in einer Millionenstadt herumgeraten.",
+      "image": "long residential street at night with many doors and windows, all closed, one streetlight",
+      "fx": "tunnel"
+    },
+    {
+      "text": "Das heißt: Der berühmteste ungelöste TV-Hack der Welt ist vielleicht nicht ungelöst, weil er so genial war. Sondern weil sich keiner richtig drum gekümmert hat.",
+      "image": "the masked man's sunglasses reflecting an empty investigator's office",
+      "overlay": "Niemand suchte richtig"
+    },
+    {
+      "text": "Und dann lief die Zeit ab. Nach fünf Jahren verjährte die Sache, neunzehnhundertzweiundneunzig.",
+      "image": "old hourglass running out on a dusty desk next to a closed case file",
+      "overlay": "verjährt 1992"
+    },
+    {
+      "text": "Das bedeutet: Wer auch immer es war, könnte heute einfach sagen, das war ich, und strafrechtlich könnte man ihn dafür nicht mehr belangen.",
+      "image": "person standing alone on a rooftop at dawn, city skyline, holding a rubber mask in one hand"
+    },
+    {
+      "text": "Trotzdem hat sich bis heute niemand dazu bekannt.",
+      "image": "phone on a table, screen dark, waiting, morning light"
+    },
+    {
+      "text": "Es gibt Theorien. Ein Mann namens Bowie Poag behauptete im Internet, die Täter zu kennen: zwei Brüder aus Chicago, die er nur J und K nennt.",
+      "image": "glowing old computer screen in a dark room with a forum style layout of blurred blocks, no readable text"
+    },
+    {
+      "text": "Einer davon soll ihm an dem Abend gesagt haben: Schau später mal Kanal elf. Belegt ist das nicht, Namen hat er nie öffentlich genannt.",
+      "image": "teenager in a 1980s bedroom on a corded phone, a television showing channel number glow, night",
+      "overlay": "Kanal 11"
+    },
+    {
+      "text": "Und erinnerst du dich an den Handschuh? Mein Bruder hat den anderen. Ob das ein Hinweis war oder einfach nur Blödsinn, weiß keiner.",
+      "image": "single knitted glove lying on a windowsill at night, city lights outside",
+      "fx": "dream"
+    },
+    {
+      "text": "Was ich daran am spannendsten finde: Das war neunzehnhundertsiebenundachtzig. Und es zeigt schon damals, was heute ständig passiert.",
+      "image": "split image: 1980s TV set on the left, modern smartphone on the right, both glowing in a dark room"
+    },
+    {
+      "text": "Du vertraust einem Signal, weil es aus dem richtigen Gerät kommt. Fernseher, Nachrichtenkanal, Handy. Aber du siehst nie, wer es wirklich geschickt hat.",
+      "image": "close up of a person's face lit by a phone screen at night, reflection of a masked figure in the screen",
+      "fx": "distort"
+    },
+    {
+      "text": "Der Typ hat das vermutlich nicht mit viel Geld oder einem Geheimdienst geschafft, sondern mit einer Schüssel, einer Maske und freier Sicht auf zwei Hochhäuser.",
+      "image": "silhouette of a small satellite dish on a rooftop aimed at two distant skyscrapers at dusk"
+    },
+    {
+      "text": "Und weil er danach einfach die Klappe hielt, gehört ihm bis heute die vielleicht seltsamste Minute der Fernsehgeschichte.",
+      "image": "rubber mask with sunglasses placed on a shelf like a trophy, soft light, dust in the air"
+    },
+    {
+      "text": "Was glaubst du: Insider bei WGN, zwei gelangweilte Brüder, oder jemand ganz anderes? Schreib es in die Kommentare.",
+      "image": "old CRT television in an empty room showing a masked figure, a single chair in front of it",
+      "fx": "glitch"
+    }
+  ],
+  "shorts": [
+    {
+      "from": 1,
+      "to": 6,
+      "title": "Er kaperte das TV – und verschwand",
+      "end_text": "Die ganze Geschichte:\nim Video auf CutSignal",
+      "hashtags": [
+        "#maxheadroom",
+        "#ungelöst"
+      ]
+    },
+    {
+      "from": 8,
+      "to": 13,
+      "title": "Max Headroom war gar kein Computer",
+      "end_text": "Die ganze Geschichte:\nim Video auf CutSignal",
+      "hashtags": [
+        "#maxheadroom",
+        "#80er"
+      ]
+    },
+    {
+      "from": 45,
+      "to": 51,
+      "title": "Der HBO-Hacker und das Münztelefon",
+      "end_text": "Die ganze Geschichte:\nim Video auf CutSignal",
+      "hashtags": [
+        "#ungelöst",
+        "#hacker"
+      ]
+    }
+  ]
+}
