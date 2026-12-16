@@ -72,3 +72,19 @@ Kampagnen-Vorgaben (Mindest-/Höchstlänge) gehen immer vor.
 - Klap, Account Warm-Up 2026: https://klap.app/blog/account-warm-up
 - Clyper, Multiple Clip Accounts: https://www.clyper.io/guides/how-to-run-multiple-clip-accounts
 - ShortSync, Hashtag Strategy 2026: https://www.shortsync.app/guides/hashtag-strategy-short-form-video
+
+## 7. Gelernt vom Betreiber (16.12.2026, Trollheim-Gameplay-Clips)
+- **Jeder Clip erzählt eine Mini-Geschichte, die Sinn ergibt.** Text und Bild müssen zusammenpassen.
+  Schlecht: „ran for my life just to do this“ + Schnitt auf zufälliges Laufen. Gut: Troll-Auftritt → Flucht →
+  absurde Pointe („…just to make DINNER on my roof“).
+- **Zweistufiger Text** (Setup „…“ / Pointe „…“), umgeschaltet genau am Schnitt – sehr gut angekommen.
+- **POV nur, wenn es Sinn ergibt:** bei Entdecken/Identität („POV: you just found THE game“,
+  „POV: you're a FANTASY nerd and this is your DREAM life“). Bei Ich-Geschichten und Zeig-Clips ohne POV.
+- **Zielgruppe direkt ansprechen** (z. B. Fantasy-Fans), damit sich die Nische gemeint fühlt.
+- **Einzelne Wörter in GROSSBUCHSTABEN betonen** (BRO, THE, LIFE, DINNER, GLIDE, ZIPLINE) – typischer TikTok-Stil.
+- **Action reinbringen:** stärkste Momente zuerst, schnelle Schnitte, mehrere Mechaniken kombinieren
+  (Gleiten + Zipline), leicht beschleunigen (1,15x), langsames Ranzoomen bei großen Momenten.
+- **Trailer-Gefühl kommt gut an:** 4 schnelle Schnitte (je ~1,4 s), dann der große Moment.
+- **Cozy-Clips:** warme Farben, ruhige Szenen (Baumhaus, Kerzen, Lagerfeuer) – „Cozy Fantasy Life“ als Gefühl verkaufen.
+- **Dunkles Spielmaterial immer aufhellen** (Gamma ~1,3), sonst sieht man auf dem Handy nichts.
+- Spiel-UI-Popups und Dialog-Untertitel im Bild möglichst vermeiden.
