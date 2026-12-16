@@ -31,8 +31,8 @@ jobs:
           for d in clips/*/; do
             d="${d%/}"
             ls "$d"/source.mp4.enc* >/dev/null 2>&1 || continue
-            [ -z "$t" ] && [ ! -f "$d/transcript.json" ] && t="$d"
-            [ -z "$c" ] && [ -f "$d/clips.json" ] && [ -f "$d/transcript.json" ] && [ ! -f "$d/uploaded.json" ] && c="$d"
+            [ -z "$t" ] && [ ! -f "$d/transcript.json.enc" ] && t="$d"
+            [ -z "$c" ] && [ -f "$d/clips.json" ] && [ -f "$d/transcript.json.enc" ] && [ ! -f "$d/uploaded.json" ] && c="$d"
           done
           echo "transcribe=$t" >> "$GITHUB_OUTPUT"; echo "cut=$c" >> "$GITHUB_OUTPUT"
           echo "Mitschrift: ${t:-nichts}  Schneiden: ${c:-nichts}"
@@ -58,9 +58,13 @@ jobs:
           d="${{ needs.find.outputs.transcribe }}"
           cat "$d"/source.mp4.enc* | openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$VOICE_KEY" -out "$d/source.mp4"
           python pipeline/clip.py transcribe "$d"
+          # Mitschrift nur verschluesselt ins (oeffentliche) Repo
+          for f in transcript.json transcript.txt; do
+            openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$VOICE_KEY" -in "$d/$f" -out "$d/$f.enc"; rm "$d/$f"
+          done
           git config user.name "yt-pipeline-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add "$d/transcript.json" "$d/transcript.txt"
+          git add "$d/transcript.json.enc" "$d/transcript.txt.enc"
           git commit -m "Mitschrift: $d"
           git pull --rebase -q && git push -q
 
@@ -88,6 +92,7 @@ jobs:
           pip install -q requests "opencv-python-headless<5" numpy
           d="${{ needs.find.outputs.cut }}"; name="$(basename "$d")"
           cat "$d"/source.mp4.enc* | openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$VOICE_KEY" -out "$d/source.mp4"
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$VOICE_KEY" -in "$d/transcript.json.enc" -out "$d/transcript.json"
           python pipeline/clip.py cut "$d"
           python pipeline/clip_upload.py "$d"
           tag="clips-$name"; files=""

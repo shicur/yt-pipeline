@@ -6,3 +6,5 @@ __pycache__/
 voice/reference.wav
 clips/*/source.mp4
 clips/*/build/
+clips/*/transcript.json
+clips/*/transcript.txt

@@ -10,13 +10,25 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from upload import _send, access_token  # noqa: E402
+import upload  # noqa: E402
+from upload import access_token  # noqa: E402
+
+
+def _send_soft(f, meta, auth):
+    """Wie upload._send, aber bei YouTube-Tageslimit None statt Abbruch."""
+    try:
+        return upload._send(f, meta, auth)
+    except SystemExit as e:
+        if "uploadLimitExceeded" in str(e) or "exceeded the number of videos" in str(e):
+            print("Hinweis: YouTube-Tageslimit erreicht, Rest nur als Download")
+            return None
+        raise
 
 
 def main(d: Path):
     spec = json.loads((d / "clips.json").read_text(encoding="utf-8"))
     auth = {"Authorization": f"Bearer {access_token()}"}
-    done = []
+    done, limit = [], False
     for n, c in enumerate(spec["clips"], 1):
         f = d / "build" / f"clip_{n}.mp4"
         if not f.exists():
@@ -32,7 +44,13 @@ def main(d: Path):
                             "tags": [t.lstrip("#") for t in c.get("hashtags", [])][:15],
                             "defaultLanguage": "de", "defaultAudioLanguage": "de"},
                 "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
-        vid = _send(f, meta, auth)
+        if c.get("yt_url"):  # schon frueher hochgeladen
+            done.append({"clip": n, "title": c.get("title", ""), "url": c["yt_url"]})
+            continue
+        vid = None if limit else _send_soft(f, meta, auth)
+        if vid is None:
+            limit = True
+            continue
         print(f"Clip {n} hochgeladen (privat): https://youtu.be/{vid}")
         done.append({"clip": n, "title": c.get("title", ""), "url": f"https://youtu.be/{vid}"})
     (d / "uploaded.json").write_text(json.dumps({"clips": done, "uploaded_at":
