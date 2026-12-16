@@ -4,3 +4,5 @@ voices/
 piper.tgz
 __pycache__/
 voice/reference.wav
+clips/*/source.mp4
+clips/*/build/

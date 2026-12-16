@@ -1,0 +1,109 @@
+name: Clips machen
+
+# Ablauf: 1) source.mp4.enc wird hochgeladen -> Mitschrift (transcript.txt) wird ins Repo gelegt
+#         2) Claude liest die Mitschrift und legt clips.json an -> Clips schneiden, privat hochladen,
+#            Download + Text in SHORTS.md
+on:
+  push:
+    paths: ["clips/**/source.mp4.enc*", "clips/**/clips.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clips
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    outputs:
+      transcribe: ${{ steps.f.outputs.transcribe }}
+      cut: ${{ steps.f.outputs.cut }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: f
+        run: |
+          t=""; c=""
+          for d in clips/*/; do
+            d="${d%/}"
+            ls "$d"/source.mp4.enc* >/dev/null 2>&1 || continue
+            [ -z "$t" ] && [ ! -f "$d/transcript.json" ] && t="$d"
+            [ -z "$c" ] && [ -f "$d/clips.json" ] && [ -f "$d/transcript.json" ] && [ ! -f "$d/uploaded.json" ] && c="$d"
+          done
+          echo "transcribe=$t" >> "$GITHUB_OUTPUT"; echo "cut=$c" >> "$GITHUB_OUTPUT"
+          echo "Mitschrift: ${t:-nichts}  Schneiden: ${c:-nichts}"
+
+  transcribe:
+    needs: find
+    if: needs.find.outputs.transcribe != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Mitschreiben
+        env:
+          VOICE_KEY: ${{ secrets.VOICE_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper
+          d="${{ needs.find.outputs.transcribe }}"
+          cat "$d"/source.mp4.enc* | openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$VOICE_KEY" -out "$d/source.mp4"
+          python pipeline/clip.py transcribe "$d"
+          git config user.name "yt-pipeline-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "$d/transcript.json" "$d/transcript.txt"
+          git commit -m "Mitschrift: $d"
+          git pull --rebase -q && git push -q
+
+  cut:
+    needs: find
+    if: needs.find.outputs.cut != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Schneiden, privat hochladen, Download bereitstellen
+        env:
+          VOICE_KEY: ${{ secrets.VOICE_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests "opencv-python-headless<5" numpy
+          d="${{ needs.find.outputs.cut }}"; name="$(basename "$d")"
+          cat "$d"/source.mp4.enc* | openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$VOICE_KEY" -out "$d/source.mp4"
+          python pipeline/clip.py cut "$d"
+          python pipeline/clip_upload.py "$d"
+          tag="clips-$name"; files=""
+          for f in "$d"/build/clip_*.mp4; do n=$(basename "$f"); cp "$f" "$d/build/$name-$n"; files="$files $d/build/$name-$n"; done
+          gh release create "$tag" $files --title "Clips: $name" --notes "Clips zum Posten, Texte in SHORTS.md" || true
+          python pipeline/feed.py --clips "$d" "https://github.com/${{ github.repository }}/releases/download/$tag/"
+          cp "$d"/build/clip_*.txt "$d/" 2>/dev/null || true
+          git config user.name "yt-pipeline-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add SHORTS.md "$d/uploaded.json" "$d"/clip_*.txt
+          git commit -m "Clips hochgeladen: $d"
+          git pull --rebase -q && git push -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clips
+          path: ${{ needs.find.outputs.cut }}/build/clip_*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
