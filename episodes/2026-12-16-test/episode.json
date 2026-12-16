@@ -1,0 +1,12 @@
+{
+  "title": "Test: Warum ist der Himmel blau?",
+  "thumbnail_text": "Warum ist der Himmel blau?",
+  "description": "Testvideo der Pipeline. Kann nach dem Test gelöscht werden.",
+  "tags": ["Test"],
+  "category_id": 27,
+  "scenes": [
+    {"text": "Warum ist der Himmel eigentlich blau? Die Antwort steckt im Sonnenlicht selbst.", "search": "blue sky clouds"},
+    {"text": "Sonnenlicht enthält alle Farben. Trifft es auf die Luft, wird blaues Licht viel stärker gestreut als rotes.", "search": "sun rays through clouds"},
+    {"text": "Deshalb kommt aus allen Richtungen blaues Licht bei uns an. Und am Abend? Dann wird der Himmel rot. Aber dazu mehr im nächsten Video.", "search": "sunset sky"}
+  ]
+}
