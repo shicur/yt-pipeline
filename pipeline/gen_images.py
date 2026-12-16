@@ -31,10 +31,59 @@ def plan(ep):
     return jobs
 
 
+PER_IMAGE_TIMEOUT = 480  # Sekunden; normal ~120 s pro Bild
+
+
+def _worker(conn, style):
+    """Eigener Prozess: laedt das Modell einmal und rechnet Bilder auf Zuruf."""
+    import torch
+    torch.set_flush_denormal(True)  # verhindert extrem langsame Rechenpfade
+    from images import generate
+    while True:
+        job = conn.recv()
+        if job is None:
+            return
+        prompt, out, seed = job
+        try:
+            generate(prompt, out, seed=seed, style=style)
+            conn.send("ok")
+        except Exception as e:  # noqa
+            conn.send(f"fehler: {e}")
+
+
+class Rechner:
+    def __init__(self, style):
+        import multiprocessing as mp
+        self.mp, self.style, self.p = mp.get_context("spawn"), style, None
+
+    def start(self):
+        a, b = self.mp.Pipe()
+        self.conn = a
+        self.p = self.mp.Process(target=_worker, args=(b, self.style), daemon=True)
+        self.p.start()
+
+    def bild(self, prompt, out, seed, timeout):
+        if self.p is None or not self.p.is_alive():
+            self.start()
+        self.conn.send((prompt, str(out), seed))
+        if self.conn.poll(timeout):
+            return self.conn.recv() == "ok"
+        self.p.kill()  # haengt -> abschiessen, naechster Versuch startet neu
+        self.p.join()
+        self.p = None
+        return False
+
+    def stop(self):
+        if self.p and self.p.is_alive():
+            self.conn.send(None)
+            self.p.join(30)
+
+
 if __name__ == "__main__":
+    import shutil
     ep_dir, part, parts = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
-    from images import STYLES, generate
+    from images import STYLES
     st = ep.get("style", K.get("stil", "graphic_novel"))
     style = STYLES.get(st, st)
     out = ep_dir / "build" / "images"
@@ -42,8 +91,29 @@ if __name__ == "__main__":
     jobs = plan(ep)
     mine = [j for idx, j in enumerate(jobs) if idx % parts == part]
     print(f"Teil {part + 1}/{parts}: {len(mine)} von {len(jobs)} Bildern", flush=True)
+    r = Rechner(style)
+    failed = []
     for i, k, prompt in mine:
-        if (out / f"img_{i:03d}_{k:02d}.jpg").exists():
+        f = out / f"img_{i:03d}_{k:02d}.jpg"
+        if f.exists():
             continue  # bei Neustart schon fertige Bilder ueberspringen
-        generate(prompt, out / f"img_{i:03d}_{k:02d}.jpg", seed=1000 + i * 10 + k, style=style)
-        print(f"  Bild Szene {i + 1}.{k + 1} fertig", flush=True)
+        ok = False
+        for v, seed in enumerate([1000 + i * 10 + k, 77000 + i * 10 + k, 991000 + i * 10 + k]):
+            # erster Versuch mit Modell-Ladezeit -> mehr Luft
+            if r.bild(prompt, f, seed, PER_IMAGE_TIMEOUT + (300 if r.p is None else 0)):
+                ok = True
+                break
+            print(f"  Bild Szene {i + 1}.{k + 1}: Versuch {v + 1} haengt/fehlt, anderer Seed", flush=True)
+        if ok:
+            print(f"  Bild Szene {i + 1}.{k + 1} fertig", flush=True)
+        else:
+            failed.append(f)
+    r.stop()
+    # Notloesung: nie das ganze Video blockieren -> Nachbarbild derselben Szene/Episode nehmen
+    for f in failed:
+        cands = sorted(out.glob(f.name[:8] + "*.jpg")) or sorted(out.glob("img_*.jpg"))
+        if cands:
+            shutil.copy(cands[0], f)
+            print(f"  {f.name}: ersetzt durch {cands[0].name}", flush=True)
+        else:
+            print(f"  {f.name}: kein Ersatz moeglich", flush=True)
