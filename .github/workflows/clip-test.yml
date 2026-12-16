@@ -1,0 +1,35 @@
+name: Clipping-Test (Download + Mitschrift)
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Quellvideo-Link"
+        required: true
+        default: "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -U yt-dlp gdown faster-whisper
+      - name: Download
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          yt-dlp -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -o src.mp4 "${{ inputs.url }}" 2>&1 | tail -15 || true
+          ls -la src.mp4 && ffprobe -v error -show_entries format=duration -of csv src.mp4 || echo "DOWNLOAD FEHLGESCHLAGEN"
+      - name: Mitschrift (erste 3 Minuten)
+        if: hashFiles('src.mp4') != ''
+        run: |
+          ffmpeg -v error -y -i src.mp4 -t 180 -ar 16000 -ac 1 a.wav
+          python - <<'PY'
+          import time
+          from faster_whisper import WhisperModel
+          t=time.time(); m=WhisperModel("small", device="cpu", compute_type="int8")
+          segs,_=m.transcribe("a.wav", word_timestamps=True, vad_filter=True)
+          segs=list(segs)
+          print(f"Dauer: {time.time()-t:.0f}s fuer 180s Audio, {len(segs)} Abschnitte")
+          for s in segs[:8]: print(f"{s.start:6.1f} {s.text}")
+          PY
