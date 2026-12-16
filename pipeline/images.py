@@ -4,9 +4,16 @@ Laeuft auf der CPU der kostenlosen GitHub-Cloud. Fester Stil-Prompt + fester See
 """
 import os
 
-import torch
-
 _pipe = None
+STYLES = {
+    "flat": "flat 2D vector animation style, bold clean outlines, limited color palette, "
+            "minimalist explainer video illustration, smooth gradients",
+    "graphic_novel": "dark graphic novel illustration, ink lines, high contrast, muted colors, "
+                     "dramatic shadows, comic panel art",
+    "clay": "3D claymation render, soft studio lighting, pastel colors, cute miniature diorama, tilt shift",
+    "anime": "anime background art, cinematic lighting, detailed, vibrant colors, "
+             "studio quality animation still",
+}
 STYLE = os.environ.get("IMAGE_STYLE", "")
 NEGATIVE = "text, letters, watermark, logo, signature, blurry, deformed"
 
@@ -14,6 +21,7 @@ NEGATIVE = "text, letters, watermark, logo, signature, blurry, deformed"
 def _load():
     global _pipe
     if _pipe is None:
+        import torch
         from diffusers import AutoPipelineForText2Image
         torch.set_num_threads(os.cpu_count() or 4)
         _pipe = AutoPipelineForText2Image.from_pretrained(
@@ -25,6 +33,7 @@ def _load():
 
 def generate(prompt, out_path, seed=0, style=None, width=768, height=432, steps=2):
     """Erzeugt ein 16:9-Bild. 2 Schritte = deutlich bessere Details als 1, kaum langsamer."""
+    import torch
     p = _load()
     g = torch.Generator("cpu").manual_seed(seed)
     full = f"{prompt}, {style if style is not None else STYLE}".strip(", ")

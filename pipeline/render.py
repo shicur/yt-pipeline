@@ -22,6 +22,7 @@ import textwrap
 from pathlib import Path
 
 W, H, FPS = 1920, 1080, 30
+MAX_SHOT_IMG = 5.0     # Sekunden pro gezeichnetem Bild
 MAX_SHOT = 3.5          # Sekunden, bevor ein neuer Clip kommt (schneller Schnitt)
 SCENE_GAP = 0.2        # Pause zwischen Szenen (Sekunden)
 DRY = os.environ.get("DRY_RUN") == "1"
@@ -177,6 +178,26 @@ FX = {
 }
 
 
+def make_image_shot(img, secs, out, fx=None, variant=0):
+    """Standbild animieren: langsame Kamerafahrt/Zoom (Ken-Burns), dann Effekt."""
+    frames = max(1, int(round(secs * FPS)))
+    moves = [  # (zoom-ausdruck, x, y)
+        ("1+0.10*on/{n}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),            # rein in die Mitte
+        ("1.10-0.10*on/{n}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),         # raus
+        ("1.08", "(iw-iw/zoom)*on/{n}", "ih/2-(ih/zoom/2)"),                  # Schwenk nach rechts
+        ("1.08", "(iw-iw/zoom)*(1-on/{n})", "ih/2-(ih/zoom/2)"),              # Schwenk nach links
+    ]
+    z, x, y = moves[variant % len(moves)]
+    vf = (f"scale=3840:2160:flags=lanczos,"
+          f"zoompan=z='{z.format(n=frames)}':x='{x.format(n=frames)}':y='{y.format(n=frames)}':"
+          f"d={frames}:s={W}x{H}:fps={FPS},eq=contrast=1.03")
+    if fx and fx in FX:
+        vf += "," + FX[fx]
+    vf += ",format=yuv420p"
+    run(["ffmpeg", "-y", "-loop", "1", "-i", str(img), "-t", f"{secs:.3f}", "-vf", vf,
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-r", str(FPS), str(out)])
+
+
 def make_shot(src, secs, out, fx=None, w=W, h=H):
     """Clip auf Laenge bringen (bei Bedarf loopen), zuschneiden, einheitlicher Look + optionaler Effekt."""
     vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
@@ -250,6 +271,12 @@ def build(ep_dir: Path):
     tmp = work / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     random.seed(ep.get("title", ""))
+    visual = ep.get("visual", "stock")
+    style_prompt = ""
+    if visual == "images":
+        sys.path.insert(0, str(Path(__file__).parent))
+        from images import STYLES
+        style_prompt = STYLES.get(ep.get("style", "flat"), ep.get("style", ""))
 
     shots, audio_parts, timeline, overlays, scene_times = [], [], [], [], []
     t = 0.0
@@ -267,15 +294,31 @@ def build(ep_dir: Path):
         if sc.get("overlay"):
             overlays.append((t + 0.3, min(t + secs - 0.2, t + 4.5), sc["overlay"]))
 
-        n = max(1, int(secs // MAX_SHOT) + (1 if secs % MAX_SHOT > 1.2 else 0))
-        clips = dummy_clips(n, tmp, i) if DRY else stock_clips(sc["search"], n, tmp)
-        if not clips:
-            raise RuntimeError(f"Keine Clips gefunden fuer: {sc['search']}")
-        per = secs / n
-        for k in range(n):
-            out = tmp / f"shot_{i:03d}_{k:02d}.mp4"
-            make_shot(clips[k % len(clips)], per, out, fx=sc.get("fx"))
-            shots.append(out)
+        if visual == "images":
+            # gezeichneter Stil: 1 Bild pro ~5 s, animiert
+            n = max(1, int(secs // MAX_SHOT_IMG) + (1 if secs % MAX_SHOT_IMG > 2.0 else 0))
+            per = secs / n
+            prompts = sc.get("images") or [sc.get("image") or sc["search"]]
+            for k in range(n):
+                img = tmp / f"img_{i:03d}_{k:02d}.jpg"
+                if DRY:
+                    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc2=size=768x432", "-frames:v", "1", str(img)])
+                else:
+                    from images import generate
+                    generate(prompts[k % len(prompts)], img, seed=1000 + i * 10 + k, style=style_prompt)
+                out = tmp / f"shot_{i:03d}_{k:02d}.mp4"
+                make_image_shot(img, per, out, fx=sc.get("fx"), variant=i + k)
+                shots.append(out)
+        else:
+            n = max(1, int(secs // MAX_SHOT) + (1 if secs % MAX_SHOT > 1.2 else 0))
+            clips = dummy_clips(n, tmp, i) if DRY else stock_clips(sc["search"], n, tmp)
+            if not clips:
+                raise RuntimeError(f"Keine Clips gefunden fuer: {sc['search']}")
+            per = secs / n
+            for k in range(n):
+                out = tmp / f"shot_{i:03d}_{k:02d}.mp4"
+                make_shot(clips[k % len(clips)], per, out, fx=sc.get("fx"))
+                shots.append(out)
         t += secs
 
     # Ton zusammenfuegen
