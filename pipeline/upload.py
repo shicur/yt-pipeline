@@ -26,6 +26,24 @@ def access_token():
     return r.json()["access_token"]
 
 
+def _send(video, meta, auth):
+    size = video.stat().st_size
+    init = requests.post(
+        "https://www.googleapis.com/upload/youtube/v3/videos",
+        params={"uploadType": "resumable", "part": "snippet,status"},
+        headers={**auth, "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
+        data=json.dumps(meta), timeout=60)
+    if init.status_code != 200:
+        sys.exit(f"Upload-Start fehlgeschlagen: {init.text}")
+    with open(video, "rb") as fh:
+        put = requests.put(init.headers["Location"], data=fh, timeout=3600,
+                           headers={**auth, "Content-Type": "video/mp4"})
+    if put.status_code not in (200, 201):
+        sys.exit(f"Upload fehlgeschlagen: {put.text}")
+    return put.json()["id"]
+
+
 def upload(ep_dir: Path):
     ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     video = ep_dir / "build" / "video.mp4"
@@ -49,21 +67,7 @@ def upload(ep_dir: Path):
             "containsSyntheticMedia": True,      # KI-Stimme offenlegen
         },
     }
-    size = video.stat().st_size
-    init = requests.post(
-        "https://www.googleapis.com/upload/youtube/v3/videos",
-        params={"uploadType": "resumable", "part": "snippet,status"},
-        headers={**auth, "Content-Type": "application/json; charset=UTF-8",
-                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
-        data=json.dumps(meta), timeout=60)
-    if init.status_code != 200:
-        sys.exit(f"Upload-Start fehlgeschlagen: {init.text}")
-    with open(video, "rb") as fh:
-        put = requests.put(init.headers["Location"], data=fh, timeout=3600,
-                           headers={**auth, "Content-Type": "video/mp4"})
-    if put.status_code not in (200, 201):
-        sys.exit(f"Upload fehlgeschlagen: {put.text}")
-    vid = put.json()["id"]
+    vid = _send(video, meta, auth)
     print(f"Hochgeladen (privat): https://youtu.be/{vid}")
 
     thumb = ep_dir / "build" / "thumbnail.jpg"
@@ -74,7 +78,23 @@ def upload(ep_dir: Path):
         if t.status_code != 200:
             print(f"Hinweis: Thumbnail nicht gesetzt ({t.status_code}): {t.text[:300]}")
 
+    # Shorts (privat), verweisen aufs ganze Video
+    shorts = []
+    for n, sp in enumerate(ep.get("shorts", []), 1):
+        f = ep_dir / "build" / "shorts" / f"short_{n}.mp4"
+        if not f.exists():
+            continue
+        title = (sp.get("title") or ep["title"])[:90] + " #shorts"
+        smeta = {"snippet": {**meta["snippet"], "title": title,
+                             "description": f"Die ganze Geschichte: https://youtu.be/{vid}\n\n"
+                                            + ep.get("description", "")[:3000] + "\n\n#shorts"},
+                 "status": meta["status"]}
+        sid = _send(f, smeta, auth)
+        print(f"Short {n} hochgeladen (privat): https://youtu.be/{sid}")
+        shorts.append(f"https://youtu.be/{sid}")
+
     (ep_dir / "uploaded.json").write_text(json.dumps({
+        "shorts": shorts,
         "video_id": vid, "url": f"https://youtu.be/{vid}",
         "uploaded_at": datetime.now(timezone.utc).isoformat()}, indent=2))
 

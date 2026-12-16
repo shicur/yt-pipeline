@@ -73,6 +73,12 @@ Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schli
 - Keine Untertitel (YouTube erzeugt automatische Untertitel selbst).
 - Optional pro Szene `overlay`: kurze Texteinblendung für **Schlüsselzahlen oder Begriffe**, z. B. "über 25 Jahre", "1953", "Glymphatisches System". Höchstens 4 Wörter, bei ca. jeder vierten bis sechsten Szene. Hier sind Ziffern erlaubt.
 
+## Effekte, Klang & Shorts
+- Pro Szene optional `"fx"`: `"dark"` (unheimlich, entsättigt), `"dream"` (traumartig, Nachzieheffekt), `"distort"` (Wahrnehmung kippt), `"glitch"` (Signalstörung), `"tunnel"` (Tunnelblick). Gezielt einsetzen, wo die Erzählung es trägt – in POV-Folgen öfter, in Fakten-Passagen sparsam. Nie mehr als drei Szenen hintereinander mit `distort` oder `glitch`.
+- Pro Episode `"ambience"`: `"drone"` für unheimliche Themen (tiefes Brummen unter der Stimme), sonst `"none"`.
+- Bei POV-Folgen eignen sich Suchbegriffe für Ich-Perspektive: "pov walking hallway", "first person walking night street", "hands opening door dark", "looking out window rain night".
+- Pro Episode `"shorts"`: 2–3 Ausschnitte, die **für sich allein** funktionieren: `{"from": 1, "to": 8, "title": "…", "end_text": "Die ganze Geschichte:\nim Video auf CutSignal"}` (Szenennummern ab 1, Länge 25–55 Sekunden). Ein Short beginnt mit einem Satz, der sofort packt (kein "Doch", kein "Und" am Anfang), und endet auf einer offenen Frage oder einem Cliffhanger. Der Einstieg des Hauptvideos ist fast immer ein guter erster Short.
+
 ## episode.json
 Ordner: `episodes/JJJJ-MM-TT-kurzer-titel/episode.json`, Format wie `episodes/_beispiel/episode.json`:
 - `title`: höchstens 70 Zeichen, neugierig machend, aber ehrlich.

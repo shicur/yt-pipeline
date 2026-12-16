@@ -47,6 +47,11 @@ def duration(path):
 
 # ---------- Stimme ----------
 def tts(text, out_wav):
+    if os.environ.get("TTS_ENGINE") == "chatterbox" and not DRY:
+        sys.path.insert(0, str(Path(__file__).parent))
+        from tts_chatterbox import synth
+        synth(text, out_wav)
+        return
     if DRY:
         secs = max(1.5, len(text) / 14.0)   # grobe Sprechgeschwindigkeit
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=220:duration={secs}",
@@ -156,10 +161,29 @@ def dummy_clips(n, dest_dir, tag):
     return paths
 
 
-def make_shot(src, secs, out):
-    """Clip auf Laenge bringen (bei Bedarf loopen), auf 1080p zuschneiden, leichter Zoom."""
-    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-          f"fps={FPS},eq=contrast=1.04:saturation=0.92,format=yuv420p")
+FX = {
+    # ruhig-unheimlich: dunkler, entsaettigt, Vignette
+    "dark": "eq=brightness=-0.08:contrast=1.12:saturation=0.55,vignette=PI/4",
+    # traumartig: weich, Nachzieheffekt, leicht ueberstrahlt
+    "dream": "lagfun=decay=0.94,gblur=sigma=2.2,eq=brightness=0.03:saturation=0.8,vignette=PI/5",
+    # Wahrnehmung kippt: Farbverschiebung, Koernung, leichtes Pulsieren
+    "distort": ("rgbashift=rh=-6:bh=6,noise=alls=14:allf=t,"
+                "eq=saturation=1.25:contrast=1.1,vignette=angle='PI/4+0.08*sin(2*PI*t)'"),
+    # Signalstoerung: harte Farbverschiebung + Rauschen + Flackern
+    "glitch": ("rgbashift=rh=-14:gv=4:bh=14,noise=alls=28:allf=t+u,"
+               "eq=brightness='0.06*sin(37*t)':contrast=1.2:eval=frame,vignette=PI/4"),
+    # Tunnelblick: starke Vignette, Mitte scharf, Rand verschwimmt
+    "tunnel": "vignette=angle=PI/2.6,eq=saturation=0.7:contrast=1.08",
+}
+
+
+def make_shot(src, secs, out, fx=None, w=W, h=H):
+    """Clip auf Laenge bringen (bei Bedarf loopen), zuschneiden, einheitlicher Look + optionaler Effekt."""
+    vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+          f"fps={FPS},eq=contrast=1.04:saturation=0.92")
+    if fx and fx in FX:
+        vf += "," + FX[fx]
+    vf += ",format=yuv420p"
     run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src), "-t", f"{secs:.3f}",
          "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
          "-r", str(FPS), str(out)])
@@ -227,7 +251,7 @@ def build(ep_dir: Path):
     tmp.mkdir(parents=True, exist_ok=True)
     random.seed(ep.get("title", ""))
 
-    shots, audio_parts, timeline, overlays = [], [], [], []
+    shots, audio_parts, timeline, overlays, scene_times = [], [], [], [], []
     t = 0.0
     gap = tmp / "gap.wav"
     run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono", "-t", str(SCENE_GAP), str(gap)])
@@ -239,6 +263,7 @@ def build(ep_dir: Path):
         secs = duration(wav) + SCENE_GAP
         audio_parts += [wav, gap]
         timeline.append((t, secs - SCENE_GAP, sc["text"]))
+        scene_times.append((t, t + secs))
         if sc.get("overlay"):
             overlays.append((t + 0.3, min(t + secs - 0.2, t + 4.5), sc["overlay"]))
 
@@ -249,7 +274,7 @@ def build(ep_dir: Path):
         per = secs / n
         for k in range(n):
             out = tmp / f"shot_{i:03d}_{k:02d}.mp4"
-            make_shot(clips[k % len(clips)], per, out)
+            make_shot(clips[k % len(clips)], per, out, fx=sc.get("fx"))
             shots.append(out)
         t += secs
 
@@ -286,11 +311,24 @@ def build(ep_dir: Path):
     # Ton: Sprecher + leise Hintergrundmusik (falls Dateien in music/ liegen)
     music = sorted(Path("music").glob("*.mp3")) if Path("music").is_dir() else []
     inputs = ["-i", str(silent), "-i", str(narration)]
+    amb = ep.get("ambience", "none")
+    if amb in ("drone", "dark") and not music:
+        # selbst erzeugtes, tiefes Brummen als unheimliche Klangkulisse (kein Urheberrecht)
+        drone = tmp / "drone.wav"
+        total = duration(narration) + 1
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.6:duration={total}",
+             "-f", "lavfi", "-i", f"sine=frequency=55:duration={total}",
+             "-filter_complex", "[0]lowpass=f=220,tremolo=f=0.15:d=0.5[n];[1]volume=0.35[s];"
+             "[n][s]amix=inputs=2:normalize=0,afade=t=in:d=3,aecho=0.8:0.7:900:0.3",
+             "-ar", "44100", str(drone)])
+        music = [drone]
     if music:
         track = random.choice(music)
-        print(f"Musik: {track.name}")
+        print(f"Klangteppich: {track.name}")
         inputs += ["-stream_loop", "-1", "-i", str(track)]
-        af = ("[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[v];[2:a]volume=0.07,afade=t=in:d=2[m];"
+        mvol = 0.16 if track.name == "drone.wav" else 0.07
+        af = ("[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[v];"
+              f"[2:a]volume={mvol},afade=t=in:d=2[m];"
               "[v][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
     else:
         af = "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]"
@@ -300,6 +338,7 @@ def build(ep_dir: Path):
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(video)])
 
+    (work / "timeline.json").write_text(json.dumps({"scenes": scene_times}), encoding="utf-8")
     make_thumbnail(silent, ep.get("thumbnail_text") or ep["title"], work / "thumbnail.jpg")
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"Fertig: {video} ({duration(video) / 60:.1f} min)")

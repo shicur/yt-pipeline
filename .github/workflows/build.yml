@@ -44,6 +44,7 @@ jobs:
             [ -f "$d/uploaded.json" ] && continue
             echo "=== $d ==="
             python pipeline/render.py "$d"
+            python pipeline/shorts.py "$d"
             python pipeline/upload.py "$d"
             git config user.name "yt-pipeline-bot"
             git config user.email "bot@users.noreply.github.com"
