@@ -64,6 +64,7 @@ Läuft alles, ist der Haken grün. Bei Fehlern: Screenshot an Claude schicken.
 ---
 
 ## Gut zu wissen
+- **Stimme:** Immer dieselbe – Piper "Thorsten (high)", Programm- und Stimmversion sind fest eingestellt. Nicht ändern, damit der Kanal wiedererkennbar bleibt.
 - **Monetarisierung:** YouTube zahlt nur für Videos mit echtem Mehrwert. Deine Freigabe ist die Qualitätskontrolle, also nicht alles durchwinken. Die Skript-Regeln stehen in `SKRIPT-REGELN.md` und lassen sich jederzeit anpassen.
 - **KI-Kennzeichnung:** Die Pipeline markiert Videos automatisch als „enthält synthetische Inhalte“ (KI-Stimme).
 - **Thumbnails:** Eigene Thumbnails gehen erst, wenn dein Kanal per Telefonnummer verifiziert ist (youtube.com/verify).

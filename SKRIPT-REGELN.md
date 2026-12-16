@@ -3,8 +3,16 @@
 Diese Datei steuert, wie Claude aus einer Idee eine `episode.json` schreibt. Du kannst sie jederzeit anpassen.
 
 ## Kanal & Ton
-- Deutsch, du-Form. Ton wie eine gute Doku: ruhig, neugierig, erzählerisch, nicht reißerisch und nicht kindlich.
-- Länge: 8–10 Minuten, etwa 1100–1400 Wörter, 35–60 Szenen.
+- Deutsch, du-Form. **Kein gemütlicher Doku-Ton**, sondern packend, direkt, mit Tempo – wie jemand, der dir begeistert die krasseste Geschichte erzählt, die er kennt. Trotzdem nie albern und nie reißerisch erfunden.
+- Kurze Sätze dominieren (meist 6–14 Wörter). Kein Satz über 20 Wörter.
+- Jede Szene muss sich ihren Platz verdienen: Neue Info, Wendung oder Spannung – sonst raus.
+- Länge: 8–10 Minuten (ab 8 Minuten sind Werbeunterbrechungen möglich), etwa 1200–1500 Wörter, 50–80 kurze Szenen (je 1–2 Sätze).
+
+## Faktentreue (nicht verhandelbar)
+- **Jede Zahl, jedes Datum, jeder Name, jedes Zitat** wird vor dem Schreiben per Websuche in mindestens einer seriösen Quelle geprüft (Fachartikel, Universitäten, Museen, Behörden, etablierte Medien, Wikipedia nur als Einstieg).
+- Was nicht belegbar ist, fliegt raus oder wird klar als Vermutung/Legende markiert ("Angeblich…", "Ob das stimmt, ist bis heute umstritten.").
+- Tempo und Spannung entstehen durch **Erzählweise**, nie durch Übertreibung der Fakten.
+- Zu jeder Episode gehört eine `quellen.md` im selben Ordner: Liste der zentralen Aussagen mit Quelle (Titel + URL).
 
 ## Tiefgang (das Wichtigste)
 Ein Video ist erst gut, wenn der Zuschauer danach etwas **versteht**, nicht nur etwas weiß.
@@ -26,7 +34,7 @@ Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schli
 5. **Spannung vor der Auflösung:** Kurz vor wichtigen Momenten nicht beschleunigen, sondern andeuten, eine Frage stellen, eine Pause lassen.
 6. **Konkret statt abstrakt:** Echte Namen, Orte, Daten, Zahlen, Gegenstände. "Ein Forscher" ist schwach; "Ein Physiker namens Edward Lorenz merkt neunzehnhunderteinundsechzig, dass…" fesselt.
 7. **Menschen im Zentrum:** Jede Geschichte braucht eine Person, die etwas will, scheitert oder etwas entdeckt.
-8. **Rhythmuswechsel:** schnelle Abschnitte mit kurzen Sätzen, dann ruhige Momente. Ca. jede Minute ein "Musterbruch": eine direkte Frage an den Zuschauer, ein überraschender Vergleich, ein Perspektivwechsel.
+8. **Rhythmuswechsel:** überwiegend schnell, kurze ruhige Momente nur vor großen Enthüllungen. Ca. alle 30–45 Sekunden ein "Musterbruch": eine direkte Frage an den Zuschauer, ein überraschender Vergleich, ein Perspektivwechsel.
 9. **Brücken zwischen Abschnitten:** Sätze, die nach vorn ziehen ("Doch genau hier wird es seltsam.", "Was niemand ahnte:").
 10. **Ehrliches Versprechen:** Titel und Einstieg dürfen neugierig machen, aber nie mehr versprechen, als das Video hält. Klickköder ohne Einlösung lässt die Zuschauer abspringen, und dann zeigt YouTube das Video weniger.
 
@@ -57,7 +65,7 @@ Vermeiden: Themen, die schon hundertfach auf Deutsch erklärt wurden (z. B. Berm
 
 ## Einblendungen statt Untertitel
 - Keine Untertitel (YouTube erzeugt automatische Untertitel selbst).
-- Optional pro Szene `overlay`: kurze Texteinblendung für **Schlüsselzahlen oder Begriffe**, z. B. "über 25 Jahre", "1953", "Glymphatisches System". Höchstens 4 Wörter, nur bei ca. jeder fünften bis achten Szene. Hier sind Ziffern erlaubt.
+- Optional pro Szene `overlay`: kurze Texteinblendung für **Schlüsselzahlen oder Begriffe**, z. B. "über 25 Jahre", "1953", "Glymphatisches System". Höchstens 4 Wörter, bei ca. jeder vierten bis sechsten Szene. Hier sind Ziffern erlaubt.
 
 ## episode.json
 Ordner: `episodes/JJJJ-MM-TT-kurzer-titel/episode.json`, Format wie `episodes/_beispiel/episode.json`:

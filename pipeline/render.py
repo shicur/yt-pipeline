@@ -22,8 +22,8 @@ import textwrap
 from pathlib import Path
 
 W, H, FPS = 1920, 1080, 30
-MAX_SHOT = 6.0          # Sekunden, bevor ein neuer Clip kommt
-SCENE_GAP = 0.35        # Pause zwischen Szenen (Sekunden)
+MAX_SHOT = 3.5          # Sekunden, bevor ein neuer Clip kommt (schneller Schnitt)
+SCENE_GAP = 0.2        # Pause zwischen Szenen (Sekunden)
 DRY = os.environ.get("DRY_RUN") == "1"
 PIPER_BIN = os.environ.get("PIPER_BIN", "piper/piper")
 PIPER_MODEL = os.environ.get("PIPER_MODEL", "voices/de_DE-thorsten-high.onnx")
@@ -53,7 +53,8 @@ def tts(text, out_wav):
              "-ar", "22050", "-ac", "1", str(out_wav)])
         return
     r = subprocess.run([PIPER_BIN, "--model", PIPER_MODEL, "--output_file", str(out_wav),
-                        "--sentence_silence", "0.3", "--length_scale", "1.08"],
+                        "--sentence_silence", "0.2", "--length_scale", "1.0",
+                        "--noise_scale", "0.667", "--noise_w", "0.8"],
                        input=text, capture_output=True, text=True)
     if r.returncode != 0 or not Path(out_wav).exists():
         sys.stderr.write(r.stderr[-2000:])
@@ -241,7 +242,7 @@ def build(ep_dir: Path):
         if sc.get("overlay"):
             overlays.append((t + 0.3, min(t + secs - 0.2, t + 4.5), sc["overlay"]))
 
-        n = max(1, int(secs // MAX_SHOT) + (1 if secs % MAX_SHOT > 1.5 else 0))
+        n = max(1, int(secs // MAX_SHOT) + (1 if secs % MAX_SHOT > 1.2 else 0))
         clips = dummy_clips(n, tmp, i) if DRY else stock_clips(sc["search"], n, tmp)
         if not clips:
             raise RuntimeError(f"Keine Clips gefunden fuer: {sc['search']}")
