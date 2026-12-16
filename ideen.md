@@ -6,7 +6,6 @@ Claude nimmt jeden Tag die **oberste** offene Idee, schreibt das Skript und hakt
 
 ## Offen
 
-- [ ] Fünfzehn Minuten im Dunkeln: Warum gesunde Menschen in völliger Stille anfangen, Dinge zu sehen (POV; Reizentzug-Experimente, Ganzfeld-Effekt)
 - [ ] Neunzehnhundertsiebenundachtzig: Der Mann mit der Maske, der zweimal einen Fernsehsender kaperte und nie gefunden wurde (Max-Headroom-Zwischenfall)
 - [ ] Schlafparalyse: Warum Menschen auf der ganzen Welt im Halbschlaf dieselbe Schattengestalt sehen (Hutmann, Nachtmahr, was im Gehirn passiert)
 
@@ -47,3 +46,4 @@ Claude nimmt jeden Tag die **oberste** offene Idee, schreibt das Skript und hakt
 
 - [x] Warum ist der Himmel blau? (Test) → episodes/2026-12-16-test
 - [x] Die Geisterbahnhöfe von Berlin → episodes/2026-12-16-geisterbahnhoefe-berlin
+- [x] Fünfzehn Minuten im Dunkeln: Warum gesunde Menschen in völliger Stille anfangen, Dinge zu sehen (POV; Reizentzug-Experimente, Ganzfeld-Effekt) → episodes/2026-12-16-fuenfzehn-minuten-im-dunkeln
