@@ -43,5 +43,7 @@ if __name__ == "__main__":
     mine = [j for idx, j in enumerate(jobs) if idx % parts == part]
     print(f"Teil {part + 1}/{parts}: {len(mine)} von {len(jobs)} Bildern", flush=True)
     for i, k, prompt in mine:
+        if (out / f"img_{i:03d}_{k:02d}.jpg").exists():
+            continue  # bei Neustart schon fertige Bilder ueberspringen
         generate(prompt, out / f"img_{i:03d}_{k:02d}.jpg", seed=1000 + i * 10 + k, style=style)
         print(f"  Bild Szene {i + 1}.{k + 1} fertig", flush=True)
