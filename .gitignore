@@ -3,3 +3,4 @@ piper/
 voices/
 piper.tgz
 __pycache__/
+voice/reference.wav
