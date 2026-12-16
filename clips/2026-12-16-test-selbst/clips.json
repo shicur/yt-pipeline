@@ -1,0 +1,19 @@
+{
+  "clips": [
+    {"start": 122.2, "end": 143.6,
+     "hook": "Ich krieg den Arsch nicht hoch",
+     "title": "Ich krieg den Arsch nicht hoch",
+     "caption": "Kennst du das? Du weißt, dass du's draufhast – und machst trotzdem nichts 😮‍💨",
+     "hashtags": ["#motivation", "#prokrastination", "#musik", "#relatable", "#deutsch"]},
+    {"start": 237.3, "end": 272.6,
+     "hook": "Warum Pausen Songs krass machen",
+     "title": "Wenn der Beat alleine redet",
+     "caption": "Die besten Songs haben Stellen, wo nur der Beat spricht 🎧 Wer weiß, was ich meine?",
+     "hashtags": ["#trapmetal", "#emorap", "#beats", "#musik", "#deutschrap"]},
+    {"start": 305.0, "end": 348.4,
+     "hook": "Das System frisst dich auf",
+     "title": "Raus aus dem Hamsterrad",
+     "caption": "Ein halbes Jahr Vollzeit und du merkst, wie's dich langsam leer macht.",
+     "hashtags": ["#hamsterrad", "#arbeit", "#9to5", "#realtalk", "#deutsch"]}
+  ]
+}
