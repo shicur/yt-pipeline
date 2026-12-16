@@ -1,0 +1,5 @@
+episodes/*/build/
+piper/
+voices/
+piper.tgz
+__pycache__/

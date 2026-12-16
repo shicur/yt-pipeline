@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Baut aus einer episode.json ein fertiges YouTube-Video.
+
+Ablauf pro Szene:
+  1. Sprechertext -> Piper TTS (kostenlos, offline) -> WAV
+  2. Suchbegriff -> Pexels-Stockvideos (kostenlos) -> Clips, zugeschnitten auf die Szenenlaenge
+Danach: alles zusammenfuegen, Untertitel einbrennen, Thumbnail erzeugen.
+
+Aufruf:  python pipeline/render.py episodes/<ordner>
+Ergebnis: episodes/<ordner>/build/video.mp4 und thumbnail.jpg
+
+Testmodus (ohne Internet/Piper):  DRY_RUN=1 python pipeline/render.py <ordner>
+"""
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+W, H, FPS = 1920, 1080, 30
+MAX_SHOT = 6.0          # Sekunden, bevor ein neuer Clip kommt
+SCENE_GAP = 0.35        # Pause zwischen Szenen (Sekunden)
+DRY = os.environ.get("DRY_RUN") == "1"
+PIPER_BIN = os.environ.get("PIPER_BIN", "piper/piper")
+PIPER_MODEL = os.environ.get("PIPER_MODEL", "voices/de_DE-thorsten-high.onnx")
+PEXELS_KEY = os.environ.get("PEXELS_API_KEY", "")
+FONT = os.environ.get("SUB_FONT", "DejaVu Sans")
+
+
+def run(cmd, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr[-3000:])
+        raise RuntimeError(f"Befehl fehlgeschlagen: {cmd[0]}")
+    return r.stdout
+
+
+def duration(path):
+    out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+               "-of", "default=nw=1:nk=1", str(path)])
+    return float(out.strip())
+
+
+# ---------- Stimme ----------
+def tts(text, out_wav):
+    if DRY:
+        secs = max(1.5, len(text) / 14.0)   # grobe Sprechgeschwindigkeit
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=220:duration={secs}",
+             "-ar", "22050", "-ac", "1", str(out_wav)])
+        return
+    r = subprocess.run([PIPER_BIN, "--model", PIPER_MODEL, "--output_file", str(out_wav),
+                        "--sentence_silence", "0.25"],
+                       input=text, capture_output=True, text=True)
+    if r.returncode != 0 or not Path(out_wav).exists():
+        sys.stderr.write(r.stderr[-2000:])
+        raise RuntimeError("Piper TTS fehlgeschlagen")
+
+
+# ---------- Stockvideos ----------
+_used_ids = set()
+
+
+def pexels_clips(query, n, dest_dir):
+    """Laedt bis zu n unterschiedliche Querformat-Clips zum Suchbegriff."""
+    import requests
+    hdr = {"Authorization": PEXELS_KEY}
+    found = []
+    for q in [query, " ".join(query.split()[:2]), "abstract background"]:
+        resp = requests.get("https://api.pexels.com/videos/search", headers=hdr, timeout=30,
+                            params={"query": q, "orientation": "landscape", "per_page": 30})
+        resp.raise_for_status()
+        vids = [v for v in resp.json().get("videos", []) if v["id"] not in _used_ids]
+        random.shuffle(vids)
+        for v in vids:
+            files = [f for f in v["video_files"]
+                     if f.get("width") and f["width"] >= 1280 and f.get("file_type") == "video/mp4"]
+            if not files:
+                continue
+            best = min(files, key=lambda f: abs(f["width"] - W))
+            _used_ids.add(v["id"])
+            found.append((v["id"], best["link"]))
+            if len(found) >= n:
+                break
+        if len(found) >= n:
+            break
+    paths = []
+    for vid, link in found:
+        p = dest_dir / f"pexels_{vid}.mp4"
+        if not p.exists():
+            with requests.get(link, stream=True, timeout=120) as r:
+                r.raise_for_status()
+                with open(p, "wb") as fh:
+                    for chunk in r.iter_content(1 << 20):
+                        fh.write(chunk)
+        paths.append(p)
+    return paths
+
+
+def dummy_clips(n, dest_dir, tag):
+    paths = []
+    for i in range(n):
+        p = dest_dir / f"dummy_{tag}_{i}.mp4"
+        hue = random.randint(0, 360)
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"testsrc2=size=1280x720:rate=30:duration=8",
+             "-vf", f"hue=h={hue}", "-pix_fmt", "yuv420p", str(p)])
+        paths.append(p)
+    return paths
+
+
+def make_shot(src, secs, out):
+    """Clip auf Laenge bringen (bei Bedarf loopen), auf 1080p zuschneiden, leichter Zoom."""
+    vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+          f"fps={FPS},format=yuv420p")
+    run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src), "-t", f"{secs:.3f}",
+         "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+         "-r", str(FPS), str(out)])
+
+
+# ---------- Untertitel ----------
+def fmt_ts(t):
+    h, rem = divmod(t, 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}".replace(".", ",")
+
+
+def subtitle_chunks(text, max_words=7):
+    """Erst nach Saetzen trennen, dann jeden Satz in gleich grosse Haeppchen."""
+    chunks = []
+    for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
+        words = sent.split()
+        if not words:
+            continue
+        n = -(-len(words) // max_words)          # aufrunden
+        size = -(-len(words) // n)
+        chunks += [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
+    return chunks
+
+
+def write_srt(timeline, path):
+    """timeline: Liste (start, dauer, text). Zeit wird nach Zeichenanzahl verteilt."""
+    idx, lines = 1, []
+    for start, dur, text in timeline:
+        chunks = subtitle_chunks(text)
+        total = sum(len(c) for c in chunks) or 1
+        t = start
+        for c in chunks:
+            d = dur * len(c) / total
+            lines += [str(idx), f"{fmt_ts(t)} --> {fmt_ts(t + d)}", c, ""]
+            idx += 1
+            t += d
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+# ---------- Thumbnail ----------
+def make_thumbnail(video, title, out):
+    t = min(20.0, duration(video) / 3)
+    frame = out.with_name("thumb_frame.jpg")
+    run(["ffmpeg", "-y", "-ss", f"{t}", "-i", str(video), "-frames:v", "1", "-vf",
+         "scale=1280:720", str(frame)])
+    wrapped = textwrap.fill(title.upper(), width=18)
+    txt = out.with_name("thumb_text.txt")
+    txt.write_text(wrapped, encoding="utf-8")
+    font = shutil.which("fc-match") and run(["fc-match", "-f", "%{file}", "DejaVu Sans:bold"]).strip()
+    run(["ffmpeg", "-y", "-i", str(frame), "-vf",
+         "eq=brightness=-0.15:saturation=1.3,"
+         f"drawtext=fontfile='{font}':textfile='{txt}':fontsize=96:fontcolor=white:"
+         "borderw=8:bordercolor=black:line_spacing=10:x=60:y=(h-text_h)/2",
+         "-q:v", "2", str(out)])
+    frame.unlink(missing_ok=True)
+    txt.unlink(missing_ok=True)
+
+
+# ---------- Hauptablauf ----------
+def build(ep_dir: Path):
+    ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
+    work = ep_dir / "build"
+    tmp = work / "tmp"
+    tmp.mkdir(parents=True, exist_ok=True)
+    random.seed(ep.get("title", ""))
+
+    shots, audio_parts, timeline = [], [], []
+    t = 0.0
+    gap = tmp / "gap.wav"
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono", "-t", str(SCENE_GAP), str(gap)])
+
+    for i, sc in enumerate(ep["scenes"]):
+        print(f"Szene {i + 1}/{len(ep['scenes'])}: {sc['search']}", flush=True)
+        wav = tmp / f"s{i:03d}.wav"
+        tts(sc["text"], wav)
+        secs = duration(wav) + SCENE_GAP
+        audio_parts += [wav, gap]
+        timeline.append((t, secs - SCENE_GAP, sc["text"]))
+
+        n = max(1, int(secs // MAX_SHOT) + (1 if secs % MAX_SHOT > 1.5 else 0))
+        clips = dummy_clips(n, tmp, i) if DRY else pexels_clips(sc["search"], n, tmp)
+        if not clips:
+            raise RuntimeError(f"Keine Clips gefunden fuer: {sc['search']}")
+        per = secs / n
+        for k in range(n):
+            out = tmp / f"shot_{i:03d}_{k:02d}.mp4"
+            make_shot(clips[k % len(clips)], per, out)
+            shots.append(out)
+        t += secs
+
+    # Ton zusammenfuegen
+    alist = tmp / "audio.txt"
+    alist.write_text("".join(f"file '{p.resolve()}'\n" for p in audio_parts))
+    narration = tmp / "narration.wav"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(alist), "-ar", "44100", str(narration)])
+
+    # Bild zusammenfuegen
+    vlist = tmp / "video.txt"
+    vlist.write_text("".join(f"file '{p.resolve()}'\n" for p in shots))
+    silent = tmp / "silent.mp4"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c", "copy", str(silent)])
+
+    # Untertitel + Ton + Lautheit
+    srt = work / "untertitel.srt"
+    write_srt(timeline, srt)
+    style = (f"FontName={FONT},FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,"
+             "OutlineColour=&H00000000,BorderStyle=1,Outline=2.5,Shadow=0,MarginV=40")
+    video = work / "video.mp4"
+    run(["ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
+         "-vf", f"subtitles='{srt}':force_style='{style}'",
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(video)])
+
+    make_thumbnail(silent, ep.get("thumbnail_text") or ep["title"], work / "thumbnail.jpg")
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"Fertig: {video} ({duration(video) / 60:.1f} min)")
+    return video
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]))

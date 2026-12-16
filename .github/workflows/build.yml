@@ -1,0 +1,61 @@
+name: Video bauen und hochladen
+
+on:
+  push:
+    paths: ["episodes/**/episode.json"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-videos
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge installieren (ffmpeg, Piper-Stimme)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q requests
+          curl -sL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+          tar xzf piper.tgz
+          mkdir -p voices
+          V=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/de/de_DE/thorsten/high
+          curl -sL -o voices/de_DE-thorsten-high.onnx      $V/de_DE-thorsten-high.onnx
+          curl -sL -o voices/de_DE-thorsten-high.onnx.json $V/de_DE-thorsten-high.onnx.json
+
+      - name: Neue Episoden bauen und privat hochladen
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for d in episodes/*/; do
+            case "$(basename "$d")" in _*) continue;; esac   # _beispiel usw. ueberspringen
+            [ -f "$d/episode.json" ] || continue
+            [ -f "$d/uploaded.json" ] && continue
+            echo "=== $d ==="
+            python pipeline/render.py "$d"
+            python pipeline/upload.py "$d"
+            git config user.name "yt-pipeline-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add "$d/uploaded.json"
+            git commit -m "Hochgeladen: $d"
+            git pull --rebase -q && git push -q
+          done
+
+      - name: Fertiges Video zum Download bereitstellen (falls Upload fehlschlaegt)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: episodes/*/build/
+          retention-days: 7
+          if-no-files-found: ignore
