@@ -11,6 +11,8 @@ STYLES = {
     "graphic_novel": "dark graphic novel illustration, ink lines, high contrast, muted colors, "
                      "dramatic shadows, comic panel art",
     "clay": "3D claymation render, soft studio lighting, pastel colors, cute miniature diorama, tilt shift",
+    "blocky": "blocky 3D game character style, square heads, toy-like low-poly world, bright saturated colors, "
+              "soft cinematic lighting, clean 3D render, video game cutscene",
     "anime": "anime background art, cinematic lighting, detailed, vibrant colors, "
              "studio quality animation still",
 }

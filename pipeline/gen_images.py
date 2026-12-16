@@ -21,10 +21,11 @@ SECS_PER_IMAGE = float(K.get("sekunden_pro_bild", 5.0))
 
 
 def plan(ep):
+    per_img = float(K.get("sekunden_pro_bild_short", 2.8)) if ep.get("format") == "short" else SECS_PER_IMAGE
     jobs = []
     for i, sc in enumerate(ep["scenes"]):
         secs = len(sc["text"].split()) / WORDS_PER_SEC + 0.2
-        n = max(1, math.ceil(secs / SECS_PER_IMAGE - 0.25))
+        n = max(1, math.ceil(secs / per_img - 0.25))
         prompts = sc.get("images") or [sc.get("image") or sc["search"]]
         for k in range(n):
             jobs.append((i, k, prompts[k % len(prompts)]))
@@ -34,7 +35,7 @@ def plan(ep):
 PER_IMAGE_TIMEOUT = 480  # Sekunden; normal ~120 s pro Bild
 
 
-def _worker(conn, style):
+def _worker(conn, style, size):
     """Eigener Prozess: laedt das Modell einmal und rechnet Bilder auf Zuruf."""
     import torch
     torch.set_flush_denormal(True)  # verhindert extrem langsame Rechenpfade
@@ -45,21 +46,22 @@ def _worker(conn, style):
             return
         prompt, out, seed = job
         try:
-            generate(prompt, out, seed=seed, style=style)
+            generate(prompt, out, seed=seed, style=style, width=size[0], height=size[1])
             conn.send("ok")
         except Exception as e:  # noqa
             conn.send(f"fehler: {e}")
 
 
 class Rechner:
-    def __init__(self, style):
+    def __init__(self, style, size=(768, 432)):
+        self.size = size
         import multiprocessing as mp
         self.mp, self.style, self.p = mp.get_context("spawn"), style, None
 
     def start(self):
         a, b = self.mp.Pipe()
         self.conn = a
-        self.p = self.mp.Process(target=_worker, args=(b, self.style), daemon=True)
+        self.p = self.mp.Process(target=_worker, args=(b, self.style, self.size), daemon=True)
         self.p.start()
 
     def bild(self, prompt, out, seed, timeout):
@@ -91,7 +93,7 @@ if __name__ == "__main__":
     jobs = plan(ep)
     mine = [j for idx, j in enumerate(jobs) if idx % parts == part]
     print(f"Teil {part + 1}/{parts}: {len(mine)} von {len(jobs)} Bildern", flush=True)
-    r = Rechner(style)
+    r = Rechner(style, (432, 768) if ep.get("format") == "short" else (768, 432))
     failed = []
     for i, k, prompt in mine:
         f = out / f"img_{i:03d}_{k:02d}.jpg"

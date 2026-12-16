@@ -199,7 +199,8 @@ def make_image_shot(img, secs, out, fx=None, variant=0):
         ("1.08", "(iw-iw/zoom)*(1-on/{n})", "ih/2-(ih/zoom/2)"),              # Schwenk nach links
     ]
     z, x, y = moves[variant % len(moves)]
-    vf = (f"scale=3840:2160:flags=lanczos,"
+    big = "2160:3840" if H > W else "3840:2160"
+    vf = (f"scale={big}:flags=lanczos,"
           f"zoompan=z='{z.format(n=frames)}':x='{x.format(n=frames)}':y='{y.format(n=frames)}':"
           f"d={frames}:s={W}x{H}:fps={FPS},eq=contrast=1.03")
     if fx and fx in FX:
@@ -241,11 +242,11 @@ def subtitle_chunks(text, max_words=7):
     return chunks
 
 
-def write_srt(timeline, path):
+def write_srt(timeline, path, max_words=7):
     """timeline: Liste (start, dauer, text). Zeit wird nach Zeichenanzahl verteilt."""
     idx, lines = 1, []
     for start, dur, text in timeline:
-        chunks = subtitle_chunks(text)
+        chunks = subtitle_chunks(text, max_words)
         total = sum(len(c) for c in chunks) or 1
         t = start
         for c in chunks:
@@ -283,6 +284,10 @@ def build(ep_dir: Path):
     tmp.mkdir(parents=True, exist_ok=True)
     random.seed(ep.get("title", ""))
     visual = ep.get("visual", K.get("visual", "stock"))
+    short = ep.get("format") == "short"
+    global W, H, SCENE_GAP
+    if short:
+        W, H, SCENE_GAP = 1080, 1920, 0.08   # Hochformat, hohes Tempo
 
     shots, audio_parts, timeline, overlays, scene_times = [], [], [], [], []
     t = 0.0
@@ -290,7 +295,7 @@ def build(ep_dir: Path):
     run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(SCENE_GAP), str(gap)])
 
     for i, sc in enumerate(ep["scenes"]):
-        print(f"Szene {i + 1}/{len(ep['scenes'])}: {sc['search']}", flush=True)
+        print(f"Szene {i + 1}/{len(ep['scenes'])}: {sc.get('search') or sc.get('image', '')[:60]}", flush=True)
         raw = tmp / f"s{i:03d}_raw.wav"
         cached = work / "audio" / f"s{i:03d}.wav"
         if cached.exists():
@@ -304,7 +309,8 @@ def build(ep_dir: Path):
         timeline.append((t, secs - SCENE_GAP, sc["text"]))
         scene_times.append((t, t + secs))
         if sc.get("overlay"):
-            overlays.append((t + 0.3, min(t + secs - 0.2, t + 4.5), sc["overlay"]))
+            end = t + secs - 0.05 if short else min(t + secs - 0.2, t + 4.5)
+            overlays.append((t + (0.1 if short else 0.3), end, sc["overlay"]))
 
         if visual == "images":
             # gezeichneter Stil: 1 Bild pro ~5 s, animiert
@@ -313,7 +319,8 @@ def build(ep_dir: Path):
                 if not DRY:
                     raise RuntimeError(f"Keine Bilder fuer Szene {i + 1} (gen_images.py vorher laufen lassen)")
                 img = tmp / f"img_{i:03d}_00.jpg"
-                run(["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc2=size=768x432", "-frames:v", "1", str(img)])
+                run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"testsrc2=size={'432x768' if short else '768x432'}",
+                     "-frames:v", "1", str(img)])
                 imgs = [img]
             n = len(imgs)
             per = secs / n
@@ -352,12 +359,18 @@ def build(ep_dir: Path):
         tf = tmp / f"overlay_{k}.txt"
         tf.write_text(text, encoding="utf-8")
         fade = (f"if(lt(t,{start}+0.4),(t-{start})/0.4,if(gt(t,{end}-0.4),({end}-t)/0.4,1))")
-        vf.append(f"drawtext=fontfile='{font}':textfile='{tf}':fontsize=78:fontcolor=white:shadowcolor=black@0.6:shadowx=3:shadowy=3:"
-                  f"x=(w-text_w)/2:y=h*0.80-text_h/2:alpha='{fade}':"
+        fs, ypos = (110, "h*0.20") if short else (78, "h*0.80")
+        vf.append(f"drawtext=fontfile='{font}':textfile='{tf}':fontsize={fs}:fontcolor=white:borderw=6:bordercolor=black:"
+                  f"x=(w-text_w)/2:y={ypos}-text_h/2:alpha='{fade}':"
                   f"enable='between(t,{start:.2f},{end:.2f})'")
     srt = work / "untertitel.srt"
-    write_srt(timeline, srt)                      # wird immer erzeugt (fuer spaeter / Shorts)
-    if ep.get("subtitles", False):
+    write_srt(timeline, srt, max_words=3 if short else 7)   # immer erzeugt (fuer spaeter / Shorts)
+    if short:
+        # Shorts: grosse, kurze Untertitel in der unteren Mitte (wie auf TikTok/Reels ueblich)
+        style = (f"FontName={FONT},FontSize=19,Bold=1,PrimaryColour=&H00FFFFFF,"
+                 "OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=70")
+        vf.append(f"subtitles='{srt}':force_style='{style}'")
+    elif ep.get("subtitles", False):
         style = (f"FontName={FONT},FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,"
                  "OutlineColour=&H00000000,BorderStyle=1,Outline=2.5,Shadow=0,MarginV=40")
         vf.append(f"subtitles='{srt}':force_style='{style}'")
@@ -394,7 +407,8 @@ def build(ep_dir: Path):
          "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(video)])
 
     (work / "timeline.json").write_text(json.dumps({"scenes": scene_times}), encoding="utf-8")
-    make_thumbnail(silent, ep.get("thumbnail_text") or ep["title"], work / "thumbnail.jpg")
+    if not short:
+        make_thumbnail(silent, ep.get("thumbnail_text") or ep["title"], work / "thumbnail.jpg")
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"Fertig: {video} ({duration(video) / 60:.1f} min)")
     return video

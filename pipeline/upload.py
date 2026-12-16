@@ -51,15 +51,21 @@ def upload(ep_dir: Path):
     auth = {"Authorization": f"Bearer {token}"}
 
     description = ep.get("description", "").strip()
-    # Credits vor die Hashtag-Zeile setzen, damit die Hashtags am Ende bleiben
-    lines = description.split("\n")
-    if lines and lines[-1].lstrip().startswith("#"):
-        description = "\n".join(lines[:-1]).rstrip() + "\nVideomaterial: Pixabay (pixabay.com)\n\n" + lines[-1]
-    else:
-        description += "\n\nVideomaterial: Pixabay (pixabay.com)"
+    short = ep.get("format") == "short"
+    K = json.loads(Path("kanal.json").read_text(encoding="utf-8")) if Path("kanal.json").exists() else {}
+    if ep.get("visual", K.get("visual", "stock")) == "stock":
+        # Credits vor die Hashtag-Zeile setzen, damit die Hashtags am Ende bleiben
+        lines = description.split("\n")
+        if lines and lines[-1].lstrip().startswith("#"):
+            description = "\n".join(lines[:-1]).rstrip() + "\nVideomaterial: Pixabay (pixabay.com)\n\n" + lines[-1]
+        else:
+            description += "\n\nVideomaterial: Pixabay (pixabay.com)"
+    title = ep["title"][:100]
+    if short and "#shorts" not in title.lower():
+        title = ep["title"][:88] + " #shorts"
     meta = {
         "snippet": {
-            "title": ep["title"][:100],
+            "title": title,
             "description": description[:4900],
             "tags": ep.get("tags", [])[:30],
             "categoryId": str(ep.get("category_id", 27)),  # 27 = Bildung
@@ -76,7 +82,7 @@ def upload(ep_dir: Path):
     print(f"Hochgeladen (privat): https://youtu.be/{vid}")
 
     thumb = ep_dir / "build" / "thumbnail.jpg"
-    if thumb.exists():
+    if thumb.exists() and not short:
         t = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
                           params={"videoId": vid}, headers={**auth, "Content-Type": "image/jpeg"},
                           data=thumb.read_bytes(), timeout=120)
@@ -98,6 +104,12 @@ def upload(ep_dir: Path):
         sid = _send(f, smeta, auth)
         print(f"Short {n} hochgeladen (privat): https://youtu.be/{sid}")
         shorts.append(f"https://youtu.be/{sid}")
+
+    if short:
+        # Fertiger Text fuer TikTok / Instagram (zum Kopieren)
+        cap = ep.get("social_caption") or ep.get("title", "")
+        tags = " ".join(ep.get("social_hashtags") or ep.get("hashtags", []))
+        (ep_dir / "build" / "social.txt").write_text(f"{cap}\n\n{tags}".strip() + "\n", encoding="utf-8")
 
     (ep_dir / "uploaded.json").write_text(json.dumps({
         "shorts": shorts,
