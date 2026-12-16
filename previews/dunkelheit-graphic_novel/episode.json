@@ -1,0 +1,52 @@
+{
+  "title": "Vorschau: Dein Gehirn erfindet Gesichter (graphic_novel)",
+  "thumbnail_text": "Gesichter im Nichts",
+  "description": "Vorschau des neuen Stils. Kann nach dem Ansehen gelöscht werden.\n\n#vorschau",
+  "tags": [
+    "vorschau"
+  ],
+  "category_id": 27,
+  "visual": "images",
+  "style": "graphic_novel",
+  "ambience": "none",
+  "scenes": [
+    {
+      "text": "Setz dich fünfzehn Minuten in einen Raum, der komplett dunkel und komplett still ist. Klingt entspannt. Ist es für viele aber nicht.",
+      "search": "x",
+      "image": "a person sitting on a chair in a pitch black empty room, only faint outline visible",
+      "overlay": "15 Minuten"
+    },
+    {
+      "text": "Zwei Psychologen aus London haben genau das ausprobiert. Neunzehn Leute, ein schalltoter Raum, kein Licht, keine Drogen.",
+      "search": "x",
+      "image": "two scientists in a lab looking at a sealed soundproof chamber door"
+    },
+    {
+      "text": "Das Ergebnis: Mehrere sahen Gesichter, die nicht da waren. Andere hörten Geräusche oder hatten das Gefühl, jemand sei mit im Raum.",
+      "search": "x",
+      "image": "ghostly faint faces emerging from darkness around a sitting person",
+      "fx": "dream"
+    },
+    {
+      "text": "Der Grund ist ziemlich simpel. Dein Gehirn ist keine Kamera. Es rät permanent, was da draußen gerade los ist.",
+      "search": "x",
+      "image": "a human brain made of gears and glowing lines, guessing machine"
+    },
+    {
+      "text": "Normalerweise korrigieren Augen und Ohren diese Vermutungen in Echtzeit. Nimmst du ihm die Daten weg, rät es einfach weiter. Ohne Kontrolle.",
+      "search": "x",
+      "image": "a brain projecting colorful shapes into an empty dark room like a projector",
+      "fx": "distort"
+    },
+    {
+      "text": "Und Gesichter sind das, worauf es am meisten trainiert ist. Deshalb siehst du sie auch in Steckdosen, Wolken oder deinem Toast.",
+      "search": "x",
+      "image": "a wall power outlet that looks like a surprised face, a cloud shaped like a face, a toast with a face"
+    },
+    {
+      "text": "Heißt im Klartext: Das, was du gerade siehst, ist zu einem großen Teil eine Vermutung. Nur meistens eine ziemlich gute.",
+      "search": "x",
+      "image": "a person looking at a city through a window, the reflection slightly different from reality"
+    }
+  ]
+}
