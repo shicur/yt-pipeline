@@ -1,0 +1,14 @@
+name: Drive-Download-Test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          for id in 1c9rjo_jSuatmcc5KdCxdDL0j2OiBSCz3 1tns0V7P-wGHjSvDnXPnUCu-2RT5Ng8QV; do
+            echo "=== $id"
+            curl -sSL -o f_$id -w "code=%{http_code} size=%{size_download} type=%{content_type}\n" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" || true
+            head -c 300 f_$id | strings | head -5
+            file f_$id
+          done
