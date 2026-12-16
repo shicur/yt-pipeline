@@ -1,0 +1,59 @@
+name: Quellmaterial sichten (Google Drive)
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Ordnername unter clips/"
+        required: true
+      urls:
+        description: "Drive-Links (Ordner oder Dateien), mit Leerzeichen getrennt"
+        required: true
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Laden und sichten
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q gdown
+          out="clips/${{ inputs.name }}/scan"; mkdir -p "$out" /tmp/src
+          i=0
+          for u in ${{ inputs.urls }}; do
+            i=$((i+1)); mkdir -p /tmp/src/$i
+            if echo "$u" | grep -q "/folders/"; then
+              gdown --folder --remaining-ok -O /tmp/src/$i "$u" 2>&1 | tail -5 || echo "FEHLER Ordner $u"
+            else
+              (cd /tmp/src/$i && gdown --fuzzy "$u" 2>&1 | tail -3) || echo "FEHLER Datei $u"
+            fi
+          done
+          python - <<'PY'
+          import json, subprocess, pathlib, os
+          out = pathlib.Path(os.environ.get("OUT", "")) 
+          PY
+          echo "# Dateien" > "$out/liste.md"
+          n=0
+          find /tmp/src -type f | sort | while read f; do
+            n=$((n+1))
+            rel="${f#/tmp/src/}"
+            info=$(ffprobe -v error -show_entries format=duration:stream=width,height,codec_type -of compact=p=0:nk=1 "$f" 2>/dev/null | tr '\n' ' ')
+            size=$(du -h "$f" | cut -f1)
+            echo "- \`$rel\` | $size | $info" >> "$out/liste.md"
+            if ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0 "$f" 2>/dev/null | grep -q video; then
+              d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1); d=${d:-1}
+              step=$(( d / 20 )); [ $step -lt 1 ] && step=1
+              safe=$(echo "$rel" | tr '/ ' '__' | tr -cd 'A-Za-z0-9._-')
+              ffmpeg -v error -y -i "$f" -vf "fps=1/$step,scale=320:-1,drawtext=text='%{pts\:hms}':x=5:y=5:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=5x4" -frames:v 1 "$out/$safe.jpg" || true
+            fi
+          done
+          cat "$out/liste.md"
+          git config user.name "yt-pipeline-bot"; git config user.email "bot@users.noreply.github.com"
+          git add "$out"; git commit -m "Quellmaterial gesichtet: ${{ inputs.name }}" && git pull --rebase -q && git push -q
