@@ -38,15 +38,21 @@ Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schli
 9. **Brücken zwischen Abschnitten:** Sätze, die nach vorn ziehen ("Doch genau hier wird es seltsam.", "Was niemand ahnte:").
 10. **Ehrliches Versprechen:** Titel und Einstieg dürfen neugierig machen, aber nie mehr versprechen, als das Video hält. Klickköder ohne Einlösung lässt die Zuschauer abspringen, und dann zeigt YouTube das Video weniger.
 
-## Themenwahl
-Gute Themen erfüllen mindestens drei davon:
-- **Jeder kennt es, keiner versteht es** (Alltagsdinge mit verborgener Mechanik).
-- **Vergessene oder kaum erzählte Geschichte**, besonders aus dem deutschsprachigen Raum (auf deutschem YouTube kaum behandelt, auf Englisch vielleicht schon).
-- **Ein echtes Rätsel** oder etwas, das die Wissenschaft noch nicht vollständig erklären kann.
-- **Ein verbreiteter Irrglaube**, den man mit Belegen auflösen kann.
-- **Eine Person, die etwas Unglaubliches getan oder verursacht hat.**
-- **Lässt sich mit echten Filmaufnahmen bebildern** (Orte, Natur, Menschen, Technik).
-Vermeiden: Themen, die schon hundertfach auf Deutsch erklärt wurden (z. B. Bermuda-Dreieck, Titanic, Area 51), es sei denn mit völlig neuem Blickwinkel.
+## Kanal-Konzept: CutSignal
+**Leitidee:** Das Signal, das du nicht empfangen sollst. Dinge, die direkt vor dir passieren – in deinem Kopf, in deinem Handy, an Orten, durch die du läufst – und die du nie bemerkt hast. Ziel bei jedem Video: Der Zuschauer denkt "Hab ich nie drüber nachgedacht" und schaut danach seine Umgebung anders an.
+
+**Zielgruppe:** 15–30, scrollt viel, hasst Langeweile, misstraut glatten Erklärungen, liebt das Unheimliche und das Unerklärte – will aber nicht verarscht werden.
+
+**Fünf Themensäulen (abwechseln!):**
+1. **Dein Gehirn lügt** – Wahrnehmung, Erinnerung, Halluzination, Schlaf, Zeitgefühl.
+2. **Grenzerfahrungen (POV)** – Du erlebst es selbst: Isolation, Schlafentzug, Schlafparalyse, Psychosen, Rausch (aufklärend, nie verherrlichend, keine Konsumtipps).
+3. **Gestörte Signale** – unheimliche Funksprüche, Zahlensender, gekaperte TV-Sender, verschollene Medien, Geräusche ohne Quelle.
+4. **Die dunkle Seite deines Handys** – Algorithmen, Bots, Datenspuren, Aufmerksamkeitsfallen.
+5. **Unheimliche Orte & Phänomene** – Liminal Spaces, verlassene Orte, Massenphänomene, ungelöste Fälle.
+
+**Gute Themen** haben: einen Twist, der das Alltagsbild kippt; eine echte, belegbare Grundlage; eine Szene, in die man sich hineinversetzen kann. Gemiedene Themen: alles, was schon hundertfach auf Deutsch erzählt wurde (Bermuda-Dreieck, Titanic, Area 51), es sei denn mit völlig neuem Dreh.
+
+**POV-Folgen:** Erzählt in der Du-Form ("Du wachst auf. Es ist drei Uhr dreizehn."), die Wissenschaft wird in die Szene eingewoben, nicht als Vortrag angehängt. Spekulatives (z. B. Schattenwesen) wird ausdrücklich als Gedankenspiel markiert. Bei psychischen Erkrankungen: nah dran, respektvoll, nie als Gruselshow über Betroffene; am Ende kurzer Hinweis auf Hilfe (z. B. Telefonseelsorge 0800 111 0 111).
 
 ## Titel
 - Muster, die funktionieren: Frage mit überraschender Prämisse ("Warum Helgoland fast gesprengt wurde"), kühne aber belegbare Aussage ("Dieser Mann hat das Ozonloch erfunden"), Rätsel ("Das Kind, das aus dem Nichts kam").

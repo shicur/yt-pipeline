@@ -1,35 +1,49 @@
 # Ideenliste
 
-Schreib neue Ideen als neue Zeile unter "Offen", z. B. `- [ ] Warum ist der Himmel blau?`
-Du kannst Hinweise ergänzen: `- [ ] Thema (Hinweis an Claude, z. B. Blickwinkel)`
-
-Claude nimmt jeden Tag die **oberste** offene Idee, schreibt das Skript und hakt sie ab.
-Das Video landet **privat** auf YouTube. Du schaust es in der YouTube-App an und stellst es auf "Öffentlich".
-
-**Vorschläge** werden nicht automatisch bearbeitet. Gefällt dir einer, verschieb die Zeile nach oben unter "Offen". Den Rest löschst du einfach.
+Neue Idee als Zeile unter "Offen": `- [ ] Thema (optional Hinweis an Claude)`.
+Claude nimmt jeden Tag die **oberste** offene Idee, schreibt das Skript und hakt sie ab. Das Video landet **privat** auf YouTube, du gibst es in der YouTube-App frei.
+**Vorschläge** werden nicht automatisch bearbeitet – gefällt dir einer, schieb ihn nach oben unter "Offen".
 
 ## Offen
 
-- [ ] Der Big Bang von Helgoland: Wie die Briten 1947 versuchten, eine ganze Insel zu sprengen (größte nicht-nukleare Explosion, warum Helgoland heute noch existiert)
-- [ ] Kaspar Hauser: Das Kind, das aus dem Nichts kam (Rätsel von Nürnberg 1828, Prinzen-Theorie, was neue DNA-Analysen zeigen)
+- [ ] Fünfzehn Minuten im Dunkeln: Warum gesunde Menschen in völliger Stille anfangen, Dinge zu sehen (POV; Reizentzug-Experimente, Ganzfeld-Effekt)
+- [ ] Neunzehnhundertsiebenundachtzig: Der Mann mit der Maske, der zweimal einen Fernsehsender kaperte und nie gefunden wurde (Max-Headroom-Zwischenfall)
+- [ ] Du wachst um drei Uhr auf und kannst dich nicht bewegen. Am Bettende steht jemand. (POV Schlafparalyse, warum Menschen weltweit dieselben Schattengestalten sehen)
 
 ## Vorschläge
 
-- [ ] Die erfundenen Jahrhunderte: Die Theorie, dass die Jahre 614 bis 911 nie existiert haben (Phantomzeit-Theorie, warum sie falsch ist, was sie über Geschichtsschreibung zeigt)
-- [ ] Der Mann, der zwei der größten Umweltkatastrophen erfand: Thomas Midgley (verbleites Benzin und FCKW)
-- [ ] Wie die Eisenbahn die Uhrzeit erfand: Als jede deutsche Stadt ihre eigene Zeit hatte (bis 1893)
-- [ ] Erinnerungen an Dinge, die nie passiert sind: Wie leicht man falsche Erinnerungen erzeugen kann (Elizabeth Loftus, Folgen für Gerichte)
-- [ ] Warum Wettervorhersagen nach zehn Tagen nutzlos werden (Chaostheorie, Edward Lorenz, Schmetterlingseffekt richtig erklärt)
-- [ ] Das Placebo-Rätsel: Warum Scheinmedikamente immer stärker wirken – aber nicht überall gleich
-- [ ] Wie Tauben nach Hause finden und warum die Wissenschaft es bis heute nicht ganz versteht
-- [ ] Die Rohrpost unter Berlin: Ein 400-Kilometer-Netz, das fast 100 Jahre Briefe durch die Stadt schoss
-- [ ] Das Wood Wide Web: Reden Bäume wirklich über Pilze miteinander? (Was belegt ist und was übertrieben wurde)
-- [ ] Die Banane, die wir nie probiert haben: Wie ein Pilz die Gros Michel auslöschte und jetzt die Cavendish bedroht
-- [ ] Die Pfeifsprache von La Gomera: Eine Sprache, die über Kilometer durch Täler getragen wird
-- [ ] Universe 25: Das Mäuse-Paradies, das sich selbst zerstörte, und was das Experiment wirklich zeigt (und was nicht)
-- [ ] Mittelalterliche Kirchenfenster und der Mythos, dass Glas fließt
+### Dein Gehirn lügt
+- [ ] Du bist jeden Tag ungefähr eine Stunde blind – und merkst es nie (Sakkaden-Unterdrückung)
+- [ ] Deine liebste Kindheitserinnerung könnte erfunden sein (falsche Erinnerungen, Loftus-Experimente)
+- [ ] Du hast dein eigenes Gesicht noch nie gesehen (Spiegel, Fotos, warum du dich auf Fotos hässlich findest)
+- [ ] Jamais-vu: Wenn ein Wort, das du tausendmal gesagt hast, plötzlich fremd klingt
+- [ ] Warum du nach stundenlangem Tetris Blöcke siehst, wenn du die Augen schließt (Tetris-Effekt und was dein Gehirn nachts übt)
+
+### Grenzerfahrungen (POV)
+- [ ] So klingt Schizophrenie von innen: Ein ganz normaler Dienstag, an dem die Stimmen anfangen (POV, Erfahrungsberichte Betroffener)
+- [ ] Elf Tage ohne Schlaf: Was mit Randy Gardner passierte – und warum das niemand mehr wiederholen darf (POV-Tagebuch)
+- [ ] Allein in einer Höhle, ohne Uhr: Wie Menschen jedes Zeitgefühl verlieren (Michel Siffre)
+- [ ] Wie Ketamin die Zeit verbiegt: Ein Abend, der sich wie Jahre anfühlt (aufklärend, Neurowissenschaft, keine Konsumtipps)
+- [ ] Die letzten Sekunden: Was im Gehirn passiert, wenn ein Mensch stirbt (Nahtoderfahrungen, gemessene Hirnaktivität)
+
+### Gestörte Signale
+- [ ] Zahlensender: Die Frauenstimme im Radio, die Ziffern vorlas – für Spione (Stasi- und BND-Sender, die man bis heute empfangen kann)
+- [ ] Das Brummen, das nur manche hören: Der Brummton, der Menschen in den Wahnsinn treibt
+- [ ] Verschollene Medien: Sendungen, die es gab, an die sich Tausende erinnern – und von denen keine Kopie existiert
+- [ ] UVB-76: Ein russischer Sender, der seit Jahrzehnten nur brummt – bis plötzlich jemand spricht
+
+### Die dunkle Seite deines Handys
+- [ ] Die Dead-Internet-Theorie: Wie viel von dem, was du online liest, schreibt überhaupt ein Mensch?
+- [ ] Warum du nicht aufhören kannst zu scrollen: Der Spielautomat in deiner Hosentasche
+- [ ] Was nach deinem Tod mit deinen Accounts passiert
+- [ ] Wie viel ein Datenhändler über dich weiß – nur aus deinem Standort
+
+### Unheimliche Orte & Phänomene
+- [ ] Liminal Spaces: Warum leere Orte dein Gehirn in Alarm versetzen (und warum eine ganze Generation davon besessen ist)
+- [ ] Die Tanzwut von Straßburg fünfzehnhundertachtzehn: Hunderte tanzten tagelang – manche bis zum Umfallen
+- [ ] Die Bielefeld-Verschwörung: Wie ein Witz von neunzehnhundertvierundneunzig zeigt, warum wir Verschwörungen glauben
 
 ## Erledigt
 
 - [x] Warum ist der Himmel blau? (Test) → episodes/2026-12-16-test
-- [x] Die Geisterbahnhöfe von Berlin: U-Bahnhöfe, die 28 Jahre lang niemand betreten durfte (Züge fuhren durch, Grenzsoldaten auf dem Bahnsteig) → episodes/2026-12-16-geisterbahnhoefe-berlin
+- [x] Die Geisterbahnhöfe von Berlin → episodes/2026-12-16-geisterbahnhoefe-berlin
