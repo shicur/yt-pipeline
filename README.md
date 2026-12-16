@@ -9,7 +9,7 @@ ideen.md ──► Claude schreibt Skript ──► GitHub baut Video ──► 
 
 ## Täglicher Ablauf
 1. **Idee eintragen:** In der GitHub-App `ideen.md` öffnen → Stift → neue Zeile `- [ ] Dein Thema` → speichern.
-2. **Abwarten:** Claude schreibt einmal am Tag das Skript zur obersten offenen Idee. Etwa 20 Minuten später ist das Video fertig.
+2. **Abwarten:** Claude schreibt einmal am Tag das Skript zur obersten offenen Idee. Etwa 1,5 Stunden später sind Video und Shorts fertig.
 3. **Freigeben:** YouTube-App → Profil → Deine Videos → das neue (private) Video ansehen → ✏️ → Sichtbarkeit **Öffentlich**.
    Gefällt es dir nicht: löschen und Claude im Chat sagen, was besser werden soll.
 
@@ -64,7 +64,7 @@ Läuft alles, ist der Haken grün. Bei Fehlern: Screenshot an Claude schicken.
 ---
 
 ## Gut zu wissen
-- **Stimme:** Immer dieselbe – Piper "Thorsten (high)", Programm- und Stimmversion sind fest eingestellt. Nicht ändern, damit der Kanal wiedererkennbar bleibt.
+- **Stimme:** Immer dieselbe – Chatterbox (Open Source, MIT-Lizenz), nachgebildet aus der verschlüsselten Vorlage `voice/reference.wav.enc` (Variante "intensiv": exaggeration 0.85, cfg 0.3, fester Seed). Der Schlüssel liegt im GitHub-Secret `VOICE_KEY`. Ein Video braucht dadurch ca. 1,5 Stunden Rechenzeit.
 - **Monetarisierung:** YouTube zahlt nur für Videos mit echtem Mehrwert. Deine Freigabe ist die Qualitätskontrolle, also nicht alles durchwinken. Die Skript-Regeln stehen in `SKRIPT-REGELN.md` und lassen sich jederzeit anpassen.
 - **KI-Kennzeichnung:** Die Pipeline markiert Videos automatisch als „enthält synthetische Inhalte“ (KI-Stimme).
 - **Thumbnails:** Eigene Thumbnails gehen erst, wenn dein Kanal per Telefonnummer verifiziert ist (youtube.com/verify).

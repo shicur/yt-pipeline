@@ -1,3 +1,0 @@
-a_ruhig: 22.8s Audio in 225s Rechenzeit (Faktor 9.8)
-b_lebendig: 24.7s Audio in 189s Rechenzeit (Faktor 7.6)
-c_intensiv: 26.1s Audio in 199s Rechenzeit (Faktor 7.6)

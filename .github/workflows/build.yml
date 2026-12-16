@@ -15,20 +15,24 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
 
-      - name: Werkzeuge installieren (ffmpeg, Piper-Stimme)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Werkzeuge installieren (ffmpeg, Chatterbox-Stimme)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
           pip install -q requests
-          curl -sL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
-          tar xzf piper.tgz
-          mkdir -p voices
-          V=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/de/de_DE/thorsten/high
-          curl -sL -o voices/de_DE-thorsten-high.onnx      $V/de_DE-thorsten-high.onnx
-          curl -sL -o voices/de_DE-thorsten-high.onnx.json $V/de_DE-thorsten-high.onnx.json
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+
+      - name: Stimmvorlage entschluesseln
+        env:
+          VOICE_KEY: ${{ secrets.VOICE_KEY }}
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -in voice/reference.wav.enc -out voice/reference.wav -pass "pass:$VOICE_KEY"
 
       - name: Neue Episoden bauen und privat hochladen
         env:
@@ -37,6 +41,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TTS_ENGINE: chatterbox
+          VOICE_REF: voice/reference.wav
+          VOICE_EXAGGERATION: "0.85"
+          VOICE_CFG: "0.3"
         run: |
           for d in episodes/*/; do
             case "$(basename "$d")" in _*) continue;; esac   # _beispiel usw. ueberspringen

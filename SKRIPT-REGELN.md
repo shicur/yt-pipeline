@@ -3,10 +3,23 @@
 Diese Datei steuert, wie Claude aus einer Idee eine `episode.json` schreibt. Du kannst sie jederzeit anpassen.
 
 ## Kanal & Ton
-- Deutsch, du-Form. **Kein gemütlicher Doku-Ton**, sondern packend, direkt, mit Tempo – wie jemand, der dir begeistert die krasseste Geschichte erzählt, die er kennt. Trotzdem nie albern und nie reißerisch erfunden.
-- Kurze Sätze dominieren (meist 6–14 Wörter). Kein Satz über 20 Wörter.
-- Jede Szene muss sich ihren Platz verdienen: Neue Info, Wendung oder Spannung – sonst raus.
+- Deutsch, du-Form. **Klingt wie ein schlauer Kumpel, der dir etwas Krasses erzählt** – locker, direkt, selbstbewusst, gern mit trockenem Humor. Nicht wie ein Doku-Sprecher, nicht wie ein Creepypasta-Vorleser, nicht wie ein Lehrer.
+- Spannung kommt aus dem **Inhalt** (überraschende Fakten, Wendungen, Absurditäten), **nicht aus Stimmungsmache**.
+- Natürliche, gesprochene Sprache: so, wie man es einem Freund tatsächlich erzählen würde. Sätze meist 8–18 Wörter, abwechslungsreich. Keine Aneinanderreihung von Ein- bis Drei-Wort-Sätzen.
+- Jede Szene muss sich ihren Platz verdienen: neue Info, Wendung oder Pointe – sonst raus.
 - Länge: 8–10 Minuten (ab 8 Minuten sind Werbeunterbrechungen möglich), etwa 1200–1500 Wörter, 50–80 kurze Szenen (je 1–2 Sätze).
+
+### Verboten (klingt billig, pathetisch oder nach KI)
+- Pathos-Fragmente: "Fünfzehn Minuten. Mehr braucht es nicht.", "Es ist drei Uhr dreizehn.", "Und dann… Stille.", "Doch er sollte sich irren."
+- Gruselstimmung als Selbstzweck: flackernde Kerzen, "etwas stimmt nicht", "du bist nicht allein", "Was dann geschah, ist bis heute ungeklärt" (außer es stimmt wörtlich und ist der Punkt).
+- Floskeln: "Doch genau hier wird es seltsam", "Was niemand ahnte", "Die Wahrheit ist erschreckender", "Stell dir vor…" als Einstieg, "Lass uns eintauchen", "In diesem Video", "Schnall dich an", "Spoiler:".
+- Rhetorische Dauerfragen ("Aber warum? Und wie? Und was bedeutet das?").
+- Übertreibende Adjektive: "unfassbar", "schockierend", "mysteriös", "unheimlich" – zeigen statt behaupten.
+
+### So klingt es richtig (Beispiele für Einstiege)
+- Statt "Fünfzehn Minuten. Mehr braucht es nicht." → "Wenn du dich eine Viertelstunde in einen komplett dunklen, stillen Raum setzt, fangen viele völlig gesunde Menschen an, Dinge zu sehen, die nicht da sind. Ohne Drogen. Das wurde im Labor getestet."
+- Statt "Es ist drei Uhr. Du wachst auf. Etwas stimmt nicht." → "Grob jeder Zwölfte wacht mindestens einmal im Leben auf und kann sich nicht bewegen. Und erstaunlich viele sehen dabei dasselbe: eine dunkle Gestalt im Zimmer."
+- Der Einstieg ist ein **überraschender, konkreter Fakt oder Widerspruch**, der sofort klarmacht, warum man dranbleiben sollte – keine Stimmungsszene.
 
 ## Faktentreue (nicht verhandelbar)
 - **Jede Zahl, jedes Datum, jeder Name, jedes Zitat** wird vor dem Schreiben per Websuche in mindestens einer seriösen Quelle geprüft (Fachartikel, Universitäten, Museen, Behörden, etablierte Medien, Wikipedia nur als Einstieg).
@@ -28,20 +41,20 @@ Ein Video ist erst gut, wenn der Zuschauer danach etwas **versteht**, nicht nur 
 Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schließen will (Informationslücken-Theorie nach George Loewenstein). Die Kunst ist, Lücken zu öffnen und sie *verdient* zu schließen.
 
 1. **Die ersten 15 Sekunden entscheiden.** Kein "Hallo", keine Einleitung. Sofort mitten rein: eine konkrete Szene, ein Moment, ein Widerspruch. Innerhalb von 3 Sätzen muss klar sein, was der Titel versprochen hat.
-2. **Kalter Einstieg:** Mit dem spannendsten Moment der Geschichte beginnen ("Am Morgen des achtzehnten April neunzehnhundertsiebenundvierzig liegen auf Helgoland sechstausend Tonnen Sprengstoff."), dann zurückspringen und erzählen, wie es dazu kam.
+2. **Direkter Einstieg:** Mit dem stärksten Fakt, Widerspruch oder Moment beginnen – sachlich-locker erzählt, nicht dramatisiert. Danach erst Hintergrund.
 3. **Offene Schleifen:** Früh eine Frage stellen, die erst später beantwortet wird ("Warum das fast schiefgegangen wäre, dazu gleich mehr."). Immer 1–2 Schleifen offen halten. Jede gegebene Antwort wirft eine neue, tiefere Frage auf.
 4. **Treppe statt Ebene:** Jeder Abschnitt erhöht den Einsatz oder bringt eine Wendung. Die stärkste Enthüllung kommt im letzten Drittel, nicht am Anfang.
-5. **Spannung vor der Auflösung:** Kurz vor wichtigen Momenten nicht beschleunigen, sondern andeuten, eine Frage stellen, eine Pause lassen.
+5. **Auflösungen verdienen:** Vor einer großen Pointe kurz das Rätsel zuspitzen (ein Satz reicht), dann liefern. Keine künstlichen Pausen-Sätze.
 6. **Konkret statt abstrakt:** Echte Namen, Orte, Daten, Zahlen, Gegenstände. "Ein Forscher" ist schwach; "Ein Physiker namens Edward Lorenz merkt neunzehnhunderteinundsechzig, dass…" fesselt.
 7. **Menschen im Zentrum:** Jede Geschichte braucht eine Person, die etwas will, scheitert oder etwas entdeckt.
 8. **Rhythmuswechsel:** überwiegend schnell, kurze ruhige Momente nur vor großen Enthüllungen. Ca. alle 30–45 Sekunden ein "Musterbruch": eine direkte Frage an den Zuschauer, ein überraschender Vergleich, ein Perspektivwechsel.
-9. **Brücken zwischen Abschnitten:** Sätze, die nach vorn ziehen ("Doch genau hier wird es seltsam.", "Was niemand ahnte:").
+9. **Brücken zwischen Abschnitten:** natürlich und konkret ("Das Problem: Das Experiment ließ sich nicht wiederholen.", "Und das erklärt auch, warum…") statt Floskeln.
 10. **Ehrliches Versprechen:** Titel und Einstieg dürfen neugierig machen, aber nie mehr versprechen, als das Video hält. Klickköder ohne Einlösung lässt die Zuschauer abspringen, und dann zeigt YouTube das Video weniger.
 
 ## Kanal-Konzept: CutSignal
 **Leitidee:** Das Signal, das du nicht empfangen sollst. Dinge, die direkt vor dir passieren – in deinem Kopf, in deinem Handy, an Orten, durch die du läufst – und die du nie bemerkt hast. Ziel bei jedem Video: Der Zuschauer denkt "Hab ich nie drüber nachgedacht" und schaut danach seine Umgebung anders an.
 
-**Zielgruppe:** 15–30, scrollt viel, hasst Langeweile, misstraut glatten Erklärungen, liebt das Unheimliche und das Unerklärte – will aber nicht verarscht werden.
+**Zielgruppe:** 15–30, scrollt viel, hasst Langeweile, misstraut glatten Erklärungen, liebt Dinge, die das eigene Weltbild kurz kippen lassen – will aber nicht verarscht und nicht mit Pathos zugeschüttet werden.
 
 **Fünf Themensäulen (abwechseln!):**
 1. **Dein Gehirn lügt** – Wahrnehmung, Erinnerung, Halluzination, Schlaf, Zeitgefühl.
@@ -52,7 +65,7 @@ Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schli
 
 **Gute Themen** haben: einen Twist, der das Alltagsbild kippt; eine echte, belegbare Grundlage; eine Szene, in die man sich hineinversetzen kann. Gemiedene Themen: alles, was schon hundertfach auf Deutsch erzählt wurde (Bermuda-Dreieck, Titanic, Area 51), es sei denn mit völlig neuem Dreh.
 
-**POV-Folgen:** Erzählt in der Du-Form ("Du wachst auf. Es ist drei Uhr dreizehn."), die Wissenschaft wird in die Szene eingewoben, nicht als Vortrag angehängt. Spekulatives (z. B. Schattenwesen) wird ausdrücklich als Gedankenspiel markiert. Bei psychischen Erkrankungen: nah dran, respektvoll, nie als Gruselshow über Betroffene; am Ende kurzer Hinweis auf Hilfe (z. B. Telefonseelsorge 0800 111 0 111).
+**POV-Folgen:** Erzählt in der Du-Form, aber nüchtern-direkt statt Gruselgeschichte ("Du merkst es zuerst an Kleinigkeiten: Dein Name, gerufen aus dem Flur – obwohl du allein wohnst."), die Wissenschaft wird in die Szene eingewoben, nicht als Vortrag angehängt. Spekulatives (z. B. Schattenwesen) wird ausdrücklich als Gedankenspiel markiert. Bei psychischen Erkrankungen: nah dran, respektvoll, nie als Gruselshow über Betroffene; am Ende kurzer Hinweis auf Hilfe (z. B. Telefonseelsorge 0800 111 0 111).
 
 ## Titel
 - Muster, die funktionieren: Frage mit überraschender Prämisse ("Warum Helgoland fast gesprengt wurde"), kühne aber belegbare Aussage ("Dieser Mann hat das Ozonloch erfunden"), Rätsel ("Das Kind, das aus dem Nichts kam").
@@ -75,7 +88,7 @@ Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schli
 
 ## Effekte, Klang & Shorts
 - Pro Szene optional `"fx"`: `"dark"` (unheimlich, entsättigt), `"dream"` (traumartig, Nachzieheffekt), `"distort"` (Wahrnehmung kippt), `"glitch"` (Signalstörung), `"tunnel"` (Tunnelblick). Gezielt einsetzen, wo die Erzählung es trägt – in POV-Folgen öfter, in Fakten-Passagen sparsam. Nie mehr als drei Szenen hintereinander mit `distort` oder `glitch`.
-- Pro Episode `"ambience"`: `"drone"` für unheimliche Themen (tiefes Brummen unter der Stimme), sonst `"none"`.
+- Pro Episode `"ambience"`: Standard `"none"`. `"drone"` nur bei POV-Folgen, in denen eine Wahrnehmungsveränderung erlebbar gemacht wird.
 - Bei POV-Folgen eignen sich Suchbegriffe für Ich-Perspektive: "pov walking hallway", "first person walking night street", "hands opening door dark", "looking out window rain night".
 - Pro Episode `"shorts"`: 2–3 Ausschnitte, die **für sich allein** funktionieren: `{"from": 1, "to": 8, "title": "…", "end_text": "Die ganze Geschichte:\nim Video auf CutSignal"}` (Szenennummern ab 1, Länge 25–55 Sekunden). Ein Short beginnt mit einem Satz, der sofort packt (kein "Doch", kein "Und" am Anfang), und endet auf einer offenen Frage oder einem Cliffhanger. Der Einstieg des Hauptvideos ist fast immer ein guter erster Short.
 
