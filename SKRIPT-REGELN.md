@@ -68,8 +68,27 @@ Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schli
 **POV-Folgen:** Erzählt in der Du-Form, aber nüchtern-direkt statt Gruselgeschichte ("Du merkst es zuerst an Kleinigkeiten: Dein Name, gerufen aus dem Flur – obwohl du allein wohnst."), die Wissenschaft wird in die Szene eingewoben, nicht als Vortrag angehängt. Spekulatives (z. B. Schattenwesen) wird ausdrücklich als Gedankenspiel markiert. Bei psychischen Erkrankungen: nah dran, respektvoll, nie als Gruselshow über Betroffene; am Ende kurzer Hinweis auf Hilfe (z. B. Telefonseelsorge 0800 111 0 111).
 
 ## Titel
-- Muster, die funktionieren: Frage mit überraschender Prämisse ("Warum Helgoland fast gesprengt wurde"), kühne aber belegbare Aussage ("Dieser Mann hat das Ozonloch erfunden"), Rätsel ("Das Kind, das aus dem Nichts kam").
-- Konkretes Detail im Titel schlägt vage Spannung ("Diese Sache wird dich schockieren" ist verboten).
+- **Kurz: höchstens 45 Zeichen, ideal 25–40.** Auf dem Handy wird alles danach abgeschnitten.
+- Ein klarer Gedanke, der neugierig macht. Konkret statt vage.
+- Muster: kühne, belegbare Aussage ("Dein Gehirn erfindet Gesichter"), direkte Ansprache ("Du bist jeden Tag blind"), Widerspruch ("Stille macht Menschen verrückt"), Zahl + Twist ("15 Minuten Dunkelheit reichen").
+- Ziffern im Titel erlaubt und erwünscht (15 statt fünfzehn).
+- Keine Doppelpunkt-Untertitel-Konstruktionen, keine Wörter wie "schockierend", "unglaublich", keine Großbuchstaben-Schreierei, kein Emoji-Spam (höchstens eins, nur wenn es passt).
+- Kurz-Titel für Shorts: höchstens 35 Zeichen, eigene Formulierung, nicht einfach den Videotitel kopieren.
+- `thumbnail_text`: 2–4 Wörter, ergänzt den Titel statt ihn zu wiederholen.
+
+## Beschreibung & Hashtags
+`description` ist so aufgebaut:
+1. **Erste Zeile (sichtbar in Suche und unter dem Video, max. 120 Zeichen):** ein Satz, der neugierig macht und die wichtigsten Suchbegriffe enthält.
+2. 2–3 kurze Sätze, worum es geht – locker formuliert, keine Inhaltsangabe Szene für Szene.
+3. Eine Frage an die Zuschauer ("Hast du sowas schon mal erlebt?").
+4. "Quellen:" mit 2–5 seriösen Quellen (Name + URL).
+5. Letzte Zeile: **3–5 Hashtags** – die ersten drei erscheinen über dem Titel, also die wichtigsten zuerst. Mischung: 1–2 breite, viel gesuchte (#psychologie, #gehirn, #wissen, #fakten), 1–2 themenspezifische (#schlafparalyse, #halluzinationen), optional 1 englischer, wenn das Thema international gesucht wird (#psychology). Kleinschreibung, keine erfundenen Fantasie-Hashtags, keine Hashtags ohne Bezug zum Video (YouTube straft das ab).
+- `tags`: 8–15 Suchbegriffe, wie Leute sie wirklich eintippen würden (auch umgangssprachlich und Tippvarianten, z. B. "halluzinationen ohne drogen", "warum sehe ich gesichter im dunkeln").
+- Shorts bekommen in ihrer Beschreibung automatisch den Link zum Hauptvideo und #shorts; `shorts[].hashtags` (optional, 2–3) ergänzt themenspezifische.
+
+## Einfache, direkte Sprache
+- Keine unnötigen Einschränkungen und Füllwörter: "Menschen" statt "gesunde Menschen", "Forscher" statt "ein Team von Wissenschaftlern der Universität", außer das Detail ist der Punkt.
+- Alltagswörter statt Fachjargon; Fachbegriffe nur, wenn sie danach in einem halben Satz erklärt werden.
 
 ## Für die Stimme (Piper liest alles wörtlich vor)
 - Zahlen ausschreiben: "fünfundzwanzig", "neunzehnhundertneunundachtzig".

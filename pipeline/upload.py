@@ -51,7 +51,12 @@ def upload(ep_dir: Path):
     auth = {"Authorization": f"Bearer {token}"}
 
     description = ep.get("description", "").strip()
-    description += "\n\nVideomaterial: Pixabay (pixabay.com)"
+    # Credits vor die Hashtag-Zeile setzen, damit die Hashtags am Ende bleiben
+    lines = description.split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        description = "\n".join(lines[:-1]).rstrip() + "\nVideomaterial: Pixabay (pixabay.com)\n\n" + lines[-1]
+    else:
+        description += "\n\nVideomaterial: Pixabay (pixabay.com)"
     meta = {
         "snippet": {
             "title": ep["title"][:100],
@@ -84,10 +89,11 @@ def upload(ep_dir: Path):
         f = ep_dir / "build" / "shorts" / f"short_{n}.mp4"
         if not f.exists():
             continue
-        title = (sp.get("title") or ep["title"])[:90] + " #shorts"
+        title = (sp.get("title") or ep["title"])[:60] + " #shorts"
+        tags_line = " ".join(sp.get("hashtags", []))
         smeta = {"snippet": {**meta["snippet"], "title": title,
                              "description": f"Die ganze Geschichte: https://youtu.be/{vid}\n\n"
-                                            + ep.get("description", "")[:3000] + "\n\n#shorts"},
+                                            + ep.get("description", "")[:3000] + "\n\n#shorts " + tags_line},
                  "status": meta["status"]}
         sid = _send(f, smeta, auth)
         print(f"Short {n} hochgeladen (privat): https://youtu.be/{sid}")

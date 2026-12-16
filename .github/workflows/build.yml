@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # immer den neuesten Stand (verhindert doppelte Uploads)
 
       - uses: actions/setup-python@v5
         with:
