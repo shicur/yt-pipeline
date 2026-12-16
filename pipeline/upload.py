@@ -33,7 +33,7 @@ def upload(ep_dir: Path):
     auth = {"Authorization": f"Bearer {token}"}
 
     description = ep.get("description", "").strip()
-    description += "\n\nVideomaterial: Pexels (pexels.com)"
+    description += "\n\nVideomaterial: Pixabay (pixabay.com)"
     meta = {
         "snippet": {
             "title": ep["title"][:100],

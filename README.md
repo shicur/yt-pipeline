@@ -4,7 +4,7 @@
 
 ```
 ideen.md ──► Claude schreibt Skript ──► GitHub baut Video ──► YouTube (privat) ──► du gibst frei
- (iPhone)      (täglich, automatisch)    (Pexels + Piper-Stimme)                 (YouTube-App)
+ (iPhone)      (täglich, automatisch)    (Pixabay + Piper-Stimme)                 (YouTube-App)
 ```
 
 ## Täglicher Ablauf
@@ -19,10 +19,10 @@ Wenn du ein Skript vor dem Bauen selbst prüfen oder ändern willst: Die Datei l
 
 ## Einmalige Einrichtung (am besten in Safari)
 
-### 1. Pexels-Schlüssel (Stockvideos)
-1. pexels.com/api öffnen → kostenlos registrieren.
-2. Kurz beschreiben, wofür (z. B. „Automatische Erklärvideos für meinen YouTube-Kanal“).
-3. Den angezeigten **API Key** kopieren.
+### 1. Pixabay-Schlüssel (Stockvideos)
+1. pixabay.com öffnen → kostenlos registrieren (oben „Beitreten“) und E-Mail bestätigen.
+2. Angemeldet **pixabay.com/api/docs/** öffnen → etwas runterscrollen bis „Parameters“.
+3. Bei **key (required)** steht dein Schlüssel (grün hinterlegt) → kopieren.
 
 ### 2. YouTube-Zugang (Google Cloud, kostenlos)
 1. **console.cloud.google.com** öffnen, mit dem Google-Konto deines YouTube-Kanals anmelden.
@@ -50,7 +50,7 @@ Safari → `github.com/shicur/yt-pipeline/settings/secrets/actions` (ggf. unten 
 
 | Name | Inhalt |
 |---|---|
-| `PEXELS_API_KEY` | Pexels API Key |
+| `PIXABAY_API_KEY` | Pixabay-Schlüssel |
 | `YT_CLIENT_ID` | Client-ID |
 | `YT_CLIENT_SECRET` | Clientschlüssel |
 | `YT_REFRESH_TOKEN` | Refresh token |
@@ -67,5 +67,5 @@ Läuft alles, ist der Haken grün. Bei Fehlern: Screenshot an Claude schicken.
 - **Monetarisierung:** YouTube zahlt nur für Videos mit echtem Mehrwert. Deine Freigabe ist die Qualitätskontrolle, also nicht alles durchwinken. Die Skript-Regeln stehen in `SKRIPT-REGELN.md` und lassen sich jederzeit anpassen.
 - **KI-Kennzeichnung:** Die Pipeline markiert Videos automatisch als „enthält synthetische Inhalte“ (KI-Stimme).
 - **Thumbnails:** Eigene Thumbnails gehen erst, wenn dein Kanal per Telefonnummer verifiziert ist (youtube.com/verify).
-- **Grenzen:** Ca. 6 Uploads pro Tag (YouTube-Kontingent), 200 Pexels-Suchen pro Stunde – beides reicht locker.
+- **Grenzen:** Ca. 6 Uploads pro Tag (YouTube-Kontingent), 100 Pixabay-Suchen pro Minute – beides reicht locker.
 - **Falls der Upload scheitert:** Das fertige Video liegt 7 Tage lang unter Actions → Lauf → „Artifacts“ zum Download.

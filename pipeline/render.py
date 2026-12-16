@@ -100,6 +100,52 @@ def pexels_clips(query, n, dest_dir):
     return paths
 
 
+PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "")
+
+
+def pixabay_clips(query, n, dest_dir):
+    """Wie pexels_clips, aber ueber die kostenlose Pixabay-API."""
+    import requests
+    found = []
+    for q in [query, " ".join(query.split()[:2]), "nature landscape"]:
+        resp = requests.get("https://pixabay.com/api/videos/", timeout=30, params={
+            "key": PIXABAY_KEY, "q": q[:100], "per_page": 50, "safesearch": "true"})
+        resp.raise_for_status()
+        hits = [h for h in resp.json().get("hits", []) if h["id"] not in _used_ids]
+        random.shuffle(hits)
+        for h in hits:
+            v = h.get("videos", {})
+            best = next((v[s] for s in ("large", "medium")
+                         if v.get(s, {}).get("url") and v[s].get("width", 0) >= 1280), None)
+            if not best:
+                continue
+            _used_ids.add(h["id"])
+            found.append((h["id"], best["url"]))
+            if len(found) >= n:
+                break
+        if len(found) >= n:
+            break
+    paths = []
+    for vid, link in found:
+        p = dest_dir / f"pixabay_{vid}.mp4"
+        if not p.exists():
+            with requests.get(link, stream=True, timeout=120) as r:
+                r.raise_for_status()
+                with open(p, "wb") as fh:
+                    for chunk in r.iter_content(1 << 20):
+                        fh.write(chunk)
+        paths.append(p)
+    return paths
+
+
+def stock_clips(query, n, dest_dir):
+    if PIXABAY_KEY:
+        return pixabay_clips(query, n, dest_dir)
+    if PEXELS_KEY:
+        return pexels_clips(query, n, dest_dir)
+    raise RuntimeError("Kein Stockvideo-Schluessel: GitHub-Secret PIXABAY_API_KEY fehlt.")
+
+
 def dummy_clips(n, dest_dir, tag):
     paths = []
     for i in range(n):
@@ -196,7 +242,7 @@ def build(ep_dir: Path):
         timeline.append((t, secs - SCENE_GAP, sc["text"]))
 
         n = max(1, int(secs // MAX_SHOT) + (1 if secs % MAX_SHOT > 1.5 else 0))
-        clips = dummy_clips(n, tmp, i) if DRY else pexels_clips(sc["search"], n, tmp)
+        clips = dummy_clips(n, tmp, i) if DRY else stock_clips(sc["search"], n, tmp)
         if not clips:
             raise RuntimeError(f"Keine Clips gefunden fuer: {sc['search']}")
         per = secs / n
