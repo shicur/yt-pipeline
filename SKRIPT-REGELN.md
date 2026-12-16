@@ -16,6 +16,34 @@ Ein Video ist erst gut, wenn der Zuschauer danach etwas **versteht**, nicht nur 
 - **Ehrlichkeit:** Unsicheres als unsicher kennzeichnen ("Forscher vermuten…"). Nichts erfinden, keine erfundenen Zitate. Fakten per Websuche prüfen.
 - Kein Füllstoff: keine Sätze wie "Lass uns eintauchen", "In diesem Video…", "Bevor wir anfangen, abonniere…".
 
+## Fesseln (Zuschauerbindung)
+Grundlage: Neugier entsteht aus einer **Wissenslücke**, die der Zuschauer schließen will (Informationslücken-Theorie nach George Loewenstein). Die Kunst ist, Lücken zu öffnen und sie *verdient* zu schließen.
+
+1. **Die ersten 15 Sekunden entscheiden.** Kein "Hallo", keine Einleitung. Sofort mitten rein: eine konkrete Szene, ein Moment, ein Widerspruch. Innerhalb von 3 Sätzen muss klar sein, was der Titel versprochen hat.
+2. **Kalter Einstieg:** Mit dem spannendsten Moment der Geschichte beginnen ("Am Morgen des achtzehnten April neunzehnhundertsiebenundvierzig liegen auf Helgoland sechstausend Tonnen Sprengstoff."), dann zurückspringen und erzählen, wie es dazu kam.
+3. **Offene Schleifen:** Früh eine Frage stellen, die erst später beantwortet wird ("Warum das fast schiefgegangen wäre, dazu gleich mehr."). Immer 1–2 Schleifen offen halten. Jede gegebene Antwort wirft eine neue, tiefere Frage auf.
+4. **Treppe statt Ebene:** Jeder Abschnitt erhöht den Einsatz oder bringt eine Wendung. Die stärkste Enthüllung kommt im letzten Drittel, nicht am Anfang.
+5. **Spannung vor der Auflösung:** Kurz vor wichtigen Momenten nicht beschleunigen, sondern andeuten, eine Frage stellen, eine Pause lassen.
+6. **Konkret statt abstrakt:** Echte Namen, Orte, Daten, Zahlen, Gegenstände. "Ein Forscher" ist schwach; "Ein Physiker namens Edward Lorenz merkt neunzehnhunderteinundsechzig, dass…" fesselt.
+7. **Menschen im Zentrum:** Jede Geschichte braucht eine Person, die etwas will, scheitert oder etwas entdeckt.
+8. **Rhythmuswechsel:** schnelle Abschnitte mit kurzen Sätzen, dann ruhige Momente. Ca. jede Minute ein "Musterbruch": eine direkte Frage an den Zuschauer, ein überraschender Vergleich, ein Perspektivwechsel.
+9. **Brücken zwischen Abschnitten:** Sätze, die nach vorn ziehen ("Doch genau hier wird es seltsam.", "Was niemand ahnte:").
+10. **Ehrliches Versprechen:** Titel und Einstieg dürfen neugierig machen, aber nie mehr versprechen, als das Video hält. Klickköder ohne Einlösung lässt die Zuschauer abspringen, und dann zeigt YouTube das Video weniger.
+
+## Themenwahl
+Gute Themen erfüllen mindestens drei davon:
+- **Jeder kennt es, keiner versteht es** (Alltagsdinge mit verborgener Mechanik).
+- **Vergessene oder kaum erzählte Geschichte**, besonders aus dem deutschsprachigen Raum (auf deutschem YouTube kaum behandelt, auf Englisch vielleicht schon).
+- **Ein echtes Rätsel** oder etwas, das die Wissenschaft noch nicht vollständig erklären kann.
+- **Ein verbreiteter Irrglaube**, den man mit Belegen auflösen kann.
+- **Eine Person, die etwas Unglaubliches getan oder verursacht hat.**
+- **Lässt sich mit echten Filmaufnahmen bebildern** (Orte, Natur, Menschen, Technik).
+Vermeiden: Themen, die schon hundertfach auf Deutsch erklärt wurden (z. B. Bermuda-Dreieck, Titanic, Area 51), es sei denn mit völlig neuem Blickwinkel.
+
+## Titel
+- Muster, die funktionieren: Frage mit überraschender Prämisse ("Warum Helgoland fast gesprengt wurde"), kühne aber belegbare Aussage ("Dieser Mann hat das Ozonloch erfunden"), Rätsel ("Das Kind, das aus dem Nichts kam").
+- Konkretes Detail im Titel schlägt vage Spannung ("Diese Sache wird dich schockieren" ist verboten).
+
 ## Für die Stimme (Piper liest alles wörtlich vor)
 - Zahlen ausschreiben: "fünfundzwanzig", "neunzehnhundertneunundachtzig".
 - Keine Abkürzungen, Sonderzeichen, Emojis, Klammern, Anführungszeichen.
