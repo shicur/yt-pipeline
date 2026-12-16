@@ -23,9 +23,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q gdown
-          mkdir -p dl && cd dl
-          for u in ${{ inputs.urls }}; do gdown --folder "$u" 2>&1 | tail -8 || true; done
-          cd ..
+          python pipeline/drive_dl.py dl ${{ inputs.urls }}
           out="quellen/${{ inputs.name }}"; mkdir -p "$out"
           { echo "# Quellmaterial ${{ inputs.name }}"; echo; echo "| Datei | Groesse | Dauer | Aufloesung |"; echo "|---|---|---|---|"; } > "$out/LISTE.md"
           i=0
