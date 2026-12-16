@@ -1,0 +1,10 @@
+{
+  "_hinweis": "Stellschrauben des Kanals. Werden von der woechentlichen Auswertung angepasst. Werte im episode.json haben Vorrang.",
+  "visual": "images",
+  "stil": "graphic_novel",
+  "stimme": {"exaggeration": 0.85, "cfg": 0.3, "temperature": 0.7},
+  "sekunden_pro_bild": 5.0,
+  "sekunden_pro_clip": 3.5,
+  "shorts_pro_video": 3,
+  "titel_max_zeichen": 45
+}

@@ -22,14 +22,25 @@ import textwrap
 from pathlib import Path
 
 W, H, FPS = 1920, 1080, 30
-MAX_SHOT_IMG = 5.0     # Sekunden pro gezeichnetem Bild
-MAX_SHOT = 3.5          # Sekunden, bevor ein neuer Clip kommt (schneller Schnitt)
 SCENE_GAP = 0.2        # Pause zwischen Szenen (Sekunden)
 DRY = os.environ.get("DRY_RUN") == "1"
 PIPER_BIN = os.environ.get("PIPER_BIN", "piper/piper")
 PIPER_MODEL = os.environ.get("PIPER_MODEL", "voices/de_DE-thorsten-high.onnx")
 PEXELS_KEY = os.environ.get("PEXELS_API_KEY", "")
 FONT = os.environ.get("SUB_FONT", "DejaVu Sans")
+
+
+def kanal():
+    p = Path(__file__).resolve().parent.parent / "kanal.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+K = kanal()
+MAX_SHOT_IMG = float(K.get("sekunden_pro_bild", 5.0))
+MAX_SHOT = float(K.get("sekunden_pro_clip", 3.5))
 
 
 def run(cmd, **kw):
@@ -271,7 +282,7 @@ def build(ep_dir: Path):
     tmp = work / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     random.seed(ep.get("title", ""))
-    visual = ep.get("visual", "stock")
+    visual = ep.get("visual", K.get("visual", "stock"))
 
     shots, audio_parts, timeline, overlays, scene_times = [], [], [], [], []
     t = 0.0

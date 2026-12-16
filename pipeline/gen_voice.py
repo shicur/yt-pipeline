@@ -4,7 +4,16 @@ import json
 import sys
 from pathlib import Path
 
+import os
+
 sys.path.insert(0, str(Path(__file__).parent))
+try:
+    _k = json.loads((Path(__file__).resolve().parent.parent / "kanal.json").read_text(encoding="utf-8"))["stimme"]
+    os.environ["VOICE_EXAGGERATION"] = str(_k["exaggeration"])
+    os.environ["VOICE_CFG"] = str(_k["cfg"])
+    os.environ["VOICE_TEMPERATURE"] = str(_k.get("temperature", 0.7))
+except Exception:
+    pass
 from render import tts  # noqa: E402
 
 ep_dir = Path(sys.argv[1])

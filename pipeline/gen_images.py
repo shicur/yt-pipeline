@@ -13,7 +13,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 WORDS_PER_SEC = 2.3
-SECS_PER_IMAGE = 5.0
+try:
+    K = json.loads((Path(__file__).resolve().parent.parent / "kanal.json").read_text(encoding="utf-8"))
+except Exception:
+    K = {}
+SECS_PER_IMAGE = float(K.get("sekunden_pro_bild", 5.0))
 
 
 def plan(ep):
@@ -31,7 +35,8 @@ if __name__ == "__main__":
     ep_dir, part, parts = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     from images import STYLES, generate
-    style = STYLES.get(ep.get("style", "flat"), ep.get("style", ""))
+    st = ep.get("style", K.get("stil", "graphic_novel"))
+    style = STYLES.get(st, st)
     out = ep_dir / "build" / "images"
     out.mkdir(parents=True, exist_ok=True)
     jobs = plan(ep)

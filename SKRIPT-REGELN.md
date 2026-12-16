@@ -2,6 +2,10 @@
 
 Diese Datei steuert, wie Claude aus einer Idee eine `episode.json` schreibt. Du kannst sie jederzeit anpassen.
 
+**Immer zusätzlich lesen:** `LERNEN.md` (Gedächtnis: Feedback + Erkenntnisse aus den Zahlen) und `kanal.json` (aktuelle Stellschrauben: Stil, Stimme, Schnitt). Neuere Erkenntnisse in LERNEN.md haben Vorrang vor älteren Regeln hier.
+
+**Bildmodus (Standard):** gezeichnete Bilder statt Stockvideos. Pro Szene `"image"`: ein **englischer** Bild-Prompt, der genau beschreibt, was zu sehen ist (Motiv, Perspektive, Licht, Stimmung) – kein Text, keine Schrift im Bild, keine echten Personen/Marken. Für längere Szenen optional `"images": [...]` mit 2–3 Prompts für Abwechslung. Der Stil-Zusatz kommt automatisch aus kanal.json. `search` bleibt als Fallback.
+
 ## Kanal & Ton
 - Deutsch, du-Form. **Klingt wie ein schlauer Kumpel, der dir etwas Krasses erzählt** – locker, direkt, selbstbewusst, gern mit trockenem Humor. Nicht wie ein Doku-Sprecher, nicht wie ein Creepypasta-Vorleser, nicht wie ein Lehrer.
 - Spannung kommt aus dem **Inhalt** (überraschende Fakten, Wendungen, Absurditäten), **nicht aus Stimmungsmache**.

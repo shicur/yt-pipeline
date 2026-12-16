@@ -57,7 +57,7 @@ jobs:
           fi
           echo "dir=$d" >> "$GITHUB_OUTPUT"
           img=no
-          [ -n "$d" ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('$d/episode.json')).get('visual')=='images' else 1)" && img=yes
+          [ -n "$d" ] && python3 -c "import json,sys;e=json.load(open('$d/episode.json'));k=json.load(open('kanal.json'));sys.exit(0 if e.get('visual',k.get('visual'))=='images' else 1)" && img=yes
           echo "images=$img" >> "$GITHUB_OUTPUT"
           echo "Episode: ${d:-keine offen}, Bilder: $img"
       - uses: actions/upload-artifact@v4
@@ -91,8 +91,6 @@ jobs:
           VOICE_KEY: ${{ secrets.VOICE_KEY }}
           TTS_ENGINE: chatterbox
           VOICE_REF: voice/reference.wav
-          VOICE_EXAGGERATION: "0.85"
-          VOICE_CFG: "0.3"
         run: |
           openssl enc -d -aes-256-cbc -pbkdf2 -in voice/reference.wav.enc -out voice/reference.wav -pass "pass:$VOICE_KEY"
           python pipeline/gen_voice.py "${{ needs.prepare.outputs.dir }}"
@@ -173,9 +171,10 @@ jobs:
           python pipeline/shorts.py "$d"
           python pipeline/upload.py "$d"
           cp "$d/build/thumbnail.jpg" "$d/thumbnail.jpg" 2>/dev/null || true
+          cp "$d/build/timeline.json" "$d/timeline.json" 2>/dev/null || true
           git config user.name "yt-pipeline-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add "$d/episode.json" "$d/uploaded.json" "$d/thumbnail.jpg"
+          git add "$d/episode.json" "$d/uploaded.json" "$d/thumbnail.jpg" "$d/timeline.json"
           git commit -m "Hochgeladen: $d"
           git pull --rebase -q && git push -q
       - name: Weitere offene Episoden? Dann neu starten
