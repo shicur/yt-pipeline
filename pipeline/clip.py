@@ -222,6 +222,11 @@ def cut_one(src, tr, c, n, d):
         enc.stdin.close()
         enc.wait()
         cap.release()
+    elif w / h < 0.7:
+        # Quelle ist schon Hochformat: nur auf 1080x1920 bringen
+        run(["ffmpeg", "-y", "-i", str(seg), "-vf",
+             f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase,crop={OUT_W}:{OUT_H},format=yuv420p",
+             "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(video)])
     else:
         # kein Gesicht: ganzes Bild mittig, Hintergrund unscharf aufgefuellt
         run(["ffmpeg", "-y", "-i", str(seg), "-filter_complex",
@@ -237,7 +242,7 @@ def cut_one(src, tr, c, n, d):
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "192k",
          "-shortest", "-movflags", "+faststart", str(out)])
-    print(f"Clip {n}: {end - start:.1f}s, {'Gesicht verfolgt' if track else 'Unschaerfe-Layout'} -> {out}")
+    print(f"Clip {n}: {end - start:.1f}s, {'Gesicht verfolgt' if track else ('Hochformat' if w / h < 0.7 else 'Unschaerfe-Layout')} -> {out}")
     return out
 
 
