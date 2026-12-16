@@ -1,0 +1,45 @@
+name: Quellmaterial pruefen (Google Drive)
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Drive-Ordner-Links, mit Leerzeichen getrennt"
+        required: true
+      name:
+        description: "Kurzname (Ordner unter quellen/)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Laden und sichten
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q gdown
+          mkdir -p dl && cd dl
+          for u in ${{ inputs.urls }}; do gdown --folder --remaining-ok "$u" 2>&1 | tail -5 || true; done
+          cd ..
+          out="quellen/${{ inputs.name }}"; mkdir -p "$out"
+          { echo "# Quellmaterial ${{ inputs.name }}"; echo; echo "| Datei | Groesse | Dauer | Aufloesung |"; echo "|---|---|---|---|"; } > "$out/LISTE.md"
+          i=0
+          find dl -type f | sort | while read f; do
+            sz=$(du -h "$f" | cut -f1)
+            info=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height:format=duration -of csv=p=0 "$f" 2>/dev/null | tr '\n' ' ')
+            echo "| ${f#dl/} | $sz | $info |" >> "$out/LISTE.md"
+            case "$f" in *.mp4|*.mov|*.MP4|*.MOV|*.webm|*.mkv)
+              i=$((i+1)); d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+              step=$(( (d>8 ? d : 8) / 8 ))
+              ffmpeg -v error -y -i "$f" -vf "fps=1/$step,scale=240:-1,tile=4x2" -frames:v 1 "$out/sheet_$(printf %02d $i).jpg" || true
+              echo "sheet_$(printf %02d $i).jpg = ${f#dl/}" >> "$out/SHEETS.txt";;
+            esac
+          done
+          cat "$out/LISTE.md"
+          git config user.name "yt-pipeline-bot"; git config user.email "bot@users.noreply.github.com"
+          git add "$out" && git commit -qm "Quellmaterial gesichtet: ${{ inputs.name }}" && git pull -q --rebase && git push -q
