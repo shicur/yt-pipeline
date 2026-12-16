@@ -53,7 +53,7 @@ def tts(text, out_wav):
              "-ar", "22050", "-ac", "1", str(out_wav)])
         return
     r = subprocess.run([PIPER_BIN, "--model", PIPER_MODEL, "--output_file", str(out_wav),
-                        "--sentence_silence", "0.25"],
+                        "--sentence_silence", "0.3", "--length_scale", "1.08"],
                        input=text, capture_output=True, text=True)
     if r.returncode != 0 or not Path(out_wav).exists():
         sys.stderr.write(r.stderr[-2000:])
@@ -74,7 +74,6 @@ def pexels_clips(query, n, dest_dir):
                             params={"query": q, "orientation": "landscape", "per_page": 30})
         resp.raise_for_status()
         vids = [v for v in resp.json().get("videos", []) if v["id"] not in _used_ids]
-        random.shuffle(vids)
         for v in vids:
             files = [f for f in v["video_files"]
                      if f.get("width") and f["width"] >= 1280 and f.get("file_type") == "video/mp4"]
@@ -112,7 +111,6 @@ def pixabay_clips(query, n, dest_dir):
             "key": PIXABAY_KEY, "q": q[:100], "per_page": 50, "safesearch": "true"})
         resp.raise_for_status()
         hits = [h for h in resp.json().get("hits", []) if h["id"] not in _used_ids]
-        random.shuffle(hits)
         for h in hits:
             v = h.get("videos", {})
             best = next((v[s] for s in ("large", "medium")
@@ -160,7 +158,7 @@ def dummy_clips(n, dest_dir, tag):
 def make_shot(src, secs, out):
     """Clip auf Laenge bringen (bei Bedarf loopen), auf 1080p zuschneiden, leichter Zoom."""
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-          f"fps={FPS},format=yuv420p")
+          f"fps={FPS},eq=contrast=1.04:saturation=0.92,format=yuv420p")
     run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src), "-t", f"{secs:.3f}",
          "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
          "-r", str(FPS), str(out)])
@@ -228,7 +226,7 @@ def build(ep_dir: Path):
     tmp.mkdir(parents=True, exist_ok=True)
     random.seed(ep.get("title", ""))
 
-    shots, audio_parts, timeline = [], [], []
+    shots, audio_parts, timeline, overlays = [], [], [], []
     t = 0.0
     gap = tmp / "gap.wav"
     run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono", "-t", str(SCENE_GAP), str(gap)])
@@ -240,6 +238,8 @@ def build(ep_dir: Path):
         secs = duration(wav) + SCENE_GAP
         audio_parts += [wav, gap]
         timeline.append((t, secs - SCENE_GAP, sc["text"]))
+        if sc.get("overlay"):
+            overlays.append((t + 0.3, min(t + secs - 0.2, t + 4.5), sc["overlay"]))
 
         n = max(1, int(secs // MAX_SHOT) + (1 if secs % MAX_SHOT > 1.5 else 0))
         clips = dummy_clips(n, tmp, i) if DRY else stock_clips(sc["search"], n, tmp)
@@ -264,16 +264,39 @@ def build(ep_dir: Path):
     silent = tmp / "silent.mp4"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c", "copy", str(silent)])
 
-    # Untertitel + Ton + Lautheit
+    # Bild-Filter: Einblendungen fuer Schluesselzahlen, optional Untertitel
+    font = run(["fc-match", "-f", "%{file}", "DejaVu Sans:bold"]).strip()
+    vf = []
+    for k, (start, end, text) in enumerate(overlays):
+        tf = tmp / f"overlay_{k}.txt"
+        tf.write_text(text, encoding="utf-8")
+        fade = (f"if(lt(t,{start}+0.4),(t-{start})/0.4,if(gt(t,{end}-0.4),({end}-t)/0.4,1))")
+        vf.append(f"drawtext=fontfile='{font}':textfile='{tf}':fontsize=78:fontcolor=white:shadowcolor=black@0.6:shadowx=3:shadowy=3:"
+                  f"x=(w-text_w)/2:y=h*0.80-text_h/2:alpha='{fade}':"
+                  f"enable='between(t,{start:.2f},{end:.2f})'")
     srt = work / "untertitel.srt"
-    write_srt(timeline, srt)
-    style = (f"FontName={FONT},FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,"
-             "OutlineColour=&H00000000,BorderStyle=1,Outline=2.5,Shadow=0,MarginV=40")
+    write_srt(timeline, srt)                      # wird immer erzeugt (fuer spaeter / Shorts)
+    if ep.get("subtitles", False):
+        style = (f"FontName={FONT},FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,"
+                 "OutlineColour=&H00000000,BorderStyle=1,Outline=2.5,Shadow=0,MarginV=40")
+        vf.append(f"subtitles='{srt}':force_style='{style}'")
+    vf.append("format=yuv420p")
+
+    # Ton: Sprecher + leise Hintergrundmusik (falls Dateien in music/ liegen)
+    music = sorted(Path("music").glob("*.mp3")) if Path("music").is_dir() else []
+    inputs = ["-i", str(silent), "-i", str(narration)]
+    if music:
+        track = random.choice(music)
+        print(f"Musik: {track.name}")
+        inputs += ["-stream_loop", "-1", "-i", str(track)]
+        af = ("[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[v];[2:a]volume=0.07,afade=t=in:d=2[m];"
+              "[v][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
+    else:
+        af = "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]"
     video = work / "video.mp4"
-    run(["ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
-         "-vf", f"subtitles='{srt}':force_style='{style}'",
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", f"[0:v]{','.join(vf)}[vo];{af}",
+         "-map", "[vo]", "-map", "[a]",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(video)])
 
     make_thumbnail(silent, ep.get("thumbnail_text") or ep["title"], work / "thumbnail.jpg")

@@ -2,11 +2,26 @@
   "title": "Warum schlafen wir? Was in deinem Gehirn nachts passiert",
   "thumbnail_text": "Was macht dein Gehirn nachts?",
   "description": "Jede Nacht verbringen wir Stunden bewusstlos. Warum eigentlich? In diesem Video schauen wir uns an, was Forscher über den Schlaf wissen.",
-  "tags": ["Schlaf", "Gehirn", "Wissen", "Erklärvideo"],
+  "tags": [
+    "Schlaf",
+    "Gehirn",
+    "Wissen",
+    "Erklärvideo"
+  ],
   "category_id": 27,
   "scenes": [
-    {"text": "Du verbringst etwa ein Drittel deines Lebens im Schlaf. Bei einem achtzigjährigen Menschen sind das über fünfundzwanzig Jahre.", "search": "person sleeping bed night"},
-    {"text": "Lange dachte man, das Gehirn schaltet nachts einfach ab. Heute wissen wir: Das Gegenteil ist der Fall.", "search": "brain neurons animation"},
-    {"text": "Im Tiefschlaf spült eine Flüssigkeit Abfallstoffe aus dem Gehirn. Forscher vergleichen das mit einer nächtlichen Müllabfuhr.", "search": "water flowing slow motion"}
+    {
+      "text": "Du verbringst etwa ein Drittel deines Lebens im Schlaf. Bei einem achtzigjährigen Menschen sind das über fünfundzwanzig Jahre.",
+      "search": "person sleeping bed night",
+      "overlay": "über 25 Jahre"
+    },
+    {
+      "text": "Lange dachte man, das Gehirn schaltet nachts einfach ab. Heute wissen wir: Das Gegenteil ist der Fall.",
+      "search": "brain neurons animation"
+    },
+    {
+      "text": "Im Tiefschlaf spült eine Flüssigkeit Abfallstoffe aus dem Gehirn. Forscher vergleichen das mit einer nächtlichen Müllabfuhr.",
+      "search": "water flowing slow motion"
+    }
   ]
 }

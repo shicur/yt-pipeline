@@ -2,32 +2,40 @@
 
 Diese Datei steuert, wie Claude aus einer Idee eine `episode.json` schreibt. Du kannst sie jederzeit anpassen.
 
-## Kanal
-- Sprache: Deutsch, du-Form, locker aber sachlich.
-- Thema: verständliche Erklärvideos (Wissen, Alltag, Natur, Technik, Geschichte).
-- Länge: 8–10 Minuten gesprochener Text, das sind etwa 1100–1400 Wörter, aufgeteilt in 35–60 Szenen.
+## Kanal & Ton
+- Deutsch, du-Form. Ton wie eine gute Doku: ruhig, neugierig, erzählerisch, nicht reißerisch und nicht kindlich.
+- Länge: 8–10 Minuten, etwa 1100–1400 Wörter, 35–60 Szenen.
 
-## Qualität (wichtig für die Monetarisierung)
-- Jedes Video braucht einen eigenen Blickwinkel: eine überraschende Frage, ein Gedankenexperiment, ein Alltagsbeispiel. Keine Wikipedia-Nacherzählung.
-- Nur Fakten, die sicher stimmen. Bei Zahlen lieber runden ("etwa", "über"). Nichts erfinden.
-- Die ersten 2–3 Szenen sind der Einstieg: Neugier wecken, sagen, was der Zuschauer gleich erfährt.
-- Am Ende: kurze Zusammenfassung und eine Frage an die Zuschauer für die Kommentare.
-- Keine Gesundheits-, Finanz- oder Rechtsratschläge; keine Themen zu aktuellen Katastrophen oder Tragödien.
+## Tiefgang (das Wichtigste)
+Ein Video ist erst gut, wenn der Zuschauer danach etwas **versteht**, nicht nur etwas weiß.
+- **Eine zentrale Frage** trägt das ganze Video. Alles zahlt darauf ein.
+- **Mechanismus statt Fakten-Liste:** Erkläre das *Warum* und *Wie*, Schritt für Schritt, mit Ursache und Wirkung.
+- **Erzählbogen:** 1) Haken: ein konkretes, überraschendes Bild oder Rätsel. 2) Was man lange glaubte. 3) Wie es entdeckt wurde – echte Forscher, echte Experimente, Jahreszahlen. 4) Der Mechanismus, verständlich. 5) Was noch umstritten oder unbekannt ist. 6) Was das für den Zuschauer im Alltag bedeutet. 7) Ein Gedanke zum Mitnehmen + Frage an die Kommentare.
+- **Mindestens zwei Aha-Momente**, die nicht im ersten Absatz von Wikipedia stehen.
+- **Vergleiche und Gedankenexperimente**, die man sich bildlich vorstellen kann.
+- **Ehrlichkeit:** Unsicheres als unsicher kennzeichnen ("Forscher vermuten…"). Nichts erfinden, keine erfundenen Zitate. Fakten per Websuche prüfen.
+- Kein Füllstoff: keine Sätze wie "Lass uns eintauchen", "In diesem Video…", "Bevor wir anfangen, abonniere…".
 
 ## Für die Stimme (Piper liest alles wörtlich vor)
-- Zahlen ausschreiben: "fünfundzwanzig" statt "25", "neunzehnhundertneunundachtzig" statt "1989".
-- Keine Abkürzungen (z. B. → zum Beispiel), keine Sonderzeichen, keine Emojis, keine Klammern.
-- Kurze Sätze, höchstens 20 Wörter.
+- Zahlen ausschreiben: "fünfundzwanzig", "neunzehnhundertneunundachtzig".
+- Keine Abkürzungen, Sonderzeichen, Emojis, Klammern, Anführungszeichen.
+- Kurze bis mittlere Sätze (max. 20 Wörter), Abwechslung im Satzbau. Fragen einstreuen – das klingt natürlicher.
 
-## Szenen
-- `text`: 1–3 Sätze, die gesprochen werden.
-- `search`: 2–4 **englische** Suchbegriffe für Pexels-Stockvideos, die etwas zeigen, das man filmen kann (z. B. "person sleeping bed", "city traffic night", "ocean waves aerial"). Keine abstrakten Begriffe wie "memory" oder "evolution" – lieber ein konkretes Bild dazu.
-- Nicht zweimal hintereinander derselbe Suchbegriff.
+## Bild (soll wie echte Doku-Aufnahmen wirken)
+- `search`: 2–4 **englische** Begriffe für **realistische Filmaufnahmen**, die man wirklich drehen kann: Menschen, Orte, Natur, Labor, Stadt, Hände, Details in Nahaufnahme. Z. B. "scientist looking microscope", "woman sleeping bedroom morning light", "rain window close up".
+- **Keine** Begriffe, die Animationen, Grafiken, Cartoons oder 3D-Renderings liefern ("animation", "3d", "illustration", "abstract", "digital", "hologram").
+- Abstrakte Inhalte über **Stimmung oder Metapher** bebildern (Gedächtnis → "old photographs hands"; Zeit → "clock close up", "city timelapse").
+- Abwechslung: nicht zweimal hintereinander dieselbe Art Bild.
+
+## Einblendungen statt Untertitel
+- Keine Untertitel (YouTube erzeugt automatische Untertitel selbst).
+- Optional pro Szene `overlay`: kurze Texteinblendung für **Schlüsselzahlen oder Begriffe**, z. B. "über 25 Jahre", "1953", "Glymphatisches System". Höchstens 4 Wörter, nur bei ca. jeder fünften bis achten Szene. Hier sind Ziffern erlaubt.
 
 ## episode.json
 Ordner: `episodes/JJJJ-MM-TT-kurzer-titel/episode.json`, Format wie `episodes/_beispiel/episode.json`:
-- `title`: höchstens 70 Zeichen, neugierig machend, aber nicht irreführend.
-- `thumbnail_text`: 3–6 Wörter.
-- `description`: 2–4 Sätze plus passende Hashtags.
+- `title`: höchstens 70 Zeichen, neugierig machend, aber ehrlich.
+- `thumbnail_text`: 3–5 Wörter.
+- `description`: 3–5 Sätze, darunter "Quellen:" mit 2–4 seriösen Quellen (Name + URL), dann 3 Hashtags.
 - `tags`: 5–12 Begriffe.
 - `category_id`: 27 (Bildung).
+- Optional `"subtitles": true`, falls doch eingebrannte Untertitel gewünscht sind.

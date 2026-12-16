@@ -72,8 +72,7 @@ def upload(ep_dir: Path):
                           params={"videoId": vid}, headers={**auth, "Content-Type": "image/jpeg"},
                           data=thumb.read_bytes(), timeout=120)
         if t.status_code != 200:
-            print("Hinweis: Thumbnail nicht gesetzt (Kanal evtl. noch nicht per Telefon "
-                  "verifiziert). Video ist trotzdem hochgeladen.")
+            print(f"Hinweis: Thumbnail nicht gesetzt ({t.status_code}): {t.text[:300]}")
 
     (ep_dir / "uploaded.json").write_text(json.dumps({
         "video_id": vid, "url": f"https://youtu.be/{vid}",
