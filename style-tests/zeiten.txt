@@ -1,0 +1,12 @@
+a_flat_1: 171.7s
+a_flat_2: 121.9s
+a_flat_3: 121.6s
+b_graphic_novel_1: 121.8s
+b_graphic_novel_2: 121.7s
+b_graphic_novel_3: 121.6s
+c_clay_1: 122.0s
+c_clay_2: 122.4s
+c_clay_3: 121.7s
+d_anime_1: 122.1s
+d_anime_2: 121.8s
+d_anime_3: 121.7s
