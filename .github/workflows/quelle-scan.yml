@@ -24,7 +24,7 @@ jobs:
       - name: Laden und sichten
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q gdown
+          pip install -q "gdown==5.2.0"
           out="clips/${{ inputs.name }}/scan"; mkdir -p "$out" /tmp/src
           i=0
           for u in ${{ inputs.urls }}; do
