@@ -30,7 +30,7 @@ jobs:
           for u in ${{ inputs.urls }}; do
             i=$((i+1)); mkdir -p /tmp/src/$i
             if echo "$u" | grep -q "/folders/"; then
-              gdown --folder --remaining-ok -O /tmp/src/$i "$u" 2>&1 | tail -5 || echo "FEHLER Ordner $u"
+              gdown --folder --remaining-ok -O /tmp/src/$i "$u" 2>&1 | tail -60 || echo "FEHLER Ordner $u"
             else
               (cd /tmp/src/$i && gdown --fuzzy "$u" 2>&1 | tail -3) || echo "FEHLER Datei $u"
             fi
