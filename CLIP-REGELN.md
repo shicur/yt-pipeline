@@ -88,3 +88,17 @@ Kampagnen-Vorgaben (Mindest-/Höchstlänge) gehen immer vor.
 - **Cozy-Clips:** warme Farben, ruhige Szenen (Baumhaus, Kerzen, Lagerfeuer) – „Cozy Fantasy Life“ als Gefühl verkaufen.
 - **Dunkles Spielmaterial immer aufhellen** (Gamma ~1,3), sonst sieht man auf dem Handy nichts.
 - Spiel-UI-Popups und Dialog-Untertitel im Bild möglichst vermeiden.
+
+## 8. Was erfolgreiche Clip-Accounts gerade machen (Recherche 17.12.2026)
+Umgesetzt in `pipeline/clip_edit.py` (Cold Open, Beat-Schnitte, Punch-Zoom + Lichtblitz, Zweistufen-Text, End-Karte).
+- **Cold Open:** die Auflösung/den stärksten Moment ~1 s ganz vorne zeigen, dann die Geschichte von vorn.
+  Laut Volume-Auswertung (15.12.2026) im Schnitt ~15x mehr Reichweite als sonst bei den Accounts.
+- **Spielnamen erst am Ende zeigen** (End-Karte), Gameplay spricht zuerst – ~10x.
+- **Ernster Aufbau → trockene, absurde Pointe** – ~35x (unser „RAN for my LIFE… just to make DINNER“).
+- **Schnitte auf den Beat** (Tempo per Spektral-Flux bestimmen), an jedem Schnitt kurzer Punch-Zoom (107 % → 100 % in 0,25 s)
+  und ein dezenter Lichtblitz (~30 % Helligkeit, 2–3 Frames). Keine vollweißen Blitze im Sekundentakt (Augen/Epilepsie).
+- **Hooks im Stil:** Großbuchstaben-Behauptung („MAGIC SHOULDN'T BE THIS COOL“), „nobody tell … about this“, „Did you know“.
+- **Gemütliche Clips:** keine Blitze, sanfte Zooms, warme Farben.
+- **Sound-Kampagnen:** offizieller Sound wird in der App gewählt, Originalton auf 0 → Szenen mit sichtbarem Singen kurz halten.
+Quellen: https://tryvolume.app/working/gaming · https://scripthooks.ai/blog/weekly-trends-april-5-2026 ·
+https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in-2026
