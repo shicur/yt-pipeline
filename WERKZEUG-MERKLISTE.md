@@ -9,3 +9,9 @@ daran erinnern, sobald sie nötig oder sinnvoll werden. Nichts kostenpflichtig o
 | **vidIQ** (Connector) | Trend- und Ausreißer-Recherche für YouTube/TikTok/Instagram | wenn neue Nische/Kampagne gewählt wird oder Ideen ausgehen | Umfang im Gratis-Modus prüfen |
 | **Instagram-Profi-Konto Statistik** | Länderverteilung (Kampagnen-Nachweis) | vor dem ersten Einreichen bei Instagram-Kampagnen | – |
 | **Content-Rewards-Kampagnenliste** | neue Kampagnen mit großem Rest-Topf | wenn ein Topf fast leer ist (unter ~20 %) | Material oft per Drive gesperrt → Download am Handy |
+
+## vidIQ (verbunden 19.12.2026)
+- Account: clipcurrent.media@web.de, Gratis-Plan 150 Credits/Monat (Reset 18.01.2027). Abfragen meist 5 Credits → vorher fragen.
+- YouTube-Kanal verbunden: UCQrZ61rBSL-lpR9-XhDYOXg (@realclipcurrentclips).
+- Noch offen: TikTok + Instagram über vidiq_social_account_connect verbinden (IG-Reels: Watchtime/Retention).
+- YouTube-Analytics hinken ~1–2 Tage hinterher → nicht am Posttag abfragen.
