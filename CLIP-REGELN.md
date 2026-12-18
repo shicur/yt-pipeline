@@ -107,3 +107,8 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - **Clips müssen innerhalb von 30 Minuten nach dem Posten eingereicht werden.** Danach: „Kann nicht eingereicht werden“.
 - Ablauf: posten → sofort Link kopieren → sofort bei Content Rewards einreichen → erst dann Kommentar/Rest.
 - Lehrgeld 18.12.: TikTok + Instagram Trailer zu spät eingereicht.
+
+## 10. vidIQ-Outlier-Analyse 19.12. (Trollheim + GTA 6, TikTok/IG, letzte 30 Tage)
+- Trollheim-Gewinner: „Play this game with your LOTR/fantasy obsessed friend“ (168K, 109x), „POV: you just found the game where you fight giants as a tiny gnome“ (148K in 10 s, 210x), „POV: A dark fantasy co-op game where giant trolls hunt you in the woods“ (155K/197K), „Valheim meets Grounded at 10 cm tall“ (91K), „Imagine Lord of the Rings, but you're tiny gnomes“ (112K).
+- Muster: statischer Text über ganze Länge reicht; Größenkontrast Gnom vs. Troll im ersten Bild; LOTR/Valheim-Vergleich; Freund-markieren-Captions („we should play this game bro“, „sending this to the group chat“).
+- GTA-6-Gewinner: Figuren Jason & Lucia, Mini-Story oder Ästhetik-Edit auf den Beat, kleine Schrift lowercase.
