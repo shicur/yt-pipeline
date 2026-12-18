@@ -102,3 +102,8 @@ Umgesetzt in `pipeline/clip_edit.py` (Cold Open, Beat-Schnitte, Punch-Zoom + Lic
 - **Sound-Kampagnen:** offizieller Sound wird in der App gewählt, Originalton auf 0 → Szenen mit sichtbarem Singen kurz halten.
 Quellen: https://tryvolume.app/working/gaming · https://scripthooks.ai/blog/weekly-trends-april-5-2026 ·
 https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in-2026
+
+## 9. Einreichen (Content Rewards)
+- **Clips müssen innerhalb von 30 Minuten nach dem Posten eingereicht werden.** Danach: „Kann nicht eingereicht werden“.
+- Ablauf: posten → sofort Link kopieren → sofort bei Content Rewards einreichen → erst dann Kommentar/Rest.
+- Lehrgeld 18.12.: TikTok + Instagram Trailer zu spät eingereicht.
