@@ -27,6 +27,6 @@
 - [x] (war schon drin, vidIQ-Daten veraltet) Trailer Y7igZOuxup8 + c1 kDKZyztolkw: Beschreibung ohne „Anzeige | #ad“ → User trägt selbst in YT-Studio ein (gratis). Falls nicht erledigt: nach Daily-Claim per vidIQ (2×5 Credits).
 - Hinweis: vidIQ get_videos_by_ids zeigt Beschreibung/Views verzögert – bei Kennzeichnung im Zweifel User-Screenshot prüfen.
 - Hinweis Nachtschicht-Tage: erste Postzeit nicht vor 15:30 legen (User schläft vormittags).
-- [ ] p1/p2/p5 YouTube: nach „ja“ veröffentlichen (Rev. 1d44b986 / 42c589e0 / f4c33191); Reminder p1 → 15:30
-- [ ] c3 streamer_ambush: Postzeit mit User klären, Reminder anlegen; YouTube erst ab 20.12 09:00 (Upload-Limit)
+- [x] p1/p2/p5 YouTube veröffentlicht (19.12 15:06), Reminder angepasst
+- [x] c3: 20.12 21:30, User postet selbst überall; Reminder angelegt
 - [ ] r2 (ProRogueBear) noch nicht geschnitten – nächste Session (Szenen: Vogel ~85 s, Kreatur ~65 s)

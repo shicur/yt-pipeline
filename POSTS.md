@@ -50,3 +50,7 @@
 - 20.8 s, Letterbox, Facecam weggeschnitten, Streamer-Stimme synchron. Texte: „he said this game was peaceful..“ 0–3.2 / „then the locals showed up 💀“ 3.2–8.9 / „RUN.“ 8.9–14.1 / „he did NOT make it 😭“ 14.1–Ende
 - Caption (Spiel-Vergleich): Grounded but everything wants you dead 💀 (🎥 Force Gaming) #trollheim #trolls #horrorgames #indiegames
 - Cover 0:05 – „he met the locals 💀“
+
+### 19.12 15:06 – User „Ja“
+- YouTube veröffentlicht (geplant): p1 20.12 15:30 (Rev 1d44b986), p5 21.12 01:30 (Rev f4c33191), p2 VERSCHOBEN auf 21.12 21:30 (Rev ebcf696d) – c3 nimmt den Slot 20.12 21:30.
+- c3: User postet selbst auf TikTok/IG/YouTube (vidIQ-Limit voll). Reminder EEF905FF… (20.12 21:30). p2 Reminder 0662C985… (21.12 21:30). p1 Reminder → 15:30.
