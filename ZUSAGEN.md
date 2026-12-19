@@ -38,3 +38,4 @@
 - [ ] (dauerhaft) Kennzahlen täglich im Blick: p4-Entwicklung, Retention je Clip, Shorts-Feed-Anteil, Abos, Caption-Test → nächste Clips danach (mehr Story/Grusel, „part 2?“-Serie)
 - [ ] c4 Pärchen-Clip bauen (Material auf 2 Spieler-Gnome prüfen; Variante „date night went wrong 💀“ mit Troll-Szene), Caption „send this to your player 2“
 - [ ] Layout-Variante (c) geblurrte Ränder in Renderer einbauen und bei einem Clip testen; TTS-Test (TikTok-eigene Stimme) bei c4 vorschlagen
+- [ ] GEPARKT (nicht verwerfen, User will später drauf zurück): Kanalname/Bio (Favorit nightshiftfinds) + Stimm-Clips/Wochenbudget-Frage
