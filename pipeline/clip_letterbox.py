@@ -5,7 +5,7 @@ from clip_text import words_svg, wrap
 FW, FH = 1080, 608          # Bildgroesse im Hochformat
 Y0 = (1920-FH)//2 - 40      # Bild leicht ueber der Mitte (Platz fuer TikTok-Caption unten)
 def run(*a): subprocess.run(["ffmpeg","-v","error","-y",*a], check=True)
-def seg(src, a, d, out, grade, z=0.0, punch=True, flash=True, speed=1.0, hud=False):
+def seg(src, a, d, out, grade, z=0.0, punch=False, flash=False, speed=1.0, hud=False):
     pre = f"setpts=PTS/{speed}," if speed != 1 else ""
     crop = "crop=iw*0.80:ih*0.80:iw*0.10:ih*0.035," if hud else ""
     s = f"(1+{0.06 if punch else 0}*max(0\\,1-t/0.25)+{z}*t/{d})"
@@ -14,7 +14,7 @@ def seg(src, a, d, out, grade, z=0.0, punch=True, flash=True, speed=1.0, hud=Fal
           f"{grade},cas=0.5,fps=30" + (",eq=brightness='0.28*max(0\\,1-t/0.08)':eval=frame" if flash else "") +
           f",pad=1080:1920:0:{Y0}:black,format=yuv420p")
     run("-ss",str(a),"-i",src,"-t",str(d*speed),"-an","-vf",vf,"-c:v","libx264","-preset","slow","-crf","15",out)
-def bal(lines, mx=26):
+def bal(lines, mx=30):
     out=[]
     for l in lines:
         if len(l)<=mx: out.append(l); continue
@@ -35,13 +35,13 @@ def end_png(name, path):
     y = Y0+FH+120
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">
 <text x="540" y="{y}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="68" fill="#FFFFFF" letter-spacing="1">{html.escape(name)}</text>
-<text x="540" y="{y+62}" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="34" fill="#FFD84A" letter-spacing="6">OUT NOW ON STEAM</text></svg>'''
+<text x="540" y="{y+62}" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="30" fill="#FFD84A" letter-spacing="5">EARLY ACCESS ON STEAM · CO-OP UP TO 8</text></svg>'''
     open(path+".svg","w").write(svg); subprocess.run(["rsvg-convert",path+".svg","-o",path],check=True)
 def make(name, segs, texts, audio, grade, outdir="out", endcard=None):
     os.makedirs(outdir, exist_ok=True); parts=[]; t=0.0; marks={}
     for k, sg in enumerate(segs):
         p=f"{outdir}/_{name}_{k}.mp4"
-        seg(sg["src"], sg["a"], sg["d"], p, sg.get("grade",grade), sg.get("z",0), sg.get("punch",True), sg.get("flash",True), sg.get("speed",1), sg.get("hud",False))
+        seg(sg["src"], sg["a"], sg["d"], p, sg.get("grade",grade), sg.get("z",0), sg.get("punch",False), sg.get("flash",False), sg.get("speed",1), sg.get("hud",False))
         if "mark" in sg: marks[sg["mark"]] = t
         parts.append(p); t += sg["d"]
     total=t

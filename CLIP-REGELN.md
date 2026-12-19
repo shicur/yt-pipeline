@@ -124,3 +124,12 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - Ausnahme: 9-min-B-roll hat Spiel-HUD → nur 20 % Rand-Zoom, damit Hotbar/Tasten verschwinden.
 - 3-min-B-roll (sauber, kein HUD) bevorzugen. Beste Szenen dort: 86–101 Pilze + Troll taucht hinter Gnom auf (99.6–101.5), 104–124 Blatt-Sprung/Gleiten, 130.5–132.5 Troll mit Fackel, 139–148 Dorf, 8–43 Nacht-Wald (Mond).
 - Troll-Silhouette am Horizont: 9-min 413.4–417.5 (Nacht, Mond) – Nutzung ab jetzt nur noch in lb3.
+
+## 13. Neustart 19.12. (Feedback User) – gilt ab jetzt
+- KEINE Weiß-Blitze, KEIN Punch-Zoom/Bildwackeln, kein Push-in. Ruhige, stehende Bilder.
+- Längere Szenen (2–4 s), Clips 15–20 s. Jede Szene so lang, dass man versteht, was passiert.
+- Werbung fürs Spiel machen: Features zeigen (Bauen, Open World, Gleiten, Dörfer, Co-op bis 8, Trolle). Text beschreibt in Stufen, was gerade zu sehen ist (Text ↔ Bild logisch).
+- Vorbild-Formate (vidIQ-Outlier): „if you like … games“, „pov: you found a cozy co-op game…“, „imagine Lord of the Rings… but you're a gnome“, „in this game you can…“.
+- User-Liebling: cozy co-op Clip (lb4) → Stil beibehalten.
+- Alte Clips (v1–v3, lb1–lb5) verworfen. Aktuelles Set: p1_build, p2_open_world, p3_lotr_trolls, p4_cozy_coop, p5_if_you_like, weeknd_C_one_call_lb.
+- Material: 9-min B-roll (HUD), 3-min B-roll (sauber), Treehouse-Timelapse 4K (sauber, dunkel → gamma 1.55). Baumhaus-Bau: 9-min 160–182 (Leiter am Stamm), 361–366 (Wand-Platzierung, weißer Geist → meiden), 369–377 (Balkon/Innen).
