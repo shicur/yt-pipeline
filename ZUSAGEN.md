@@ -26,3 +26,4 @@
 - [x] (dauerhaft, bestätigt) Ab jetzt: pro Clip Cover-Sekunde + Cover-Text (2–4 Wörter) für TikTok/IG in Erinnerung + POSTS.md schreiben; Insta-Raster 3:4 beachten (Text mittig). Kein Extra-Thumbnail-Design.
 - [x] (war schon drin, vidIQ-Daten veraltet) Trailer Y7igZOuxup8 + c1 kDKZyztolkw: Beschreibung ohne „Anzeige | #ad“ → User trägt selbst in YT-Studio ein (gratis). Falls nicht erledigt: nach Daily-Claim per vidIQ (2×5 Credits).
 - Hinweis: vidIQ get_videos_by_ids zeigt Beschreibung/Views verzögert – bei Kennzeichnung im Zweifel User-Screenshot prüfen.
+- Hinweis Nachtschicht-Tage: erste Postzeit nicht vor 15:30 legen (User schläft vormittags).
