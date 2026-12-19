@@ -41,3 +41,12 @@
 - User-Angaben: IG 115 / 0 · TikTok 80 / 88
 - 19.12 07:08: p4 N73mskaPwS0 verschoben 13:30 → 15:30 (User schläft nach Nachtschicht). p3 21:30 + c2 01:30 bleiben.
 - 19.12 07:09: p3 WDm8AHKauFc verschoben 21:30 → 22:30 (User-Wunsch). c2 01:30 bleibt.
+
+### 19.12 09:15 – YouTube-Entwürfe p1/p2/p5
+- Zeiten gesetzt (waren leer): p1 20.12 15:30 (Nachtschicht-Regel), p2 20.12 21:30, p5 21.12 01:30. Neue Revisionen p1 1d44b986, p2 42c589e0, p5 f4c33191 → warten auf „ja“ vom User (vidIQ verlangt Freigabe dieser Version). Upload-Limit gilt bis 20.12 09:00 → kein Zeitdruck.
+- Erinnerung p1 noch auf 13:30 → auf 15:30 ändern, sobald Geräte-Tools da sind.
+
+### c3 streamer_ambush (neu, Force-Gaming-Material r1 161.5–194.8)
+- 20.8 s, Letterbox, Facecam weggeschnitten, Streamer-Stimme synchron. Texte: „he said this game was peaceful..“ 0–3.2 / „then the locals showed up 💀“ 3.2–8.9 / „RUN.“ 8.9–14.1 / „he did NOT make it 😭“ 14.1–Ende
+- Caption (Spiel-Vergleich): Grounded but everything wants you dead 💀 (🎥 Force Gaming) #trollheim #trolls #horrorgames #indiegames
+- Cover 0:05 – „he met the locals 💀“
