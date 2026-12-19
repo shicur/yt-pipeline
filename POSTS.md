@@ -16,7 +16,7 @@
 | 2026-12-20 21:30 | p2_open_world | geplant | | |
 | 2026-12-21 01:30 | p5_if_you_like | geplant | | |
 
-## vidIQ YouTube-Entwürfe (19.12., warten auf Freigabe)
+## vidIQ YouTube (19.12. freigegeben) – p4/p3/c2 eingeplant; p1/p2/p5 werden nach Limit-Reset (09:00) eingeplant. Free-Plan: 3 YouTube-Uploads/Tag über vidIQ.
 | Clip | Zeit | postId | revision |
 |---|---|---|---|
 | p4_cozy_coop | 19.12. 13:30 | 253a8684-4bdb-4702-bd6f-5fc06add2f24 | 51a9fe39 |
