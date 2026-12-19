@@ -186,3 +186,11 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - Bekannte Spiele/Filme/Genres als Vergleich in Caption oder Text („X meets Y“, „imagine X but …“). Belegt: „Valheim meets Grounded“ 91K, „Imagine Lord of the Rings, but you're tiny gnomes“ 112K.
 - Passend zum Clip wählen: Creepy/Troll → The Forest, Sons of the Forest, Don't Starve; klein in großer Welt → Grounded, Arrietty/The Borrowers, Honey I Shrunk the Kids; Bauen/Survival → Valheim, Minecraft; Cozy → Stardew Valley, Ghibli; Fantasy/Trolle → Lord of the Rings, The Hobbit; Feen → Pan's Labyrinth.
 - Nur als Vergleich formulieren, nie so tun, als wäre es offiziell verwandt. Fremde Spielnamen NICHT als Hashtag (wirkt wie Spam/irreführend), nur im Text.
+
+## 22. Texte & Captions: nicht nach Werbung, nicht generisch (19.12, Befehl)
+- Schreiben wie ein Spieler, der einem Kumpel was zeigt – nicht wie ein Werbespot. Verboten als Haupttext: „this game is amazing/way too good“, „you NEED to try“, „explore a giant open world“.
+- Konkreter Moment statt Adjektiv: was passiert genau, was ist absurd/witzig („the troll waited for me to finish building“).
+- Feste Kanal-Stimme: trockener Humor, kleine Selbstironie, lowercase, wenig Emojis (max. 1–2).
+- Kein Spielname im ersten Text; der Name kommt über Endkarte/Caption. Endkarte „on Steam“ nicht bei jedem Clip (abwechseln, loggen).
+- Caption = Gesprächsstarter statt Slogan: echte Frage oder Meinung („who's carrying in this duo?“, „be honest, would you have run?“).
+- Vor jedem Clip Check: Könnte dieser Text von 50 anderen Clip-Accounts stammen? Wenn ja → neu schreiben.
