@@ -1,6 +1,6 @@
 # Offene Zusagen (bei jeder Sitzung prüfen und abhaken)
 
-- [ ] 19.12. 09:07: restliche 3 YouTube-Shorts (p1, p2, p5) per vidIQ einplanen, Status der ersten 3 prüfen, Gratis-Credits holen, melden.
+- [ ] 19.12. 09:07: restliche 3 YouTube-Shorts (p1, p2, p5) per vidIQ einplanen (NEUE Revisionen nach Hashtag-Fix: p1 0d9a155d, p2 8f72343b, p5 d5038918 – vorher vidiq_social_post_draft_get prüfen), Status der ersten 3 prüfen, Gratis-Credits holen, melden.
 - [ ] Mo 21.12. 11:07: erste Analyse (vidIQ YouTube + TikTok, Screenshots TikTok Studio, Content-Rewards-Kampagnenliste + Trollheim-Topf), YouTube-Kommentare mit Antwortvorschlägen, neue Clips, Plan + Erinnerungen, nächste Analyse (Mi) einplanen.
 - [ ] Neue Clips: Varianten testen (Vollbild, Textposition, Textstil, Hook, Länge) – je Clip 1–2 Änderungen, Variante in POSTS.md notieren.
 - [ ] Serien-Format („part 1/2…“, „part 2 tomorrow 👀“) und Follow-Zeile in Captions einbauen.
@@ -15,3 +15,4 @@
 - [ ] Dauerauftrag: Bei jeder Sitzung nach neuen nützlichen Tools/Verbindungen suchen (Connector-Verzeichnis, vidIQ-Neuerungen, Gratis-Apps, Content-Rewards/Whop-Anbindung, Instagram-/TikTok-Möglichkeiten). Gratis sofort vorschlagen, günstige mit Preis nennen, teure aussortieren.
 - [ ] BEFEHL Dauerauftrag: Jeden Tag die vidIQ-Gratis-Credits holen (vidiq_daily_credits_claim, 1× pro UTC-Tag). Dafür täglich eine Sitzung per send_later um ca. 09:07 Berlin einplanen (Kette: jede Sitzung plant die nächste) – auch an Tagen ohne Analyse. Nicht melden, außer es gibt etwas Wichtiges.
 - [ ] 19.12. 09:07: Bildschirmaufnahmen r1 (Force Gaming, mit Facecam oben rechts → wegschneiden/abdecken) und r2 (ProRogueBear, ohne Facecam) in scratchpad/sr auswerten: brauchbare Stellen ohne YouTube-Overlay/App-Wechsel finden, 2–3 Clips bauen (Streamer-Stimme drin, Solo-Hashtags, keine Co-op-Tags), senden.
+- [ ] Erinnerungen (TikTok/IG-Captions) auf neue Hashtags ohne #coopgames umstellen, sobald Geräte-Tools verfügbar sind (p4, p3, c2, p1, p2, p5).

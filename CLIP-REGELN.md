@@ -164,3 +164,8 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
   - 21:16–22:05 will Hallo sagen im Baumhaus → wird angegriffen
 - ProRogueBear (YouTube diBwFqClw7Q, 2h13m), laut Transkript: 55:50–56:30 Wesen greift an (Pilze gepflückt); 1:07:15–1:08:10 Land der Riesen; 1:09:25–1:10:15 Knurren direkt hinter ihm, Kampf im Dunkeln; 1:20:35–1:21:05 Feldführer: Trolle tagsüber friedlich, nachts jagen sie; 1:27:20–1:27:40 kann nicht weglaufen; 37:00–37:20 fast ertrunken; 9:40–10:35 Riesenpilze/riesige Bäume.
 - Weg: Betreiber macht Bildschirmaufnahmen (1080p, quer). YouTube-Download aus Umgebung gesperrt.
+
+## 20. Hashtags mit Logik (Befehl 19.12.)
+- Nur Hashtags, die zum Inhalt DIESES Clips passen. #coopgames nur, wenn wirklich mehrere Spieler zu sehen sind (NPC-Gnome zählen nicht).
+- Creepy/Chase → #horrorgames (ggf. #scarygames); Troll im Bild → #trolls; Bauen → #basebuilding #survivalcraft; Cozy → #cozygames; Erkunden → #openworld; immer #trollheim, dazu #fantasygame #indiegames #gnomes je nach Inhalt. 3–5 Stück.
+- Streamer-Solo-Material: nie Co-op-Tags.
