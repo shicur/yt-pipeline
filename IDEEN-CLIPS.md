@@ -25,3 +25,11 @@
 - Nicht bei Streamer-Clips (Stimme schon da). vidIQ-Voiceover kostet ~28 Credits pro Clip → nur wenn TikTok-Test gut läuft.
 - Beste Variante langfristig: eigene Stimme des Users (authentisch, baut Kanal auf) – nur anbieten, kein Druck.
 - KI-Kennzeichnung prüfen, falls KI-Stimme auf YouTube landet.
+
+## 19.12 – Credit-Rechnung Stimme
+- Voiceover ≤28 (bis 1000 Zeichen) + Compose 1/4 s (21 s → 6) = ~34 Credits pro Stimm-Clip. Upload/Post gratis.
+- Verfügbar bis Reset 18.01: 115 + ~30×20 Gratis = ~715. Fixkosten/Monat ~420 (tägl. Stats ~150, Analyse ~60, Kommentare ~150, Sonstiges ~60) → ~290 frei → 1 Stimm-Clip/Woche sicher (~140), 2/Woche knapp.
+- Konflikt: 34 > 20 Tageslimit → User-Entscheidung nötig (Wochenbudget statt Tageslimit?).
+
+## 19.12 – Namensideen (weg von clipcurrent, Gaming + Podcast + Sonstiges)
+- nightshiftfinds / nightshift.finds (authentisch: User arbeitet Nachtschicht), rewindgoblin, couchgremlin, sidequestsnacks, 3amtabs
