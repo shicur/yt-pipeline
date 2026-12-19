@@ -15,3 +15,13 @@
 | 2026-12-20 13:30 | p1_build | geplant | | |
 | 2026-12-20 21:30 | p2_open_world | geplant | | |
 | 2026-12-21 01:30 | p5_if_you_like | geplant | | |
+
+## vidIQ YouTube-Entwürfe (19.12., warten auf Freigabe)
+| Clip | Zeit | postId | revision |
+|---|---|---|---|
+| p4_cozy_coop | 19.12. 13:30 | 253a8684-4bdb-4702-bd6f-5fc06add2f24 | 51a9fe39 |
+| p3_lotr_trolls | 19.12. 21:30 | ba8a82f2-92b5-4e16-a706-7d069e8ac5f4 | 93f06808 |
+| c2_fairies | 20.12. 01:30 | bb8f047c-e25c-4f7a-a620-812c291e6dd8 | b429129c |
+| p1_build | 20.12. 13:30 | 268fd33d-bffd-4c7f-83c2-5e7d3009c461 | e9723556 |
+| p2_open_world | 20.12. 21:30 | 68601ed8-ac50-4b2d-bb1f-2fee682f4674 | a6be00df |
+| p5_if_you_like | 21.12. 01:30 | 6031c2ef-a3ea-4f00-8915-aea16679dc22 | b2cd927f |
