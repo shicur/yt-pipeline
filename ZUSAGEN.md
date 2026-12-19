@@ -30,3 +30,4 @@
 - [x] p1/p2/p5 YouTube veröffentlicht (19.12 15:06), Reminder angepasst
 - [x] c3: 20.12 21:30, User postet selbst überall; Reminder angelegt
 - [ ] r2 (ProRogueBear) noch nicht geschnitten – nächste Session (Szenen: Vogel ~85 s, Kreatur ~65 s)
+- [ ] BEFEHL 19.12: Morgen 09:07 direkt nach Credit-Claim an c3 erinnern (+ Angebot: YouTube-Upload via vidIQ nach Limit-Reset)
