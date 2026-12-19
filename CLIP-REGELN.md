@@ -151,3 +151,16 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 ## 18. Footage b70 (19.12.)
 - v5/b70.mp4: 69,6 s, 1080p (schärfer als 9-min 720p). Inhalt = Ausschnitt 9-min ca. 264–334: 0–9 Gnom mit Fackel am Bäumchen, Troll tritt von hinten heran (6–9); 10–51 Nachtwald/goldener Busch (20); 52–61 Troll am Lagerfeuer (= 9-min 316–325); 61–69 Angriff/Flucht.
 - Für Troll-Szenen ab jetzt b70 statt 9-min nehmen (Qualität).
+
+## 19. Streamer-Material der Kampagne (Ordner „Game content“, 19.12.)
+- Kampagne stellt Streamer-Videos + Hook-Dokumente bereit → zum Clippen gedacht. Regeln dort: TikTok Classic 2, KEINE Co-op-Hashtags (Solo-Footage): #indiegames #fantasygame #trolls #gnomes #game #steamgames #trollheim. Troll/Wesen muss wirklich im Bild sein.
+- Force Gaming (YouTube nelBuNZmEvw, 22 min), Momente laut Transkript:
+  - 2:39–2:58 „skyscraper tall“ Troll läuft vorbei, Gnom unter Blatt (BEST)
+  - 4:30–5:10 klettert Redwood, fast Absturz
+  - 12:52–13:12 springt vom Baum, überlebt dank Moos
+  - 16:23–17:30 Gruppe, „murder“, „I just said this game is peaceful“ → „slapped across the moon“
+  - 17:30–18:20 baut Mini-Haus
+  - 18:36–19:10 springt ins Wasser, erfriert („nobody told me it was winter“)
+  - 21:16–22:05 will Hallo sagen im Baumhaus → wird angegriffen
+- ProRogueBear (2h13m): Link noch holen; Momente laut Dokument 55:38–56:20, 1:07:15–1:08:00, 1:09:28–1:10:10, 1:20:44–1:21:00, 1:27:20–1:27:36.
+- Weg: Betreiber macht Bildschirmaufnahmen (1080p, quer). YouTube-Download aus Umgebung gesperrt.
