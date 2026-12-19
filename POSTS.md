@@ -56,3 +56,9 @@
 - c3: User postet selbst auf TikTok/IG/YouTube (vidIQ-Limit voll). Reminder EEF905FF… (20.12 21:30). p2 Reminder 0662C985… (21.12 21:30). p1 Reminder → 15:30.
 - YouTube-IDs: p1 ztCauL-K3Vo, p2 gIt01ni1pqU, p5 yMumKo1qbvI (alle completed, privat bis Termin)
 - 19.12 15:20: c3 YouTube-Entwurf → 20.12 22:30 (Rev 93e9e1e6, freigegeben), p2 gIt01ni1pqU → 21.12 22:30 (5 Credits). Reminder c3/p2 auf 22:30.
+
+### Stats 19.12 19:45 (User-Screenshots YouTube Studio)
+- Echtzeit 48 h: 2.759 Aufrufe. c1 Chase 1.449, Trailer 1.269, p4 cozy (live 15:30) nur 26 nach 4 h.
+- Analytics (Stand bis 18.12): 2.024 Aufrufe, 792 Engaged Views, 13 Likes, 0 Abos. 90,1 % Shorts-Feed.
+- „Bis zum Ende angesehen“: Chase 61,2 % (!), Trailer 27,1 % → Story/Grusel hält Zuschauer, Trailer-Schnitt nicht.
+- p4 steht unter Top-Shorts → wird als Short erkannt, vidIQ-Upload ist KEIN Problem. Cozy-Start einfach schwach.
