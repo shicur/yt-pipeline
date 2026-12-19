@@ -81,3 +81,19 @@ Feste Format-Familien: Story/Chase · Creepy-Encounter · Feature-Werbung („in
 ## 7. Material sichern
 
 Footage liegt nur in der Arbeitsumgebung (scratchpad troll/src.mp4, v5/b3.mp4, v5/tl.mp4). Ein Upload ins öffentliche Repo wurde von der Sicherheitsprüfung blockiert – nicht erneut versuchen. Geht die Umgebung verloren, schickt der Betreiber die Dateien erneut (liegen in seiner Galerie).
+
+## 8. Variation & Tests (Wunsch Betreiber 19.12.)
+Nicht immer gleich bauen – bewusst variieren und lernen, was ankommt.
+
+Stellschrauben (je Clip festhalten in POSTS.md, Spalte „Variante“):
+- Layout: Letterbox (Standard) · Vollbild (9:16-Ausschnitt, Bild folgt Gnom/Troll) · Unscharfer Hintergrund (Bild groß, Ränder geblurrt)
+- Textposition: über dem Bild · oben im Bild · Mitte · unten über der Caption-Zone
+- Textstil: TikTok-Classic (Standard) · fett mit Kontur · Untertitel-Stil Wort für Wort
+- Hook: Story/POV · Frage („would you survive?“) · Vergleich (LOTR/Valheim) · Feature („in this game you can…“)
+- Länge: ~12 s · ~16 s · ~20 s
+
+Regeln:
+- Pro Clip nur 1–2 Stellschrauben gegenüber dem bisher besten Clip ändern, sonst weiß man nicht, was gewirkt hat.
+- Jede Variante mind. 2× testen, bevor sie verworfen wird (wenig Views = viel Zufall).
+- Gewinner wird Standard, Verlierer pausieren. Ergebnis in LERNEN-CLIPS.md.
+- Grenzen bleiben: keine Weiß-Blitze, kein Wackeln, Text passt zum Bild, Kampagnenregeln.
