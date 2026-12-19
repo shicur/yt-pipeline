@@ -49,3 +49,5 @@ Dieselbe Maschine funktioniert für Musik-Promotion:
 **Zusatz Vergleichs-Captions (19.12):** Jede Caption-Variante wird geloggt (POSTS.md, Spalte Caption-Typ: Spiel-Vergleich / Film-Vergleich / ohne). Bei der Mo/Mi/Fr-Analyse vergleichen. Kommt ein Typ schlechter an als Clips ohne Vergleich (Views/Watchtime/Kommentare), wird er weggelassen. Nichts davon ist Pflicht – nur behalten, was funktioniert.
 
 **Cover/Titelbild (19.12, bestätigt):** Keine extra designten Thumbnails. Pro Clip: Cover-Sekunde (stärkster Moment, Wichtiges mittig wegen IG-Raster 3:4) + TikTok-Cover-Text 2–4 Wörter, lowercase + 1 Emoji. Steht in jeder Post-Erinnerung (🖼-Zeile) und in POSTS.md.
+
+**Nachtschicht-Modus (19.12):** Nach/während Nachtschicht ist der User müde und vergisst Absprachen. Dann: geplante Aktionen kurz und klar wiederholen (was, wann, muss er etwas tun – ja/nein), nichts voraussetzen, keine Rückfragen nötig machen, die er beim Schlafen verpassen könnte. Am Tag nach Nachtschicht erster Post nicht vor 15:30. Er braucht für automatische Aufgaben (Credits, YouTube-Einplanung, Clip-Schnitt) nie wach zu sein.
