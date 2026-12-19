@@ -32,3 +32,6 @@
 - [ ] r2 (ProRogueBear) noch nicht geschnitten – nächste Session (Szenen: Vogel ~85 s, Kreatur ~65 s)
 - [ ] BEFEHL 19.12: Morgen 09:07 direkt nach Credit-Claim an c3 erinnern (+ Angebot: YouTube-Upload via vidIQ nach Limit-Reset)
 - [x] c3 YouTube-Entwurf e28904c4 (Rev 4bd3db37) vom User freigegeben („Ja“ 19.12 15:16) → 20.12 09:07 veröffentlichen
+- [x] 19.12 16:04: Instagram bei Content Rewards verbunden (Trick: Login-Bestätigung „Ja, das war ich“ + alles in Safari). IG-Reels jetzt einreichbar → 30-Min-Regel gilt auch für IG.
+- [ ] vidIQ-Instagram-OAuth mit demselben Safari-Trick versuchen (Link 19.12 16:05 erzeugt) → danach IG-Stats per vidIQ
+- [ ] „IG pausieren falls bis Dienstag nicht verbunden“ entfällt (verbunden)
