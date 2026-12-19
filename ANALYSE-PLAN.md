@@ -97,3 +97,6 @@ Regeln:
 - Jede Variante mind. 2× testen, bevor sie verworfen wird (wenig Views = viel Zufall).
 - Gewinner wird Standard, Verlierer pausieren. Ergebnis in LERNEN-CLIPS.md.
 - Grenzen bleiben: keine Weiß-Blitze, kein Wackeln, Text passt zum Bild, Kampagnenregeln.
+
+### Caption-Test (ab 19.12)
+- Vergleichs-Captions („X meets Y“, „X but …“) vs. ohne Vergleich. Nach ≥3 Posts je Typ: schlechteren Typ streichen.

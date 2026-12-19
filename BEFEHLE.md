@@ -45,3 +45,5 @@ Dieselbe Maschine funktioniert für Musik-Promotion:
 - Musik-Kampagnen auf Content Rewards selbst nutzen (Künstler zahlen Clipper) – Elisa könnte so ihre eigenen Songs pushen.
 
 - Vergleichs-Captions mit bekannten Spielen/Filmen/Genres nutzen (passend zum Clip, nur im Text, nicht als Hashtag).
+
+**Zusatz Vergleichs-Captions (19.12):** Jede Caption-Variante wird geloggt (POSTS.md, Spalte Caption-Typ: Spiel-Vergleich / Film-Vergleich / ohne). Bei der Mo/Mi/Fr-Analyse vergleichen. Kommt ein Typ schlechter an als Clips ohne Vergleich (Views/Watchtime/Kommentare), wird er weggelassen. Nichts davon ist Pflicht – nur behalten, was funktioniert.
