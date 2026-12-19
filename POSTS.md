@@ -62,3 +62,4 @@
 - Analytics (Stand bis 18.12): 2.024 Aufrufe, 792 Engaged Views, 13 Likes, 0 Abos. 90,1 % Shorts-Feed.
 - „Bis zum Ende angesehen“: Chase 61,2 % (!), Trailer 27,1 % → Story/Grusel hält Zuschauer, Trailer-Schnitt nicht.
 - p4 steht unter Top-Shorts → wird als Short erkannt, vidIQ-Upload ist KEIN Problem. Cozy-Start einfach schwach.
+- 19.12 21:12: p4 hat Spiel-Verknüpfung „TROLLHEIM: GNOMES“ wie die erfolgreichen → kein Unterschied durch vidIQ-Upload erkennbar. Test: p3/c2 (vidIQ, Grusel) vs. c1 (App) – Entscheidung Montag.
