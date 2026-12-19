@@ -8,17 +8,16 @@ G="eq=gamma=1.15:saturation=1.15:contrast=1.06"
 E="TROLLHEIM: GNOMES"
 clips = {
  "trollheim_7_lotr_friend": ([
-  dict(src=S,a=320.0,d=0.9,flash=False,z=0.04),
-  dict(src=S,a=129.0,d=1.2,mark="story"), dict(src=S,a=521.0,d=1.2), dict(src=S,a=405.0,d=1.2),
-  dict(src=S,a=459.0,d=1.2,grade=C), dict(src=S,a=531.0,d=1.2,grade=C), dict(src=S,a=415.0,d=1.4),
-  dict(src=S,a=322.0,d=3.2,z=0.10,punch=False)],
-  [(["send this to your","LOTR obsessed friend"],0,None)], (S,316.0), M),
+  dict(src=S,a=404.5,d=0.9,flash=False,z=0.04),
+  dict(src=S,a=22.0,d=1.2,mark="story"), dict(src=S,a=499.0,d=1.2), dict(src=S,a=409.0,d=1.2),
+  dict(src=S,a=105.5,d=1.2), dict(src=S,a=534.0,d=1.2,grade=C), dict(src=S,a=411.0,d=2.6,z=0.08,punch=False)],
+  [(["send this to your","LOTR obsessed friend"],0,None)], (S,404.0), M),
  "trollheim_8_hunted": ([
-  dict(src=S,a=318.6,d=0.8,flash=False,z=0.04),
-  dict(src=S,a=100.0,d=2.0,z=0.06,mark="story"), dict(src=S,a=104.0,d=1.8),
-  dict(src=S,a=342.0,d=2.4,speed=1.1), dict(src=S,a=346.0,d=2.0),
-  dict(src=S,a=320.0,d=3.2,z=0.10,mark="R")],
-  [(["POV: a dark fantasy CO-OP game","where giant TROLLS hunt you"],0,None)], (S,340.0), M),
+  dict(src=S,a=342.3,d=0.8,flash=False),
+  dict(src=S,a=100.0,d=2.0,z=0.06,mark="story"), dict(src=S,a=106.0,d=1.6),
+  dict(src=S,a=344.4,d=2.0,speed=1.1), dict(src=S,a=346.5,d=1.8),
+  dict(src=S,a=509.8,d=3.2,z=0.10,mark="R")],
+  [(["POV: a dark fantasy CO-OP game","where EVERYTHING wants you dead"],0,None)], (S,340.0), M),
  "trollheim_9_tiny": ([
   dict(src=S,a=415.5,d=0.8,flash=False),
   dict(src=S,a=12.0,d=2.0,z=0.06,mark="story"), dict(src=S,a=128.0,d=1.8,z=0.05), dict(src=S,a=496.0,d=1.6),
@@ -29,7 +28,6 @@ only=sys.argv[1:]
 for n,(segs,texts,aud,gr) in clips.items():
     if only and not any(o in n for o in only): continue
     make(n,segs,texts,aud,gr,endcard=E)
-    build(n+"_ohne_text",segs,[],aud,gr,"out")
 # GTA-Story
 segsC=[dict(src=W+"gta_h.mp4",a=25.0,d=0.9,flash=False,z=0.05),
   dict(src=W+"gta_h.mp4",a=0.3,d=2.0,z=0.06,mark="story"), dict(src=W+"gta_h.mp4",a=8.0,d=1.6),

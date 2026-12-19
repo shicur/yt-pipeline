@@ -8,10 +8,10 @@ def seg(src, a, d, out, grade, z=0.0, punch=True, flash=True, speed=1.0, vertica
     pre = f"setpts=PTS/{speed}," if speed != 1 else ""
     # Punch: startet 7 % groesser und faellt in 0,25 s auf 100 %, danach langsamer Push-in um z
     s = f"(1.05+{0.07 if punch else 0}*max(0\\,1-t/0.25)+{z}*t/{d})"
-    vf = (f"{pre}{crop},scale=1080:1920:flags=lanczos,setsar=1,"
+    vf = (f"{pre}hqdn3d=1.5:1.5:3:3,{crop},scale=1080:1920:flags=lanczos,setsar=1,"
           f"scale=w='trunc(1080*{s}/2)*2':h='trunc(1920*{s}/2)*2':eval=frame:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)/2,"
-          f"{grade},fps=30" + (",eq=brightness='0.32*max(0\\,1-t/0.08)':eval=frame" if flash else "") + ",format=yuv420p")
-    run("-ss",str(a),"-i",src,"-t",str(d*speed),"-an","-vf",vf,"-c:v","libx264","-preset","medium","-crf","17",out)
+          f"{grade},cas=0.6,noise=alls=4:allf=t,fps=30" + (",eq=brightness='0.32*max(0\\,1-t/0.08)':eval=frame" if flash else "") + ",format=yuv420p")
+    run("-ss",str(a),"-i",src,"-t",str(d*speed),"-an","-vf",vf,"-c:v","libx264","-preset","slow","-crf","15",out)
 def build(name, segs, texts, audio, grade, outdir, endcard=None):
     os.makedirs(outdir, exist_ok=True); parts=[]; t=0.0; marks={}
     for k, sg in enumerate(segs):
@@ -37,6 +37,9 @@ def build(name, segs, texts, audio, grade, outdir, endcard=None):
     asrc, ast = audio
     run("-i",vid,"-ss",str(ast),"-i",asrc,"-map","0:v","-map","1:a","-t",str(total),*(["-vf",",".join(dts)] if dts else []),
         "-af","loudnorm=I=-14:TP=-1.5","-c:v","libx264","-preset","medium","-crf","18","-c:a","aac","-b:a","192k","-movflags","+faststart",f"{outdir}/{name}.mp4")
+    import json
+    with open(os.path.join(outdir,'ledger.jsonl'),'a') as L:
+        for sg in segs: L.write(json.dumps(dict(clip=name.replace('_base_',''),src=os.path.basename(sg['src']),a=sg['a'],b=round(sg['a']+sg['d']*sg.get('speed',1),2)))+'\n')
     for p in parts+[lst,vid]: os.remove(p)
     print(name, round(total,2), marks)
     return total, marks

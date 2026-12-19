@@ -52,6 +52,6 @@ def make(name, segs, texts, audio, grade, outdir="out", endcard=None):
         y=f"'if(lt(t,{t0}+0.18),28*(1-(t-{t0})/0.18),0)'" if pop else "0"
         fc.append(f"[{cur}][l{i}]overlay=x=0:y={y}:enable='between(t,{t0},{t1})'[v{i}]"); cur=f"v{i}"
     args+=["-filter_complex",";".join(fc),"-map",f"[{cur}]","-map","0:a","-c:v","libx264","-preset","medium","-crf","18","-c:a","copy","-movflags","+faststart","-shortest",f"{outdir}/{name}.mp4"]
-    subprocess.run(args,check=True); os.remove(base)
+    subprocess.run(args,check=True); os.replace(base, f"{outdir}/{name}_ohne_text.mp4")
     for f in os.listdir(outdir):
         if f.startswith("_t") or f.startswith("_end"): os.remove(os.path.join(outdir,f))

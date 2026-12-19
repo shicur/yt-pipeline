@@ -112,3 +112,8 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - Trollheim-Gewinner: „Play this game with your LOTR/fantasy obsessed friend“ (168K, 109x), „POV: you just found the game where you fight giants as a tiny gnome“ (148K in 10 s, 210x), „POV: A dark fantasy co-op game where giant trolls hunt you in the woods“ (155K/197K), „Valheim meets Grounded at 10 cm tall“ (91K), „Imagine Lord of the Rings, but you're tiny gnomes“ (112K).
 - Muster: statischer Text über ganze Länge reicht; Größenkontrast Gnom vs. Troll im ersten Bild; LOTR/Valheim-Vergleich; Freund-markieren-Captions („we should play this game bro“, „sending this to the group chat“).
 - GTA-6-Gewinner: Figuren Jason & Lucia, Mini-Story oder Ästhetik-Edit auf den Beat, kleine Schrift lowercase.
+
+## 11. Szenen-Ledger & Qualitaet
+- clips/defs/szenen_ledger.jsonl: jede genutzte Quell-Sekunde pro Clip. Regel: Szene max. in 2 Clips, nie in zwei Posts hintereinander.
+- Render v4.1: hqdn3d -> Crop/Lanczos -> Grade -> CAS 0.6 -> Korn 4, x264 slow CRF 15.
+- Posting-Reihenfolge Trollheim (Abstaende!): 8, 7, 3, 9, 6, 4, 2, 5.
