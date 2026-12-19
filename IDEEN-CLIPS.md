@@ -13,3 +13,9 @@
 7. **leaf_parachute** – „who needs a parachute… when you have a LEAF“ → 3-min 104–124.
 8. **size_check** – „VALHEIM meets GROUNDED… but you're a GNOME“ → Größenkontrast-Montage.
 9. **compare_hooks** – Serie mit Vergleichs-Hooks: „Valheim meets Grounded…“, „The Forest but you're a gnome“, „Stardew Valley but trolls want you dead“ – passend zur Szene.
+
+## 19.12 – Pärchen-Winkel (Idee vom User)
+- Hook-Ideen: „pov: you found the perfect game to play with your gf 🍄“ / „send this to your player 2 💕“ / „cozy game for couples this winter 🎄“ / „me and her building our first home (it's a treehouse)“
+- Warum gut: „send this to…“-Captions treiben Shares (stärkstes Signal), Feiertage = Pärchen-Zeit, Koop bis 8 ist echtes Feature.
+- Regel: Wenn möglich Szenen mit 2 Spieler-Gnomen nutzen (Material prüfen!). #coopgames/#couplegames nur, wenn Koop sichtbar. Sonst Text über das Feature, Hashtags #cozygames #trollheim.
+- Mischung: Pärchen-Text + Grusel-Szene testen („date night went wrong 💀“) – verbindet unseren stärksten Inhalt (Troll) mit dem Share-Hook.
