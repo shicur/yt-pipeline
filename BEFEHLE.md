@@ -43,3 +43,5 @@ Dieselbe Maschine funktioniert für Musik-Promotion:
 - Posting-Plan + Erinnerungen, YouTube automatisch, TikTok mit eigenem Sound (dort ist der eigene Song der Sound!).
 - Analyse wie hier: welche Songstelle hält die Leute, welche Visuals, welche Zeiten.
 - Musik-Kampagnen auf Content Rewards selbst nutzen (Künstler zahlen Clipper) – Elisa könnte so ihre eigenen Songs pushen.
+
+- Vergleichs-Captions mit bekannten Spielen/Filmen/Genres nutzen (passend zum Clip, nur im Text, nicht als Hashtag).

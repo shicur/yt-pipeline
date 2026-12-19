@@ -169,3 +169,20 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - Nur Hashtags, die zum Inhalt DIESES Clips passen. #coopgames nur, wenn wirklich mehrere Spieler zu sehen sind (NPC-Gnome zählen nicht).
 - Creepy/Chase → #horrorgames (ggf. #scarygames); Troll im Bild → #trolls; Bauen → #basebuilding #survivalcraft; Cozy → #cozygames; Erkunden → #openworld; immer #trollheim, dazu #fantasygame #indiegames #gnomes je nach Inhalt. 3–5 Stück.
 - Streamer-Solo-Material: nie Co-op-Tags.
+
+## 21. Vergleichs-Captions mit bekannten Spielen (Idee Betreiber 19.12.)
+- Bekannte Spielnamen als Aufhänger in Caption/Text: „Valheim meets Grounded“, „The Forest but you're 3 inches tall“, „Grounded but fantasy“, „LOTR but you're a gnome“, „Stardew Valley but trolls want you dead“ (cozy), „Don't Starve but 3D“.
+- Vergleich muss zum Clip passen (Survival/Erkunden → Valheim/The Forest/Grounded; Cozy → Stardew/Animal Crossing; Fantasy/Troll → LOTR/Skyrim).
+- Spielnamen im TEXT/der Caption nutzen, nicht als Hashtag (fremde Spiel-Hashtags = Tag-Missbrauch-Risiko). Höchstens 1 passender Vergleichs-Hashtag (#valheim) testen.
+- Als Variante „Hook: Vergleich“ testen und messen.
+
+## 21. Vergleichs-Captions mit bekannten Spielen (Idee Betreiber 19.12.)
+- Bekannte Spielnamen als Aufhänger in Caption/Text: „Valheim meets Grounded“, „The Forest but you're 3 inches tall“, „Grounded but fantasy“, „LOTR but you're a gnome“, „Stardew Valley but trolls want you dead“ (cozy), „Don't Starve but 3D“.
+- Vergleich muss zum Clip passen (Survival/Erkunden → Valheim/The Forest/Grounded; Cozy → Stardew/Animal Crossing; Fantasy/Troll → LOTR/Skyrim).
+- Spielnamen im TEXT/der Caption nutzen, nicht als Hashtag (fremde Spiel-Hashtags = Tag-Missbrauch-Risiko). Höchstens 1 passender Vergleichs-Hashtag testen.
+- Als Variante „Hook: Vergleich“ testen und messen.
+
+## 21. Vergleichs-Captions (Wunsch 19.12.)
+- Bekannte Spiele/Filme/Genres als Vergleich in Caption oder Text („X meets Y“, „imagine X but …“). Belegt: „Valheim meets Grounded“ 91K, „Imagine Lord of the Rings, but you're tiny gnomes“ 112K.
+- Passend zum Clip wählen: Creepy/Troll → The Forest, Sons of the Forest, Don't Starve; klein in großer Welt → Grounded, Arrietty/The Borrowers, Honey I Shrunk the Kids; Bauen/Survival → Valheim, Minecraft; Cozy → Stardew Valley, Ghibli; Fantasy/Trolle → Lord of the Rings, The Hobbit; Feen → Pan's Labyrinth.
+- Nur als Vergleich formulieren, nie so tun, als wäre es offiziell verwandt. Fremde Spielnamen NICHT als Hashtag (wirkt wie Spam/irreführend), nur im Text.

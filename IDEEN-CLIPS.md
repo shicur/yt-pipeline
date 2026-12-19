@@ -12,3 +12,4 @@
 6. **mushroom_forest** – „the mushrooms here glow at night“ → 3-min 86–97 (ohne Troll-Teil).
 7. **leaf_parachute** – „who needs a parachute… when you have a LEAF“ → 3-min 104–124.
 8. **size_check** – „VALHEIM meets GROUNDED… but you're a GNOME“ → Größenkontrast-Montage.
+9. **compare_hooks** – Serie mit Vergleichs-Hooks: „Valheim meets Grounded…“, „The Forest but you're a gnome“, „Stardew Valley but trolls want you dead“ – passend zur Szene.
