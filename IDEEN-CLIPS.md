@@ -1,0 +1,14 @@
+# Clip-Ideen (laufend gepflegt)
+
+## Trollheim: Gnomes – fertig
+- [x] p4 cozy_coop · p1 build · p2 open_world · p3 lotr_trolls · p5 if_you_like · c1 troll_chase · c2 fairies
+
+## Trollheim – offen (nach Analyse priorisieren)
+1. **night_glide** – „no one told me you can FLY in this game…“ → Federmantel-Gleitflug durch Nachtwald (9-min 379–410), Pointe: Landung am beleuchteten Baumhaus.
+2. **troll_sleeping?** – „is that a rock… or a TROLL?“ → großer bemooster Körper im Hintergrund (9-min 100–103), Gnom schleicht vorbei.
+3. **cooking** – „gnome dinner hits different“ → Kochen am Feuer auf dem Dach (9-min 135–159), cozy.
+4. **zipline_pov** – „the zipline in this game is ILLEGAL“ → 9-min 519–527, zwei Gnome hintereinander.
+5. **village_tour** – „welcome to my treehouse village“ → Timelapse 15–30 + 3-min 139–148 + 9-min 459–462.
+6. **mushroom_forest** – „the mushrooms here glow at night“ → 3-min 86–97 (ohne Troll-Teil).
+7. **leaf_parachute** – „who needs a parachute… when you have a LEAF“ → 3-min 104–124.
+8. **size_check** – „VALHEIM meets GROUNDED… but you're a GNOME“ → Größenkontrast-Montage.
