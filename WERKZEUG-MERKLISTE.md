@@ -27,3 +27,8 @@ daran erinnern, sobald sie nötig oder sinnvoll werden. Nichts kostenpflichtig o
 - **TikTok Studio** (in TikTok unter Profil → ☰ → TikTok Studio, gratis): Wiedergabedauer, Länder, Follower-Aktivzeiten.
 - **Kampagnen-Discord** (gratis): neue Links, Regeländerungen, Sound-Fragen.
 - **CapCut** (gratis-Basis): nur falls der Betreiber selbst Vorlagen/Effekte nachbauen will.
+
+## Kommentar-Antworten YouTube (Zustimmung 19.12.2026)
+- Betreiber erlaubt Antworten über vidIQ (1 Credit/Antwort), solange das Tagesbudget NIE überschritten wird: täglich erst Gratis-Credits holen, Antworten nur aus dem Rest nach Analyse/Trend-Budget, nie das Monatsguthaben unter 30 drücken.
+- Antworten menschlich, locker, auf den konkreten Kommentar bezogen, keine Floskeln, keine Copy-Paste-Antworten, Englisch (Zielgruppe). Keine falschen Fakten (Preis/Rabatt/Plattform prüfen: Steam, PC, Early Access, Co-op bis 8).
+- vidIQ verlangt Freigabe des exakten Textes → Entwürfe gesammelt per SendUserMessage schicken, Betreiber antwortet „ja“.
