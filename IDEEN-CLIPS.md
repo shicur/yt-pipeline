@@ -19,3 +19,9 @@
 - Warum gut: „send this to…“-Captions treiben Shares (stärkstes Signal), Feiertage = Pärchen-Zeit, Koop bis 8 ist echtes Feature.
 - Regel: Wenn möglich Szenen mit 2 Spieler-Gnomen nutzen (Material prüfen!). #coopgames/#couplegames nur, wenn Koop sichtbar. Sonst Text über das Feature, Hashtags #cozygames #trollheim.
 - Mischung: Pärchen-Text + Grusel-Szene testen („date night went wrong 💀“) – verbindet unseren stärksten Inhalt (Troll) mit dem Share-Hook.
+
+## 19.12 – Vorlese-Stimme (Frage vom User)
+- Test 1× über TikToks eigene Text-zu-Sprache (gratis, nativ) bei einem Story-Clip ohne Streamer-Stimme (z. B. c4 „date night went wrong“). Spielton bleibt hörbar (Kampagnenregel).
+- Nicht bei Streamer-Clips (Stimme schon da). vidIQ-Voiceover kostet ~28 Credits pro Clip → nur wenn TikTok-Test gut läuft.
+- Beste Variante langfristig: eigene Stimme des Users (authentisch, baut Kanal auf) – nur anbieten, kein Druck.
+- KI-Kennzeichnung prüfen, falls KI-Stimme auf YouTube landet.

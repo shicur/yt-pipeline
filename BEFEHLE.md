@@ -57,3 +57,5 @@ Dieselbe Maschine funktioniert für Musik-Promotion:
 **Nachtschicht-Zeiten (19.12, Befehl):** An Nachtschicht-Tagen Abend-Post konsequent um 22:30 (nicht 21:30), erster Post nicht vor 15:30. Nachtschichten laufen bis Mo→Di 21./22.12 (letzte). Danach wieder normale Zeiten (13:30/21:30 bzw. nach Analyse).
 
 **Im Blick behalten (19.12, Befehl):** Täglich in der 09:07-Session prüfen und in POSTS.md/LERNEN-CLIPS.md festhalten: (1) Cozy-Short p4 – zieht er noch an? (2) „Bis zum Ende angesehen“ je Clip (Chase 61 % vs. Trailer 27 % als Maßstab). (3) Anteil Shorts-Feed. (4) Abos – Serien-Hook „part 2?“ testen, Wirkung messen. (5) Caption-Test Vergleich vs. ohne. Auffälliges (Clip hebt ab / bricht ein / Abos kommen) sofort melden. Clip-Mix danach ausrichten: mehr Story/Grusel, Cozy nur als Test.
+
+**Layout-Varianten (19.12, bestätigt):** Pro Clip bewusst wählen und loggen: (a) Hochformat/Vollbild (Crop), (b) Querformat mit schwarzen Rändern (Letterbox), (c) Querformat mit unscharfen/geblurrten Rändern (Bild unscharf vergrößert als Hintergrund). Nur 1–2 Dinge pro Clip ändern.
