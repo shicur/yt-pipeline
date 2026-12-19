@@ -35,3 +35,4 @@ daran erinnern, sobald sie nötig oder sinnvoll werden. Nichts kostenpflichtig o
 - vidIQ Free: max. 3 YouTube-Uploads pro Tag (Reset 09:00 deutscher Zeit) → max. 3 Shorts pro Tag einplanen.
 - Bei allem Dringenden/Bahnbrechenden sofort per SendUserMessage melden (z. B. Clip geht viral, Clip abgelehnt, Kampagnen-Topf fast leer/Regeländerung, Account-Warnung, Upload fehlgeschlagen, neue lukrative Kampagne).
 - BEFEHL Stories: Sobald IG ~100–200 Follower hat → Betreiber informieren und ab dann jedes Reel per „Zu deiner Story hinzufügen“ teilen (nicht neu hochladen), mit Umfrage-Sticker („would you play this? 🍄 yes/no“). In Post-Erinnerungen aufnehmen. TikTok-Stories weglassen. Follower-Zahl bei jeder Analyse prüfen.
+- BEFEHL (19.12.): Alles, was ich ankündige („ich werde…“, „ich probiere…“, „ab jetzt…“), gilt als Auftrag und wird umgesetzt. Offene Zusagen in ZUSAGEN.md führen und bei jeder Sitzung abarbeiten.

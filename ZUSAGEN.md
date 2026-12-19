@@ -1,0 +1,14 @@
+# Offene Zusagen (bei jeder Sitzung prüfen und abhaken)
+
+- [ ] 19.12. 09:07: restliche 3 YouTube-Shorts (p1, p2, p5) per vidIQ einplanen, Status der ersten 3 prüfen, Gratis-Credits holen, melden.
+- [ ] Mo 21.12. 11:07: erste Analyse (vidIQ YouTube + TikTok, Screenshots TikTok Studio, Content-Rewards-Kampagnenliste + Trollheim-Topf), YouTube-Kommentare mit Antwortvorschlägen, neue Clips, Plan + Erinnerungen, nächste Analyse (Mi) einplanen.
+- [ ] Neue Clips: Varianten testen (Vollbild, Textposition, Textstil, Hook, Länge) – je Clip 1–2 Änderungen, Variante in POSTS.md notieren.
+- [ ] Serien-Format („part 1/2…“, „part 2 tomorrow 👀“) und Follow-Zeile in Captions einbauen.
+- [ ] Troll-Szenen ab jetzt aus b70 (1080p) statt 9-min.
+- [ ] Nächster Creepy-Clip mit b70 0–9 (Troll tritt von hinten an Gnom heran) als Einstieg.
+- [ ] IG-Follower bei jeder Analyse prüfen → ab ~100–200 Story-Teilen mit Umfrage-Sticker in Erinnerungen.
+- [ ] Bei Viral-Clip sofort melden (Betreiber soll dann aktiv auf Kommentare antworten).
+- [ ] Nächste Woche an YouTube-Kanalnamen „clipcurrent“ erinnern.
+- [ ] Bei jeder Analyse kurz Content-Rewards-Stand prüfen (über Screenshots) und im Netz nach neuen passenden Kampagnen suchen.
+- [ ] Erinnern, falls Instagram bis Di nicht verbunden ist → IG für Kampagne pausieren.
+- [ ] Ab 22.12.: Rabatt-Hinweis (20 % bis 21.12.) aus Captions/Kommentaren entfernen.
