@@ -54,3 +54,4 @@
 ### 19.12 15:06 – User „Ja“
 - YouTube veröffentlicht (geplant): p1 20.12 15:30 (Rev 1d44b986), p5 21.12 01:30 (Rev f4c33191), p2 VERSCHOBEN auf 21.12 21:30 (Rev ebcf696d) – c3 nimmt den Slot 20.12 21:30.
 - c3: User postet selbst auf TikTok/IG/YouTube (vidIQ-Limit voll). Reminder EEF905FF… (20.12 21:30). p2 Reminder 0662C985… (21.12 21:30). p1 Reminder → 15:30.
+- YouTube-IDs: p1 ztCauL-K3Vo, p2 gIt01ni1pqU, p5 yMumKo1qbvI (alle completed, privat bis Termin)
