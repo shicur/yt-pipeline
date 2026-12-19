@@ -12,3 +12,4 @@
 - [ ] Bei jeder Analyse kurz Content-Rewards-Stand prüfen (über Screenshots) und im Netz nach neuen passenden Kampagnen suchen.
 - [ ] Erinnern, falls Instagram bis Di nicht verbunden ist → IG für Kampagne pausieren.
 - [ ] Ab 22.12.: Rabatt-Hinweis (20 % bis 21.12.) aus Captions/Kommentaren entfernen.
+- [ ] Dauerauftrag: Bei jeder Sitzung nach neuen nützlichen Tools/Verbindungen suchen (Connector-Verzeichnis, vidIQ-Neuerungen, Gratis-Apps, Content-Rewards/Whop-Anbindung, Instagram-/TikTok-Möglichkeiten). Gratis sofort vorschlagen, günstige mit Preis nennen, teure aussortieren.
