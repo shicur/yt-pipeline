@@ -136,3 +136,7 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 
 ## 14. Fokus (19.12.)
 - GTA/Weeknd-Kampagne pausiert, nur Trollheim. 2 Trollheim-Posts/Tag (Mittag + Abend).
+
+## 15. Encounter/Chase-Szenen (9-min)
+- 316–351: Schleichen am Troll-Lagerfeuer → Troll bemerkt Gnom (320–325) → Treffer, roter Rand (326–328) → Flucht durch Nachtwald (329–340) → Troll jagt mit Fackel (341–347) → Ankunft Dorf (348–351). Genutzt in c1.
+- 494–518: Blumen → Feen-Giftwolke (498–503) → Gleitflucht (504–508) → Fee springt hinterher (510–514) → Giftwolke (515–518). Genutzt in c2.
