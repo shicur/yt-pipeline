@@ -16,3 +16,8 @@
 - [ ] BEFEHL Dauerauftrag: Jeden Tag die vidIQ-Gratis-Credits holen (vidiq_daily_credits_claim, 1× pro UTC-Tag). Dafür täglich eine Sitzung per send_later um ca. 09:07 Berlin einplanen (Kette: jede Sitzung plant die nächste) – auch an Tagen ohne Analyse. Nicht melden, außer es gibt etwas Wichtiges.
 - [ ] 19.12. 09:07: Bildschirmaufnahmen r1 (Force Gaming, mit Facecam oben rechts → wegschneiden/abdecken) und r2 (ProRogueBear, ohne Facecam) in scratchpad/sr auswerten: brauchbare Stellen ohne YouTube-Overlay/App-Wechsel finden, 2–3 Clips bauen (Streamer-Stimme drin, Solo-Hashtags, keine Co-op-Tags), senden.
 - [ ] Erinnerungen (TikTok/IG-Captions) auf neue Hashtags ohne #coopgames umstellen, sobald Geräte-Tools verfügbar sind (p4, p3, c2, p1, p2, p5).
+
+## 19.12 – YouTube-Metadaten (Hashtags mit Logik + Vergleichs-Captions)
+- [x] p4 N73mskaPwS0: Titel „…is so cozy 🍄 #trollheim #cozygames #fantasygame“, Caption „Stardew Valley vibes but you're a gnome…“ (5 Credits)
+- [x] c2 7GTfCzpvjwE: Titel „…fairies are NOT friendly 💀 #trollheim #horrorgames“, Caption „The Forest but the fairies want you dead 😭“ (5 Credits)
+- [ ] p3 WDm8AHKauFc: nach Daily-Claim (09:07) → Beschreibung „Lord of the Rings meets Grounded 🧌 send this to your LOTR friend“ + #trollheim #lordoftherings #trolls #fantasygame #indiegames (vor 21:30 live!)
