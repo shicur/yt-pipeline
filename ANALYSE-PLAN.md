@@ -30,7 +30,7 @@ Aussagen erst ab ca. 300 Views pro Clip. Darunter nur als Vermutung notieren.
 | 1× pro Woche | Trend-Check: Was geht gerade viral zu Spiel/Genre (5 Credits) | vidIQ Outlier-Suche |
 | Neue Kampagne | Kampagnen-Check (Abschnitt 6) | Web, Content Rewards |
 
-Credit-Budget vidIQ: 150/Monat → ca. 3 Analysen/Woche + 1 Trend-Check/Woche. Reserve 20 Credits.
+Credit-Budget vidIQ: 150/Monat + 20 Gratis-Credits PRO TAG (vidiq_daily_credits_claim, 1× pro UTC-Tag, bei jeder Sitzung zuerst abholen; Betreiber kann es auch in der vidIQ-App tun). Tagesbudget ~20: Analyse ~5/Tag (Schnitt), Trend ~1/Tag, Rest ~10–14 für Kommentar-Antworten (1 Credit/Antwort, jede vom Betreiber bestätigt).
 
 ## 3. Auswertung → Entscheidung (feste Regeln)
 
