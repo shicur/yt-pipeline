@@ -35,3 +35,4 @@
 - [x] 19.12 16:04: Instagram bei Content Rewards verbunden (Trick: Login-Bestätigung „Ja, das war ich“ + alles in Safari). IG-Reels jetzt einreichbar → 30-Min-Regel gilt auch für IG.
 - [ ] vidIQ-Instagram-OAuth: 19.12 16:05–16:15 3× gescheitert („Benutzer nicht gefunden“, Profi-Konto vorhanden). Pausiert – IG-Stats per Screenshot vom User. Später 1× mit E-Mail-Login in Safari erneut, nur wenn User Zeit hat.
 - [ ] „IG pausieren falls bis Dienstag nicht verbunden“ entfällt (verbunden)
+- [ ] (dauerhaft) Kennzahlen täglich im Blick: p4-Entwicklung, Retention je Clip, Shorts-Feed-Anteil, Abos, Caption-Test → nächste Clips danach (mehr Story/Grusel, „part 2?“-Serie)
