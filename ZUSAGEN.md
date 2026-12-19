@@ -24,4 +24,5 @@
 - [x] Erinnerungen p4/p3/c2/p1/p5 aktualisiert: #coopgames raus, Caption-Typ markiert (p4/p3/c2 Vergleich, p1/p5 ohne = Kontrollgruppe)
 - [ ] 09:07: YouTube-Drafts p1/p2/p5 vor dem Einplanen auf #coopgames prüfen und ersetzen
 - [x] (dauerhaft, bestätigt) Ab jetzt: pro Clip Cover-Sekunde + Cover-Text (2–4 Wörter) für TikTok/IG in Erinnerung + POSTS.md schreiben; Insta-Raster 3:4 beachten (Text mittig). Kein Extra-Thumbnail-Design.
-- [ ] Trailer Y7igZOuxup8 + c1 kDKZyztolkw: Beschreibung ohne „Anzeige | #ad“ → User trägt selbst in YT-Studio ein (gratis). Falls nicht erledigt: nach Daily-Claim per vidIQ (2×5 Credits).
+- [x] (war schon drin, vidIQ-Daten veraltet) Trailer Y7igZOuxup8 + c1 kDKZyztolkw: Beschreibung ohne „Anzeige | #ad“ → User trägt selbst in YT-Studio ein (gratis). Falls nicht erledigt: nach Daily-Claim per vidIQ (2×5 Credits).
+- Hinweis: vidIQ get_videos_by_ids zeigt Beschreibung/Views verzögert – bei Kennzeichnung im Zweifel User-Screenshot prüfen.
