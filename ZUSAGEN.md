@@ -39,3 +39,4 @@
 - [ ] c4 Pärchen-Clip bauen (Material auf 2 Spieler-Gnome prüfen; Variante „date night went wrong 💀“ mit Troll-Szene), Caption „send this to your player 2“
 - [ ] Layout-Variante (c) geblurrte Ränder in Renderer einbauen und bei einem Clip testen; TTS-Test (TikTok-eigene Stimme) bei c4 vorschlagen
 - [ ] GEPARKT (nicht verwerfen, User will später drauf zurück): Kanalname/Bio (Favorit nightshiftfinds) + Stimm-Clips/Wochenbudget-Frage
+- [ ] SPARMODUS bis Mo 21.12 20:00 (Claude-Wochenlimit 73 % am 19.12 21:16, Prognose: Limit vor Reset erreicht). Nur Credits/Uploads/Erinnerungen. c4, r2, große Analyse → nach Mo 20:00. Analyse-Trigger trig_0114THuTtaFa42vaew4ZRUdh (Mo 11:07) ggf. auf Mo 20:30 schieben – User fragen.
