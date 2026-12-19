@@ -24,7 +24,9 @@ def bal(lines, mx=30):
             if best is None or sc<best[0]: best=(sc,a,b)
         out+= [best[1],best[2]]
     return out
+STYLE='tiktok'
 def text_png(lines, path, size=54):
+    if STYLE=='tiktok': return text_png_tt(lines, path)
     lines = bal(lines); ml = max(len(l) for l in lines)
     size = min(size, int(980/(0.6*ml))); gap = int(size*1.28)
     base = Y0 - 34 - (len(lines)-1)*gap    # letzte Zeile endet knapp ueber dem Bild
@@ -61,7 +63,7 @@ def make(name, segs, texts, audio, grade, outdir="out", endcard=None):
     for i,(p,t0,t1,pop) in enumerate(layers):
         args+=["-loop","1","-t",f"{total}","-i",p]
         fc.append(f"[{i+1}:v]format=rgba,fade=in:st={t0}:d=0.14:alpha=1[l{i}]")
-        y=f"'if(lt(t,{t0}+0.18),20*(1-(t-{t0})/0.18),0)'" if pop else "0"
+        y=f"'if(lt(t,{t0}+0.18),20*(1-(t-{t0})/0.18),0)'" if (pop and STYLE!='tiktok') else "0"
         fc.append(f"[{cur}][l{i}]overlay=x=0:y={y}:enable='between(t,{t0},{t1})'[v{i}]"); cur=f"v{i}"
     args+=["-filter_complex",";".join(fc),"-map",f"[{cur}]","-map","0:a","-c:v","libx264","-preset","slow","-crf","16","-c:a","copy","-movflags","+faststart",f"{outdir}/{name}.mp4"]
     subprocess.run(args,check=True)
@@ -71,3 +73,34 @@ def make(name, segs, texts, audio, grade, outdir="out", endcard=None):
     for f in os.listdir(outdir):
         if f.startswith("_t") or f.startswith("_end"): os.remove(os.path.join(outdir,f))
     print(name, round(total,2), marks)
+
+def text_png_tt(lines, path, size=46):
+    """TikTok-'Classic'-Look: DM Sans 600, rein weiss, keine Kontur, Emoji farbig (Pillow)."""
+    from PIL import Image, ImageDraw, ImageFont
+    import unicodedata
+    F=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/dmsans/DMSans[opsz,wght].ttf',size)
+    F.set_variation_by_axes([24,600])
+    EF=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109)
+    def is_emo(ch): return ord(ch)>0x2500 and unicodedata.category(ch) in ('So','Sk')
+    lines = bal(lines, 34); gap = int(size*1.3)
+    img = Image.new('RGBA',(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(img)
+    base = Y0 - 50 - (len(lines)-1)*gap
+    es = int(size*1.05)
+    for i,l in enumerate(lines):
+        runs=[]; cur=""
+        for ch in l:
+            if is_emo(ch):
+                if cur: runs.append(("t",cur)); cur=""
+                runs.append(("e",ch))
+            elif ord(ch)==0xFE0F: continue
+            else: cur+=ch
+        if cur: runs.append(("t",cur))
+        widths=[F.getlength(r) if k=="t" else es for k,r in runs]
+        x=(1080-sum(widths))/2; y=base+i*gap
+        for (k,r),w in zip(runs,widths):
+            if k=="t": d.text((x,y),r,font=F,fill=(255,255,255,255),anchor="ls")
+            else:
+                em=Image.new('RGBA',(136,128),(0,0,0,0)); ImageDraw.Draw(em).text((0,0),r,font=EF,embedded_color=True)
+                em=em.crop(em.getbbox()).resize((es,es),Image.LANCZOS); img.alpha_composite(em,(int(x),int(y-es*0.85)))
+            x+=w
+    img.save(path)

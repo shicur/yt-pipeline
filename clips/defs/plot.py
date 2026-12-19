@@ -13,8 +13,8 @@ go("trollheim_c1_troll_chase", [
   dict(src=B9,a=326.4,d=2.6,hud=True,grade=DN,mark="H"),
   dict(src=B9,a=329.2,d=3.0,hud=True,grade=DN,mark="R"), dict(src=B9,a=341.2,d=3.4,hud=True),
   dict(src=B9,a=348.0,d=3.0,hud=True,mark="E")],
-  [(["this TROLL told me to leave..."],0,"H"), (["...so I HIT him"],"H","R"), (["BIG mistake."],"R","E"), (["...made it home. BARELY."],"E",None)],
-  (B9,317.0), D, endcard=E)
+  [(["this troll told me to leave..."],0,"H"), (["so I hit him.."],"H","R"), (["BIG mistake \U0001F480"],"R","E"), (["NEVER doing that again"],"E",None)],
+  (B9,317.0), D)
 # C2: Blumen pfluecken -> Feen sind nicht freundlich -> Flucht -> sie folgt dir
 go("trollheim_c2_fairies", [
   dict(src=B9,a=494.0,d=3.4,hud=True),
