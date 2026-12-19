@@ -15,3 +15,15 @@ daran erinnern, sobald sie nötig oder sinnvoll werden. Nichts kostenpflichtig o
 - YouTube-Kanal verbunden: UCQrZ61rBSL-lpR9-XhDYOXg (@realclipcurrentclips).
 - Noch offen: TikTok + Instagram über vidiq_social_account_connect verbinden (IG-Reels: Watchtime/Retention).
 - YouTube-Analytics hinken ~1–2 Tage hinterher → nicht am Posttag abfragen.
+
+## Daueranweisung Betreiber (19.12.2026)
+- Selbstständig arbeiten und stetig verbessern: Clips, Accounts (Profil, Bio, Pins, Playlists), Posting-Zeiten.
+- Proaktiv Tools vorschlagen, wenn sie helfen. Kostenpflichtige Tools aussortieren – nur erwähnen, wenn sie wenig kosten (und Preis nennen). Nie ohne OK bezahlen.
+- Eigene Ideen und Vorschläge jederzeit per SendUserMessage schicken – Betreiber hat Benachrichtigungen an.
+- Termine/Posts in seine Erinnerungen-App eintragen, wenn Geräte-Tools verfügbar sind.
+
+## Gratis-Tools auf der Liste
+- **YouTube Studio App** (gratis): Kommentare beantworten, Shorts-Statistik live auf dem Handy.
+- **TikTok Studio** (in TikTok unter Profil → ☰ → TikTok Studio, gratis): Wiedergabedauer, Länder, Follower-Aktivzeiten.
+- **Kampagnen-Discord** (gratis): neue Links, Regeländerungen, Sound-Fragen.
+- **CapCut** (gratis-Basis): nur falls der Betreiber selbst Vorlagen/Effekte nachbauen will.
