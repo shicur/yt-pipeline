@@ -195,3 +195,4 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - Caption = Gesprächsstarter statt Slogan: echte Frage oder Meinung („who's carrying in this duo?“, „be honest, would you have run?“).
 - Vor jedem Clip Check: Könnte dieser Text von 50 anderen Clip-Accounts stammen? Wenn ja → neu schreiben.
 - Ergänzung 19.12 (User): Titel/Texte klingen wie echte Leute posten – nicht überspitzt, keine Emoji-Ketten, keine Dauer-CAPS, kein Clickbait-Geschrei. Maßstab = wie normale erfolgreiche Creator in der Nische schreiben (vorher 2–3 echte Beispiele ansehen). Meist 0–1 Emoji, Caps höchstens ein Wort.
+- Ergänzung 19.12 (User): EIN Emoji als Pointe/Ironie, passend zur Wendung im Video – z. B. 😭 (Wasserfall-Tränen) bei „i just wanted to say hi 😭“, wenn im Clip danach Angriff/Verfolgung kommt. Titel = harmloses Setup + Emoji verrät „es ging schief“, das Video liefert die Auflösung. Emoji muss zum Inhalt passen, nie Deko.
