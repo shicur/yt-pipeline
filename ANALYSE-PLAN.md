@@ -80,5 +80,4 @@ Feste Format-Familien: Story/Chase · Creepy-Encounter · Feature-Werbung („in
 
 ## 7. Material sichern
 
-Footage liegt verschlüsselt in footage/ (AES-256, Schlüssel VOICE_KEY), aufgeteilt in Teile < 50 MB.
-Wiederherstellen: `cat footage/<name>.mp4.enc.part* | openssl enc -d -aes-256-cbc -pbkdf2 -pass pass:$VOICE_KEY > <name>.mp4`
+Footage liegt nur in der Arbeitsumgebung (scratchpad troll/src.mp4, v5/b3.mp4, v5/tl.mp4). Ein Upload ins öffentliche Repo wurde von der Sicherheitsprüfung blockiert – nicht erneut versuchen. Geht die Umgebung verloren, schickt der Betreiber die Dateien erneut (liegen in seiner Galerie).
