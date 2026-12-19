@@ -34,3 +34,8 @@
 | c2 fairies | 0:11 Fee | never trust fairies 😭 |
 | p1 build | 0:17 Baumhaus-Dorf | treehouse village 🌳 |
 | p5 if you like | 0:08 Gleitflug | survival + magic 🔥 |
+
+### Stats 19.12 06:15 (vidIQ, YouTube)
+- Trailer Y7igZOuxup8: 334 Views (User sieht 427), 4 Likes, 1 Kommentar, ~56 VPH
+- c1 kDKZyztolkw: 305 Views in ~3 h, 1 Like, ~102 VPH
+- User-Angaben: IG 115 / 0 · TikTok 80 / 88

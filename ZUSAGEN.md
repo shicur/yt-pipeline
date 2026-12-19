@@ -20,7 +20,8 @@
 ## 19.12 – YouTube-Metadaten (Hashtags mit Logik + Vergleichs-Captions)
 - [x] p4 N73mskaPwS0: Titel „…is so cozy 🍄 #trollheim #cozygames #fantasygame“, Caption „Stardew Valley vibes but you're a gnome…“ (5 Credits)
 - [x] c2 7GTfCzpvjwE: Titel „…fairies are NOT friendly 💀 #trollheim #horrorgames“, Caption „The Forest but the fairies want you dead 😭“ (5 Credits)
-- [ ] p3 WDm8AHKauFc: nach Daily-Claim (09:07) → Beschreibung „Lord of the Rings meets Grounded 🧌 send this to your LOTR friend“ + #trollheim #lordoftherings #trolls #fantasygame #indiegames (vor 21:30 live!)
+- [x] p3 WDm8AHKauFc (erledigt 06:15): nach Daily-Claim (09:07) → Beschreibung „Lord of the Rings meets Grounded 🧌 send this to your LOTR friend“ + #trollheim #lordoftherings #trolls #fantasygame #indiegames (vor 21:30 live!)
 - [x] Erinnerungen p4/p3/c2/p1/p5 aktualisiert: #coopgames raus, Caption-Typ markiert (p4/p3/c2 Vergleich, p1/p5 ohne = Kontrollgruppe)
 - [ ] 09:07: YouTube-Drafts p1/p2/p5 vor dem Einplanen auf #coopgames prüfen und ersetzen
 - [x] (dauerhaft, bestätigt) Ab jetzt: pro Clip Cover-Sekunde + Cover-Text (2–4 Wörter) für TikTok/IG in Erinnerung + POSTS.md schreiben; Insta-Raster 3:4 beachten (Text mittig). Kein Extra-Thumbnail-Design.
+- [ ] Trailer Y7igZOuxup8 + c1 kDKZyztolkw: Beschreibung ohne „Anzeige | #ad“ → User trägt selbst in YT-Studio ein (gratis). Falls nicht erledigt: nach Daily-Claim per vidIQ (2×5 Credits).
