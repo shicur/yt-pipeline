@@ -13,3 +13,4 @@
 - [ ] Erinnern, falls Instagram bis Di nicht verbunden ist → IG für Kampagne pausieren.
 - [ ] Ab 22.12.: Rabatt-Hinweis (20 % bis 21.12.) aus Captions/Kommentaren entfernen.
 - [ ] Dauerauftrag: Bei jeder Sitzung nach neuen nützlichen Tools/Verbindungen suchen (Connector-Verzeichnis, vidIQ-Neuerungen, Gratis-Apps, Content-Rewards/Whop-Anbindung, Instagram-/TikTok-Möglichkeiten). Gratis sofort vorschlagen, günstige mit Preis nennen, teure aussortieren.
+- [ ] BEFEHL Dauerauftrag: Jeden Tag die vidIQ-Gratis-Credits holen (vidiq_daily_credits_claim, 1× pro UTC-Tag). Dafür täglich eine Sitzung per send_later um ca. 09:07 Berlin einplanen (Kette: jede Sitzung plant die nächste) – auch an Tagen ohne Analyse. Nicht melden, außer es gibt etwas Wichtiges.
