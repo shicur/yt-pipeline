@@ -21,3 +21,5 @@
 - [x] p4 N73mskaPwS0: Titel „…is so cozy 🍄 #trollheim #cozygames #fantasygame“, Caption „Stardew Valley vibes but you're a gnome…“ (5 Credits)
 - [x] c2 7GTfCzpvjwE: Titel „…fairies are NOT friendly 💀 #trollheim #horrorgames“, Caption „The Forest but the fairies want you dead 😭“ (5 Credits)
 - [ ] p3 WDm8AHKauFc: nach Daily-Claim (09:07) → Beschreibung „Lord of the Rings meets Grounded 🧌 send this to your LOTR friend“ + #trollheim #lordoftherings #trolls #fantasygame #indiegames (vor 21:30 live!)
+- [x] Erinnerungen p4/p3/c2/p1/p5 aktualisiert: #coopgames raus, Caption-Typ markiert (p4/p3/c2 Vergleich, p1/p5 ohne = Kontrollgruppe)
+- [ ] 09:07: YouTube-Drafts p1/p2/p5 vor dem Einplanen auf #coopgames prüfen und ersetzen
