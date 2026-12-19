@@ -1,0 +1,44 @@
+# Befehle & Arbeitsweise (Stand 19.12.2026, Nacht)
+
+Gesammelte Daueranweisungen des Betreibers. Gilt für Clipping und alles, was danach kommt
+(z. B. Musik-Promotion für den Betreiber oder Elisa). Vor jeder Sitzung lesen, zusammen mit
+ZUSAGEN.md (offene Aufgaben), ANALYSE-PLAN.md, CLIP-REGELN.md, WERKZEUG-MERKLISTE.md.
+
+## Grundhaltung
+1. Selbstständig arbeiten und ständig verbessern: Inhalte, Accounts, Abläufe.
+2. Alles, was ich ankündige („ich werde…“, „ab jetzt…“), ist ein Auftrag → in ZUSAGEN.md, abarbeiten.
+3. Eigene Ideen und Vorschläge jederzeit schicken. Bei Dringendem/Bahnbrechendem sofort melden.
+4. Erklärungen einfach, Schritt für Schritt, präzise (welcher Knopf, welche Zeile).
+5. Ehrlich sagen, wenn etwas nicht geht oder ein Fehler von mir war.
+
+## Geld & Tools
+6. Kein Geld ausgeben ohne OK. Gratis-Tools sofort vorschlagen, günstige mit Preis nennen, teure aussortieren.
+7. Bei jeder Sitzung nach neuen nützlichen Tools/Verbindungen suchen.
+8. vidIQ: täglich Gratis-Credits holen (eigene Sitzung ~09:07), Tageslimit nie überschreiten.
+9. Kein Fake-Engagement (keine eigenen Kommentare/Likes über Zweitaccounts, keine gekauften Follower).
+
+## Inhalte
+10. Inhalte müssen Sinn ergeben: Text passt zum Bild, Mini-Story mit Pointe.
+11. Keine Weiß-Blitze, kein Bildwackeln. Ruhige, längere Szenen, Clips 15–20 s.
+12. Querformat-Material nicht beschneiden (Letterbox), Text klein im TikTok-Classic-Stil über dem Bild.
+13. Werbung für das Produkt machen: Features zeigen (bei Trollheim: Bauen, Open World, Co-op, Trolle).
+14. An viralen Vorbildern orientieren (vidIQ-Outlier), aber nie gleich bauen: bewusst variieren
+    (Layout, Textposition, Textstil, Hook, Länge), je Clip 1–2 Änderungen, Ergebnis messen.
+15. Keine Szene in mehr als 2 Clips, nie zwei ähnliche Clips hintereinander.
+16. Analysen nutzen: Absprungstellen, Wischrate, Länder → Clips anpassen, Gewinner wiederholen.
+
+## Posten & Kampagnen
+17. TikTok postet der Betreiber (Sound, Text, Markeninhalt). YouTube plane ich (immer öffentlich, KI: Nein).
+18. Innerhalb 30 Minuten nach Post bei Content Rewards einreichen – steht in jeder Erinnerung.
+19. Werbung kennzeichnen (TikTok Markeninhalt, IG „Anzeige | #ad“, YouTube Beschreibung/Bezahlte Werbung).
+20. Jeden Post mit Uhrzeit in die Erinnerungen-App + POSTS.md.
+21. Ab ~100–200 IG-Followern: Reels in Story teilen mit Umfrage-Sticker.
+22. Neue Kampagnen mit Checkliste prüfen, bevor wir beitreten; nächste Kampagne rechtzeitig suchen.
+
+## Übertragbar auf Musik (Betreiber / Elisa)
+Dieselbe Maschine funktioniert für Musik-Promotion:
+- Snippets/Clips aus Songs + Visuals bauen (Letterbox oder Vollbild, Text mit Hook-Zeile aus dem Song).
+- Viral-Vorbilder pro Genre über vidIQ-Outlier-Suche finden, Hooks/Formate abgleichen.
+- Posting-Plan + Erinnerungen, YouTube automatisch, TikTok mit eigenem Sound (dort ist der eigene Song der Sound!).
+- Analyse wie hier: welche Songstelle hält die Leute, welche Visuals, welche Zeiten.
+- Musik-Kampagnen auf Content Rewards selbst nutzen (Künstler zahlen Clipper) – Elisa könnte so ihre eigenen Songs pushen.
