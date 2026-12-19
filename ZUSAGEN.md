@@ -41,3 +41,4 @@
 - [ ] GEPARKT (nicht verwerfen, User will später drauf zurück): Kanalname/Bio (Favorit nightshiftfinds) + Stimm-Clips/Wochenbudget-Frage
 - [ ] SPARMODUS bis Mo 21.12 20:00 (Claude-Wochenlimit 73 % am 19.12 21:16, Prognose: Limit vor Reset erreicht). Nur Credits/Uploads/Erinnerungen. c4, r2, große Analyse → nach Mo 20:00. Analyse-Trigger trig_0114THuTtaFa42vaew4ZRUdh auf Mo 21.12 20:30 verschoben (User ok).
 - [ ] Bis Reset: bei Trollheim bleiben. User sammelt Kampagnen selbst (Vorfilter-Checkliste), schickt Top 2–3 ab Mo 21.12 20:00 (je 1–2 Screenshots) → in Analyse prüfen.
+- [ ] DRINGEND Mo 20:30: (1) Engagement-Quote je Clip prüfen (≥0,8 %), (2) Classic-2-Font-Problem für IG/YouTube lösen, (3) Profil-Bios: „clips/fan page“ + Profilbild auf allen 3 Plattformen, (4) IG-Länderanteil prüfen

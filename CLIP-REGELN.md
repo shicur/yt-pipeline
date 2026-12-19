@@ -197,3 +197,13 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - Ergänzung 19.12 (User): Titel/Texte klingen wie echte Leute posten – nicht überspitzt, keine Emoji-Ketten, keine Dauer-CAPS, kein Clickbait-Geschrei. Maßstab = wie normale erfolgreiche Creator in der Nische schreiben (vorher 2–3 echte Beispiele ansehen). Meist 0–1 Emoji, Caps höchstens ein Wort.
 - Ergänzung 19.12 (User): EIN Emoji als Pointe/Ironie, passend zur Wendung im Video – z. B. 😭 (Wasserfall-Tränen) bei „i just wanted to say hi 😭“, wenn im Clip danach Angriff/Verfolgung kommt. Titel = harmloses Setup + Emoji verrät „es ging schief“, das Video liefert die Auflösung. Emoji muss zum Inhalt passen, nie Deko.
 - Ergänzung 19.12 (User): Gezwungene Interaktions-Fragen („would you have run?“, „comment below…“) standardmäßig WEGLASSEN – wirkt anbiedernd. Höchstens selten als Test, geloggt. Stattdessen lockere Sprache wie unter Freunden: „bro“, „nah“, „lowkey“, „ngl“ – sparsam, natürlich.
+
+## 23. Trollheim-Briefing (Screenshots 19.12 22:15) – WICHTIG
+- Länge 8–60 s. Text + Caption Englisch. Text muss zum Clip passen. Echtes Gameplay, „one idea per video“.
+- **Engagement ≥ 0,8 % = (Likes + Kommentare) / Views × 100** – sonst abgelehnt! c1 lag am 19.12 bei ~0,6 % (Kanal gesamt 13 Likes / 2.024). → Pointen/Payoff, die Likes holen; echte Kommentare beantworten (zählen mit); KEIN Fake/Boost.
+- Mind. 2.000 gültige Views pro Clip für Auszahlung ($4 Minimum, YouTube $2).
+- Posts müssen **während der Prüfung öffentlich** bleiben (keine Pflicht darüber hinaus) – trotzdem nicht löschen.
+- Profil: Gaming/Entertainment- oder Trollheim-Seite **mit Profilbild + kurzer Bio „clips/fan page“** → bei Umbenennung beachten!
+- **Keine KI-/Klon-Stimmen**, außer der Videotyp im Guidelines-Doc erlaubt es → Stimm-Idee für Trollheim gestrichen (nur bei anderen Kampagnen prüfen). Spielton gut hörbar.
+- **Alle Texte in TikToks Schrift „Classic 2“**, Position wie in Beispielvideos → unsere eingebrannten Texte (DM Sans) für IG/YouTube sind ein Ablehnungsrisiko! Lösung prüfen (Mo): Texte nur in TikTok setzen und das Video für IG/YouTube aus TikTok sichern, oder Font angleichen.
+- Instagram: ≥40 % Views aus USA/CA/AU/UK + Bildschirmaufnahme der Reel-Statistik ins Instagram-Formular hochladen.
