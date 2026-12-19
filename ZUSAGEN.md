@@ -31,3 +31,4 @@
 - [x] c3: 20.12 21:30, User postet selbst überall; Reminder angelegt
 - [ ] r2 (ProRogueBear) noch nicht geschnitten – nächste Session (Szenen: Vogel ~85 s, Kreatur ~65 s)
 - [ ] BEFEHL 19.12: Morgen 09:07 direkt nach Credit-Claim an c3 erinnern (+ Angebot: YouTube-Upload via vidIQ nach Limit-Reset)
+- [x] c3 YouTube-Entwurf e28904c4 (Rev 4bd3db37) vom User freigegeben („Ja“ 19.12 15:16) → 20.12 09:07 veröffentlichen
