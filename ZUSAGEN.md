@@ -23,3 +23,4 @@
 - [ ] p3 WDm8AHKauFc: nach Daily-Claim (09:07) → Beschreibung „Lord of the Rings meets Grounded 🧌 send this to your LOTR friend“ + #trollheim #lordoftherings #trolls #fantasygame #indiegames (vor 21:30 live!)
 - [x] Erinnerungen p4/p3/c2/p1/p5 aktualisiert: #coopgames raus, Caption-Typ markiert (p4/p3/c2 Vergleich, p1/p5 ohne = Kontrollgruppe)
 - [ ] 09:07: YouTube-Drafts p1/p2/p5 vor dem Einplanen auf #coopgames prüfen und ersetzen
+- [ ] Ab jetzt: pro Clip Cover-Sekunde + Cover-Text (2–4 Wörter) für TikTok/IG in Erinnerung + POSTS.md schreiben; Insta-Raster 3:4 beachten (Text mittig). Kein Extra-Thumbnail-Design.
