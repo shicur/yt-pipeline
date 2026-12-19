@@ -25,3 +25,12 @@
 | p1_build | 20.12. 13:30 | 268fd33d-bffd-4c7f-83c2-5e7d3009c461 | e9723556 |
 | p2_open_world | 20.12. 21:30 | 68601ed8-ac50-4b2d-bb1f-2fee682f4674 | a6be00df |
 | p5_if_you_like | 21.12. 01:30 | 6031c2ef-a3ea-4f00-8915-aea16679dc22 | b2cd927f |
+
+### Cover (ab 19.12)
+| Clip | Cover-Sekunde | Cover-Text |
+|---|---|---|
+| p4 cozy | 0:13 Baumdorf | cozy gnome life 🍄 |
+| p3 lotr | 0:15 Troll-Silhouette | the trolls are real 💀 |
+| c2 fairies | 0:11 Fee | never trust fairies 😭 |
+| p1 build | 0:17 Baumhaus-Dorf | treehouse village 🌳 |
+| p5 if you like | 0:08 Gleitflug | survival + magic 🔥 |

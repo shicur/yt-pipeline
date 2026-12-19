@@ -47,3 +47,5 @@ Dieselbe Maschine funktioniert für Musik-Promotion:
 - Vergleichs-Captions mit bekannten Spielen/Filmen/Genres nutzen (passend zum Clip, nur im Text, nicht als Hashtag).
 
 **Zusatz Vergleichs-Captions (19.12):** Jede Caption-Variante wird geloggt (POSTS.md, Spalte Caption-Typ: Spiel-Vergleich / Film-Vergleich / ohne). Bei der Mo/Mi/Fr-Analyse vergleichen. Kommt ein Typ schlechter an als Clips ohne Vergleich (Views/Watchtime/Kommentare), wird er weggelassen. Nichts davon ist Pflicht – nur behalten, was funktioniert.
+
+**Cover/Titelbild (19.12, bestätigt):** Keine extra designten Thumbnails. Pro Clip: Cover-Sekunde (stärkster Moment, Wichtiges mittig wegen IG-Raster 3:4) + TikTok-Cover-Text 2–4 Wörter, lowercase + 1 Emoji. Steht in jeder Post-Erinnerung (🖼-Zeile) und in POSTS.md.
