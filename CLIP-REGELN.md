@@ -162,5 +162,5 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
   - 17:30–18:20 baut Mini-Haus
   - 18:36–19:10 springt ins Wasser, erfriert („nobody told me it was winter“)
   - 21:16–22:05 will Hallo sagen im Baumhaus → wird angegriffen
-- ProRogueBear (2h13m): Link noch holen; Momente laut Dokument 55:38–56:20, 1:07:15–1:08:00, 1:09:28–1:10:10, 1:20:44–1:21:00, 1:27:20–1:27:36.
+- ProRogueBear (YouTube diBwFqClw7Q, 2h13m), laut Transkript: 55:50–56:30 Wesen greift an (Pilze gepflückt); 1:07:15–1:08:10 Land der Riesen; 1:09:25–1:10:15 Knurren direkt hinter ihm, Kampf im Dunkeln; 1:20:35–1:21:05 Feldführer: Trolle tagsüber friedlich, nachts jagen sie; 1:27:20–1:27:40 kann nicht weglaufen; 37:00–37:20 fast ertrunken; 9:40–10:35 Riesenpilze/riesige Bäume.
 - Weg: Betreiber macht Bildschirmaufnahmen (1080p, quer). YouTube-Download aus Umgebung gesperrt.
