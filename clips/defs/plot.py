@@ -21,5 +21,5 @@ go("trollheim_c2_fairies", [
   dict(src=B9,a=498.0,d=3.4,hud=True,mark="P"),
   dict(src=B9,a=504.6,d=3.2,hud=True,mark="R"),
   dict(src=B9,a=509.8,d=4.2,hud=True,mark="F"), dict(src=B9,a=514.6,d=3.2,hud=True)],
-  [(["just picking FLOWERS in the forest..."],0,"P"), (["...turns out the FAIRIES here","are NOT friendly"],"P","R"), (["so I flew away..."],"R","F"), (["...she FOLLOWED me"],"F",None)],
-  (B9,494.0), D, endcard=E)
+  [(["just picking flowers..."],0,"P"), (["turns out the fairies here are NOT friendly"],"P","R"), (["so I flew away.."],"R","F"), (["she followed me \U0001F480"],"F",None)],
+  (B9,494.0), D)

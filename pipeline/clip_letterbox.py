@@ -34,6 +34,7 @@ def text_png(lines, path, size=54):
     open(path+".svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">{t}</svg>')
     subprocess.run(["rsvg-convert",path+".svg","-o",path],check=True)
 def end_png(name, path):
+    if STYLE=='tiktok': return text_png_tt(["Trollheim: Gnomes \U0001F344 on Steam"], path, below=True)
     y = Y0+FH+120
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">
 <text x="540" y="{y}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="68" fill="#FFFFFF" letter-spacing="1">{html.escape(name)}</text>
@@ -74,7 +75,7 @@ def make(name, segs, texts, audio, grade, outdir="out", endcard=None):
         if f.startswith("_t") or f.startswith("_end"): os.remove(os.path.join(outdir,f))
     print(name, round(total,2), marks)
 
-def text_png_tt(lines, path, size=46):
+def text_png_tt(lines, path, size=46, below=False):
     """TikTok-'Classic'-Look: DM Sans 600, rein weiss, keine Kontur, Emoji farbig (Pillow)."""
     from PIL import Image, ImageDraw, ImageFont
     import unicodedata
@@ -84,7 +85,7 @@ def text_png_tt(lines, path, size=46):
     def is_emo(ch): return ord(ch)>0x2500 and unicodedata.category(ch) in ('So','Sk')
     lines = bal(lines, 34); gap = int(size*1.3)
     img = Image.new('RGBA',(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(img)
-    base = Y0 - 50 - (len(lines)-1)*gap
+    base = (Y0+FH+80) if below else (Y0 - 50 - (len(lines)-1)*gap)
     es = int(size*1.05)
     for i,l in enumerate(lines):
         runs=[]; cur=""
