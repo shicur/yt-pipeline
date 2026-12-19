@@ -55,3 +55,4 @@
 - YouTube veröffentlicht (geplant): p1 20.12 15:30 (Rev 1d44b986), p5 21.12 01:30 (Rev f4c33191), p2 VERSCHOBEN auf 21.12 21:30 (Rev ebcf696d) – c3 nimmt den Slot 20.12 21:30.
 - c3: User postet selbst auf TikTok/IG/YouTube (vidIQ-Limit voll). Reminder EEF905FF… (20.12 21:30). p2 Reminder 0662C985… (21.12 21:30). p1 Reminder → 15:30.
 - YouTube-IDs: p1 ztCauL-K3Vo, p2 gIt01ni1pqU, p5 yMumKo1qbvI (alle completed, privat bis Termin)
+- 19.12 15:20: c3 YouTube-Entwurf → 20.12 22:30 (Rev 93e9e1e6, freigegeben), p2 gIt01ni1pqU → 21.12 22:30 (5 Credits). Reminder c3/p2 auf 22:30.
