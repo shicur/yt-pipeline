@@ -33,3 +33,4 @@ daran erinnern, sobald sie nötig oder sinnvoll werden. Nichts kostenpflichtig o
 - Antworten menschlich, locker, auf den konkreten Kommentar bezogen, keine Floskeln, keine Copy-Paste-Antworten, Englisch (Zielgruppe). Keine falschen Fakten (Preis/Rabatt/Plattform prüfen: Steam, PC, Early Access, Co-op bis 8).
 - vidIQ verlangt Freigabe des exakten Textes → Entwürfe gesammelt per SendUserMessage schicken, Betreiber antwortet „ja“.
 - vidIQ Free: max. 3 YouTube-Uploads pro Tag (Reset 09:00 deutscher Zeit) → max. 3 Shorts pro Tag einplanen.
+- Bei allem Dringenden/Bahnbrechenden sofort per SendUserMessage melden (z. B. Clip geht viral, Clip abgelehnt, Kampagnen-Topf fast leer/Regeländerung, Account-Warnung, Upload fehlgeschlagen, neue lukrative Kampagne).
