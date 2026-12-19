@@ -117,3 +117,10 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - clips/defs/szenen_ledger.jsonl: jede genutzte Quell-Sekunde pro Clip. Regel: Szene max. in 2 Clips, nie in zwei Posts hintereinander.
 - Render v4.1: hqdn3d -> Crop/Lanczos -> Grade -> CAS 0.6 -> Korn 4, x264 slow CRF 15.
 - Posting-Reihenfolge Trollheim (Abstaende!): 8, 7, 3, 9, 6, 4, 2, 5.
+
+## 12. Letterbox-Format (Wunsch 19.12.)
+- Querformat-Material NICHT beschneiden: ganzes Bild 1080x608, schwarz oben/unten, Bild leicht über Mitte.
+- Text klein (≤54 px, Montserrat 800, CAPS gelb) direkt ÜBER dem Bild im Schwarz; End-Karte im Schwarz UNTER dem Bild.
+- Ausnahme: 9-min-B-roll hat Spiel-HUD → nur 20 % Rand-Zoom, damit Hotbar/Tasten verschwinden.
+- 3-min-B-roll (sauber, kein HUD) bevorzugen. Beste Szenen dort: 86–101 Pilze + Troll taucht hinter Gnom auf (99.6–101.5), 104–124 Blatt-Sprung/Gleiten, 130.5–132.5 Troll mit Fackel, 139–148 Dorf, 8–43 Nacht-Wald (Mond).
+- Troll-Silhouette am Horizont: 9-min 413.4–417.5 (Nacht, Mond) – Nutzung ab jetzt nur noch in lb3.

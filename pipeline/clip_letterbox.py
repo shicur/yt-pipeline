@@ -1,0 +1,73 @@
+"""Letterbox-Renderer: ganzes Querformat-Bild, schwarz oben/unten, kleiner Text direkt ueber dem Bild,
+End-Karte im unteren Schwarz. HUD-Material (9-min B-roll) wird nur unten um die Spielleiste beschnitten."""
+import subprocess, os, json, html, re
+from clip_text import words_svg, wrap
+FW, FH = 1080, 608          # Bildgroesse im Hochformat
+Y0 = (1920-FH)//2 - 40      # Bild leicht ueber der Mitte (Platz fuer TikTok-Caption unten)
+def run(*a): subprocess.run(["ffmpeg","-v","error","-y",*a], check=True)
+def seg(src, a, d, out, grade, z=0.0, punch=True, flash=True, speed=1.0, hud=False):
+    pre = f"setpts=PTS/{speed}," if speed != 1 else ""
+    crop = "crop=iw*0.80:ih*0.80:iw*0.10:ih*0.035," if hud else ""
+    s = f"(1+{0.06 if punch else 0}*max(0\\,1-t/0.25)+{z}*t/{d})"
+    vf = (f"{pre}hqdn3d=1.5:1.5:3:3,{crop}scale={FW}:{FH}:flags=lanczos,setsar=1,"
+          f"scale=w='trunc({FW}*{s}/2)*2':h='trunc({FH}*{s}/2)*2':eval=frame:flags=lanczos,crop={FW}:{FH}:(iw-{FW})/2:(ih-{FH})/2,"
+          f"{grade},cas=0.5,fps=30" + (",eq=brightness='0.28*max(0\\,1-t/0.08)':eval=frame" if flash else "") +
+          f",pad=1080:1920:0:{Y0}:black,format=yuv420p")
+    run("-ss",str(a),"-i",src,"-t",str(d*speed),"-an","-vf",vf,"-c:v","libx264","-preset","slow","-crf","15",out)
+def bal(lines, mx=26):
+    out=[]
+    for l in lines:
+        if len(l)<=mx: out.append(l); continue
+        w=l.split(" "); best=None
+        for i in range(1,len(w)):
+            a=" ".join(w[:i]); b=" ".join(w[i:]); sc=max(len(a),len(b))
+            if best is None or sc<best[0]: best=(sc,a,b)
+        out+= [best[1],best[2]]
+    return out
+def text_png(lines, path, size=54):
+    lines = bal(lines); ml = max(len(l) for l in lines)
+    size = min(size, int(980/(0.6*ml))); gap = int(size*1.28)
+    base = Y0 - 34 - (len(lines)-1)*gap    # letzte Zeile endet knapp ueber dem Bild
+    t = "".join(f'<text x="540" y="{base+i*gap}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="{size}" fill="#FFFFFF">{words_svg(l)}</text>' for i,l in enumerate(lines))
+    open(path+".svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">{t}</svg>')
+    subprocess.run(["rsvg-convert",path+".svg","-o",path],check=True)
+def end_png(name, path):
+    y = Y0+FH+120
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">
+<text x="540" y="{y}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="68" fill="#FFFFFF" letter-spacing="1">{html.escape(name)}</text>
+<text x="540" y="{y+62}" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="34" fill="#FFD84A" letter-spacing="6">OUT NOW ON STEAM</text></svg>'''
+    open(path+".svg","w").write(svg); subprocess.run(["rsvg-convert",path+".svg","-o",path],check=True)
+def make(name, segs, texts, audio, grade, outdir="out", endcard=None):
+    os.makedirs(outdir, exist_ok=True); parts=[]; t=0.0; marks={}
+    for k, sg in enumerate(segs):
+        p=f"{outdir}/_{name}_{k}.mp4"
+        seg(sg["src"], sg["a"], sg["d"], p, sg.get("grade",grade), sg.get("z",0), sg.get("punch",True), sg.get("flash",True), sg.get("speed",1), sg.get("hud",False))
+        if "mark" in sg: marks[sg["mark"]] = t
+        parts.append(p); t += sg["d"]
+    total=t
+    lst=f"{outdir}/_{name}.txt"; open(lst,"w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
+    vid=f"{outdir}/_{name}_v.mp4"; run("-f","concat","-safe","0","-i",lst,"-c","copy",vid)
+    asrc, ast = audio
+    base=f"{outdir}/{name}_ohne_text.mp4"
+    run("-i",vid,"-ss",str(ast),"-i",asrc,"-map","0:v","-map","1:a","-t",str(total),"-af","loudnorm=I=-14:TP=-1.5",
+        "-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",base)
+    layers=[]
+    for k,(lines,t0,t1) in enumerate(texts):
+        t0=marks.get(t0,t0); t1=marks.get(t1,t1) if t1 is not None else total
+        p=f"{outdir}/_t{k}.png"; text_png(lines,p); layers.append((p,t0,t1,True))
+    if endcard:
+        p=f"{outdir}/_end.png"; end_png(endcard,p); layers.append((p,total-2.0,total,False))
+    args=["ffmpeg","-v","error","-y","-i",base]; fc=[]; cur="0:v"
+    for i,(p,t0,t1,pop) in enumerate(layers):
+        args+=["-loop","1","-t",f"{total}","-i",p]
+        fc.append(f"[{i+1}:v]format=rgba,fade=in:st={t0}:d=0.14:alpha=1[l{i}]")
+        y=f"'if(lt(t,{t0}+0.18),20*(1-(t-{t0})/0.18),0)'" if pop else "0"
+        fc.append(f"[{cur}][l{i}]overlay=x=0:y={y}:enable='between(t,{t0},{t1})'[v{i}]"); cur=f"v{i}"
+    args+=["-filter_complex",";".join(fc),"-map",f"[{cur}]","-map","0:a","-c:v","libx264","-preset","slow","-crf","16","-c:a","copy","-movflags","+faststart",f"{outdir}/{name}.mp4"]
+    subprocess.run(args,check=True)
+    with open(os.path.join(outdir,'ledger.jsonl'),'a') as L:
+        for sg in segs: L.write(json.dumps(dict(clip=name,src=os.path.basename(sg['src']),a=sg['a'],b=round(sg['a']+sg['d']*sg.get('speed',1),2)))+'\n')
+    for p in parts+[lst,vid]: os.remove(p)
+    for f in os.listdir(outdir):
+        if f.startswith("_t") or f.startswith("_end"): os.remove(os.path.join(outdir,f))
+    print(name, round(total,2), marks)
