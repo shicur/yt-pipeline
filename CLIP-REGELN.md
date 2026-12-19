@@ -147,3 +147,7 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 
 ## 17. Ton (19.12.)
 - Kampagnenmaterial hat Spielmusik eingemischt (nicht trennbar). TikTok: Originalton ~20 %, damit Kampagnen-Sound vorne, Spielsound noch hörbar (Pflicht). SFX-only nur nach OK der Kampagne.
+
+## 18. Footage b70 (19.12.)
+- v5/b70.mp4: 69,6 s, 1080p (schärfer als 9-min 720p). Inhalt = Ausschnitt 9-min ca. 264–334: 0–9 Gnom mit Fackel am Bäumchen, Troll tritt von hinten heran (6–9); 10–51 Nachtwald/goldener Busch (20); 52–61 Troll am Lagerfeuer (= 9-min 316–325); 61–69 Angriff/Flucht.
+- Für Troll-Szenen ab jetzt b70 statt 9-min nehmen (Qualität).
