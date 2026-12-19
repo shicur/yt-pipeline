@@ -144,3 +144,6 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 ## 16. Text-Stil (User-Vorgabe 19.12.)
 - Wie TikTok „Classic“: DM Sans 600, 46 px, rein weiß, keine Kontur, kein Gelb, keine Animation, Emoji farbig. Direkt über dem Bild.
 - Mehrere kurze Texte nacheinander (z. B. c1: „this troll told me to leave…“ / „so I hit him..“ / „BIG mistake 💀“ / „NEVER doing that again“).
+
+## 17. Ton (19.12.)
+- Kampagnenmaterial hat Spielmusik eingemischt (nicht trennbar). TikTok: Originalton ~20 %, damit Kampagnen-Sound vorne, Spielsound noch hörbar (Pflicht). SFX-only nur nach OK der Kampagne.
