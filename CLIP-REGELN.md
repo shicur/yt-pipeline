@@ -133,3 +133,6 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - User-Liebling: cozy co-op Clip (lb4) → Stil beibehalten.
 - Alte Clips (v1–v3, lb1–lb5) verworfen. Aktuelles Set: p1_build, p2_open_world, p3_lotr_trolls, p4_cozy_coop, p5_if_you_like, weeknd_C_one_call_lb.
 - Material: 9-min B-roll (HUD), 3-min B-roll (sauber), Treehouse-Timelapse 4K (sauber, dunkel → gamma 1.55). Baumhaus-Bau: 9-min 160–182 (Leiter am Stamm), 361–366 (Wand-Platzierung, weißer Geist → meiden), 369–377 (Balkon/Innen).
+
+## 14. Fokus (19.12.)
+- GTA/Weeknd-Kampagne pausiert, nur Trollheim. 2 Trollheim-Posts/Tag (Mittag + Abend).
