@@ -25,6 +25,7 @@ ZUSAGEN.md (offene Aufgaben), ANALYSE-PLAN.md, CLIP-REGELN.md, WERKZEUG-MERKLIST
 14. An viralen Vorbildern orientieren (vidIQ-Outlier), aber nie gleich bauen: bewusst variieren
     (Layout, Textposition, Textstil, Hook, Länge), je Clip 1–2 Änderungen, Ergebnis messen.
 15. Keine Szene in mehr als 2 Clips, nie zwei ähnliche Clips hintereinander.
+16a. Hashtags nur mit Logik passend zum Clip-Inhalt (#coopgames nur bei sichtbarem Co-op, Creepy → #horrorgames, Troll → #trolls usw.).
 16. Analysen nutzen: Absprungstellen, Wischrate, Länder → Clips anpassen, Gewinner wiederholen.
 
 ## Posten & Kampagnen
@@ -42,4 +43,3 @@ Dieselbe Maschine funktioniert für Musik-Promotion:
 - Posting-Plan + Erinnerungen, YouTube automatisch, TikTok mit eigenem Sound (dort ist der eigene Song der Sound!).
 - Analyse wie hier: welche Songstelle hält die Leute, welche Visuals, welche Zeiten.
 - Musik-Kampagnen auf Content Rewards selbst nutzen (Künstler zahlen Clipper) – Elisa könnte so ihre eigenen Songs pushen.
-- Hashtags nur mit Logik passend zum Clip-Inhalt (#coopgames nur bei sichtbarem Co-op, Creepy → #horrorgames usw.).
