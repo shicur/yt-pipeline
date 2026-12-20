@@ -70,3 +70,4 @@
 - Test: c3 lädt User selbst in der App hoch, sofort öffentlich (20.12 22:30). c2 (vidIQ, 01:30) als weiterer Datenpunkt. Entscheidung Mo 20:30.
 - 20.12 02:57 (User-Screenshot): c2 (vidIQ) 8 Views nach 1,5 h, p3 9, p4 37 vs. c1 1.468, Trailer 1.257 → 3/3 vidIQ-Uploads tot, 2/2 App-Uploads >1.200. Starker Beleg: Upload-Weg. c3 (App, 22:30) = Bestätigung.
 - 20.12 09:07: Sparmodus-Session: kein Upload, Stats-Blick übersprungen (Zahlen von 02:57 reichen), Kurz-Nachricht gesendet, send_later 21.12 09:07 gesetzt.
+- 20.12 17:26: p1 (App-Upload, nach Copyright-Sperre durch versehentliche Musik gelöscht + neu) nur 2 Views nach ~1,5 h → Upload-Weg-These geschwächt. Neue Hypothese: Kampagnen-Material wird von vielen Clippern genutzt (wenig originell) + erste 2 Uploads hatten Neukanal-Test. c3 (Streamer-Stimme, anderes Material) heute 22:30 = wichtigster Test. Montag: Originalität erhöhen, ggf. zweite Kampagne/anderer Content.
