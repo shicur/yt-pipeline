@@ -33,3 +33,7 @@
 
 ## 19.12 – Namensideen (weg von clipcurrent, Gaming + Podcast + Sonstiges)
 - nightshiftfinds / nightshift.finds (authentisch: User arbeitet Nachtschicht), rewindgoblin, couchgremlin, sidequestsnacks, 3amtabs
+
+## 20.12 – TikTok-Tipp-Check
+- Nützlich: TikTok „Creator Search Insights“ (Suche → View → Content gap/Trending) → zeigt, wonach gesucht wird. Bei Analyse für Trollheim/Gaming-Begriffe nutzen (User macht Screenshot).
+- Mythen: 'like/teile diesen Post + 5 andere', 'Your brand + Branded beide an', '#fyp' → bringt nichts bzw. falsche Kennzeichnung. Nur 'Branded content' an.
