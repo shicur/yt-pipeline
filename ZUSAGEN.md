@@ -43,3 +43,4 @@
 - [ ] Bis Reset: bei Trollheim bleiben. User sammelt Kampagnen selbst (Vorfilter-Checkliste), schickt Top 2–3 ab Mo 21.12 20:00 (je 1–2 Screenshots) → in Analyse prüfen.
 - [ ] DRINGEND Mo 20:30: (1) Engagement-Quote je Clip prüfen (≥0,8 %), (2) Classic-2-Font-Problem für IG/YouTube lösen, (3) Profil-Bios: „clips/fan page“ + Profilbild auf allen 3 Plattformen, (4) IG-Länderanteil prüfen
 - [x] 19.12 22:46: YouTube CutSignal – Berechtigung für Funktionen (mittlere + erweiterte) aktiviert vom User.
+- [x] 20.12 02:58: User hat vidIQ-Versionen p1/p5/p2 in Studio gelöscht (bestätigt „Ja“). YouTube ab jetzt manuell.
