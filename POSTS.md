@@ -68,3 +68,4 @@
 - p3 (vidIQ, geplant, live 22:30): 7 Views nach ~3 h. p4 (vidIQ): 30 nach ~11 h. c1 (App, sofort): 1.438 Views, 12 Likes → Engagement 0,83 % (knapp über 0,8!).
 - Hypothese: vidIQ-Uploads (API, privat + geplant, 6 Uploads in ~12 h auf 2 Tage altem Kanal) bekommen keinen Test-Schub im Shorts-Feed. Alternative: wiederverwendetes Kampagnen-Material.
 - Test: c3 lädt User selbst in der App hoch, sofort öffentlich (20.12 22:30). c2 (vidIQ, 01:30) als weiterer Datenpunkt. Entscheidung Mo 20:30.
+- 20.12 02:57 (User-Screenshot): c2 (vidIQ) 8 Views nach 1,5 h, p3 9, p4 37 vs. c1 1.468, Trailer 1.257 → 3/3 vidIQ-Uploads tot, 2/2 App-Uploads >1.200. Starker Beleg: Upload-Weg. c3 (App, 22:30) = Bestätigung.
