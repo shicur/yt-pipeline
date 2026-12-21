@@ -44,4 +44,4 @@
 - [ ] DRINGEND Mo 20:30: (1) Engagement-Quote je Clip prüfen (≥0,8 %), (2) Classic-2-Font-Problem für IG/YouTube lösen, (3) Profil-Bios: „clips/fan page“ + Profilbild auf allen 3 Plattformen, (4) IG-Länderanteil prüfen
 - [x] 19.12 22:46: YouTube CutSignal – Berechtigung für Funktionen (mittlere + erweiterte) aktiviert vom User.
 - [x] 20.12 02:58: User hat vidIQ-Versionen p1/p5/p2 in Studio gelöscht (bestätigt „Ja“). YouTube ab jetzt manuell.
-- 21.12 23:46: Neuer Name gewählt (Richtung B „Stimmungs-Wort“): Anzeigename „sleepy moss 🍄“, Handle @sleepymoss (Ausweich: @sleepy.moss, @thesleepymoss). Überall gleich: TikTok, Instagram, YouTube (Kanalname + Handle). Bio bleibt mit „clips/fan page“. Profilbild = Ringgeist mit Katzen (lila), TikTok/YT-Banner = Burg.
+- 21.12 23:46: Neuer Name gewählt (Richtung B „Stimmungs-Wort“): Anzeigename „sleepy moss 🍄“, Handle FINAL @thesleepymoss (TikTok gesetzt 21.12 23:49); Anzeigename mit Nerd-Faktor offen (Ideen: lord of the moss, nazgûl on nightshift). Überall gleich: TikTok, Instagram, YouTube (Kanalname + Handle). Bio bleibt mit „clips/fan page“. Profilbild = Ringgeist mit Katzen (lila), TikTok/YT-Banner = Burg.
