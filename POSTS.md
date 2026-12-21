@@ -74,3 +74,4 @@
 - 20.12 23:04 IG-Stand: Trailer 120, c1-Reel 1 (war aus TikTok gespeichert → Wasserzeichen-Drosselung, laut User), p4 124, p3 158, p1 132. Regel: für IG nie TikTok-Downloads, immer eigene Datei.
 - 21.12 09:07 (vidIQ channel_videos): c3 fKU4YZp0WSo (App-Upload, sofort) 4 Views nach ~10 h · p1 WFW2uGaWIRM (App) 10 · c2 13 · p3 21 · p4 43 · c1 1.514 (12 Likes) · Trailer 1.262 (8 Likes, 1 Kommentar).
 - ERGEBNIS A/B: App-Upload NICHT besser → Upload-Weg ist NICHT die Ursache. YouTube verteilt seit dem 19.12 nachmittags praktisch keinen neuen Short mehr (Kanal-weit). TikTok/IG stabil ~90–150. → Analyse Mo 20:30: Ursache Kanal-Ebene (Wiederverwendung/Originalität, schwaches Engagement der ersten Clips, Copyright-Sperre p1?) – Format-Wechsel (Vollbild + großer Text) testen, Fokus TikTok/IG.
+- 21.12 Analyse: TikTok 84–105 Views/Clip (Engagement 1–10 %), IG 120–158, YouTube neue Shorts 4–43. c4 „roommates“ (Vollbild-Test, b70 0.3–9 + 52–61) gebaut.
