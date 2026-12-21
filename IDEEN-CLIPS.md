@@ -37,3 +37,7 @@
 ## 20.12 – TikTok-Tipp-Check
 - Nützlich: TikTok „Creator Search Insights“ (Suche → View → Content gap/Trending) → zeigt, wonach gesucht wird. Bei Analyse für Trollheim/Gaming-Begriffe nutzen (User macht Screenshot).
 - Mythen: 'like/teile diesen Post + 5 andere', 'Your brand + Branded beide an', '#fyp' → bringt nichts bzw. falsche Kennzeichnung. Nur 'Branded content' an.
+
+## 21.12 21:22 – Strategie-Gespräch (User, vor letzter Nachtschicht)
+User-Punkte: Angst vor Shadowban (YT), Interaktion/echte Follower wichtiger als Views, Bot-Follower auf TikTok, Accounts wirken wie Bot/Promo (Name, „Anzeige“), evtl. Trollheim pausieren + neue Gaming-Kampagne, evtl. eigener Account ohne Kampagnen (KI-Dark-Fantasy), Elisas Format: 4-s-Handyvideo + relatable Text, der Kommentare auslöst.
+Mein Vorschlag (zur Entscheidung): EIN Account, menschlicher Name + echtes Profilbild; Mischung ~70 % eigene relatable Gaming-Posts (Elisa-Format mit Gameplay, ohne Werbung) + ~30 % Kampagnen-Clips (1 neue Kampagne mit Streamer-/großem Spiel). Trollheim-Clips bleiben online, keine neuen. KI-Dark-Fantasy vorerst nein (Kosten, Sättigung, Plattform-Regeln zu „inauthentischem“ Massen-Content, Kampagnen verbieten KI-Stimmen).
