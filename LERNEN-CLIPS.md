@@ -18,3 +18,12 @@
 - Instagram: 120–158 je Reel (Wasserzeichen-Reel 1).
 - Konkurrenz Trollheim_clip: Vollbild + großer Text + konkreter POV-Hook, Median ~500.
 - Entscheidungen: (1) Neues Format testen: Vollbild 9:16 + großer Text (c4). (2) Erste Sekunde = Troll/Konflikt im Bild. (3) TikTok/IG Hauptkanäle, YouTube weiter mitlaufen lassen (selbst hochladen), aber nicht optimieren, bis neues Format wirkt. (4) Mehr Posts erst nach User-OK (3–4/Tag).
+
+## 22.12 – Video „a no bs guide to clipping for beginners“ (Oli, 70k Views, via TheGameGlitch)
+1. Nische wählen und DABEI BLEIBEN (nicht nach 1 Woche wechseln; ein Account = ein Thema, wie ein Buch). Mehrere Accounts für mehrere Nischen ok.
+2. Kampagnen prüfen: Mindestauszahlung vs. CPM, Budget wird nachgefüllt?, seriös? (Scams lehnen Auszahlung ab).
+3. Wenig Views am Anfang = normal; Account „aufwärmen“; Content-System durchziehen, sonst keine Daten. Eigener Edit-Stil (er: weiche Untertitel, Schrift mittig, dunkler Hintergrund). Keine fremden Clips re-uploaden (wird als unoriginal geflaggt). Keine KI-geschnittenen Clips (Opus etc.).
+4. Konstanz + Qualität: täglich 2–5 Posts, verteilt, nicht 5 auf einmal und dann Pause. Erster „Viral“ kann 10k sein.
+5. Analytics: letzte ~20 Clips, beste vs. schlechteste nach Watchtime/Retention vergleichen, Hooks auswerten. Vor dem Posten: Clip ansehen wie ein Scroller („würde ich wegwischen?“), sonst neu schneiden.
+6. Echtes Geld später: eigene Kunden (Retainer + CPM).
+→ Für uns: Fantasy-/Gaming-Nische festlegen und halten (passt zu lord of the moss), täglich posten, eigener Look, Analyse-Rhythmus beibehalten.
