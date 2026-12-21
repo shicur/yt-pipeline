@@ -45,3 +45,4 @@
 - [x] 19.12 22:46: YouTube CutSignal – Berechtigung für Funktionen (mittlere + erweiterte) aktiviert vom User.
 - [x] 20.12 02:58: User hat vidIQ-Versionen p1/p5/p2 in Studio gelöscht (bestätigt „Ja“). YouTube ab jetzt manuell.
 - 21.12 23:46: Neuer Name gewählt (Richtung B „Stimmungs-Wort“): Anzeigename „sleepy moss 🍄“, Handle FINAL @thesleepymoss (TikTok gesetzt 21.12 23:49); Anzeigename mit Nerd-Faktor offen (Ideen: lord of the moss, nazgûl on nightshift). Überall gleich: TikTok, Instagram, YouTube (Kanalname + Handle). Bio bleibt mit „clips/fan page“. Profilbild = Ringgeist mit Katzen (lila), TikTok/YT-Banner = Burg.
+- [ ] Anzeigename „lord of the moss“ (gewählt 21.12 23:51) – TikTok erst nach 7-Tage-Sperre; Erinnerung 28.12 12:00. Insta/YouTube gleich mitziehen.
