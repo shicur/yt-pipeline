@@ -208,3 +208,4 @@ https://www.hookmafia.io/blog/hypnotic-loop-gameplay-tiktoks-how-to-film-them-in
 - **Alle Texte in TikToks Schrift „Classic 2“**, Position wie in Beispielvideos → unsere eingebrannten Texte (DM Sans) für IG/YouTube sind ein Ablehnungsrisiko! Lösung prüfen (Mo): Texte nur in TikTok setzen und das Video für IG/YouTube aus TikTok sichern, oder Font angleichen.
 - Instagram: ≥40 % Views aus USA/CA/AU/UK + Bildschirmaufnahme der Reel-Statistik ins Instagram-Formular hochladen.
 - Instagram: NIE aus TikTok gespeicherte Videos (Wasserzeichen) posten – c1-Reel bekam dadurch 1 View. Immer die eigene Datei mit Text.
+- KORREKTUR 21.12: Im Trollheim-Briefing (Screenshots 19.12 22:15) steht KEINE Pflicht für Kampagnen-Sounds – weder unter „Requirements“ noch unter „What gets your video rejected“. Pflicht ist nur: „Keep the game sounds easy to hear.“ → Kampagnen-Sounds sind Vorschläge. Originalton 100 % ist erlaubt; Vorschlags-Sound höchstens leise darunter.
