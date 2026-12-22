@@ -38,3 +38,9 @@
 - Messen bei der Analyse am Mittwoch: Promote-Übersicht (Aufrufe, Kosten pro 1.000, Profilaufrufe, neue Follower, Kosten pro Follower), Traffic-Quelle bezahlt vs. organisch, Wischrate, Likes/Kommentare/Shares der organischen Zuschauer.
 - Vergleich: nächste Slideshow OHNE Boost → zeigt, ob der Boost organisch nachgewirkt hat.
 - Ausgaben-Log: 5 € (22.12., TikTok Promote).
+
+## 22.12. 16:57 – Ergebnis Promote-Test (5 €, Ziel Likes/Kommentare)
+- Vel-Oran-Slideshow nach 13 Std.: 867 Aufrufe, davon +707 durch Promote → ca. 160 organisch (Trollheim-Clips davor: ~85–100). 90 Likes, 11 Kommentare, 3 Speicherungen. Follower 15 (ca. +1).
+- Kosten: ~7 € pro 1.000 Aufrufe, ~5 € pro neuem Follower. Promote auf „Likes/Kommentare“ kauft Interaktion von breitem, nicht passendem Publikum (z. B. Sticker-Kommentare), bringt kaum Follower.
+- Lehre: Boost auf Engagement lohnt sich für Wachstum nicht. Organisch lief die Slideshow ca. 1,6× besser als die Gaming-Clips → Format weiter testen, nächste Slideshow ohne Boost als Vergleich.
+- Trollheim_clip (22.12. 08:27): Kampagne genehmigt nur ca. 12 Clips pro Tag → Auszahlung kann Wochen dauern.
