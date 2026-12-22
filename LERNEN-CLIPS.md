@@ -27,3 +27,8 @@
 5. Analytics: letzte ~20 Clips, beste vs. schlechteste nach Watchtime/Retention vergleichen, Hooks auswerten. Vor dem Posten: Clip ansehen wie ein Scroller („würde ich wegwischen?“), sonst neu schneiden.
 6. Echtes Geld später: eigene Kunden (Retainer + CPM).
 → Für uns: Fantasy-/Gaming-Nische festlegen und halten (passt zu lord of the moss), täglich posten, eigener Look, Analyse-Rhythmus beibehalten.
+
+## 22.12. Slideshow „Vel Oran“ (Dark Fantasy, Format für den neuen Account)
+- Story-Format: „Imagine your bro talked you into …“ → jede Folie endet mit „..“, die letzte mit Pointe. Serifenschrift Crimson Text 54 px, cremeweiß, weicher Schatten, Position je nach Bild (Standard 25 %, nach oben ausweichen, wenn Köpfe/Hände im Weg sind).
+- Bilder per vidIQ image_generate (GPT Image 2.6, 12 Credits pro Bild, 7 Bilder = 84) deutlich stimmiger als die ChatGPT-App: gleiche Figuren, keine Clipping-Fehler. Figurenbeschreibung in jedem Prompt wiederholen (Black Knight / Green Knight).
+- Bild-URLs (S3) sind aus dem Container gesperrt → Nutzer speichert die Bilder aus der Karte und schickt sie, dann pipeline/slide_look.py + Text.
