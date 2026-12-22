@@ -32,3 +32,9 @@
 - Story-Format: „Imagine your bro talked you into …“ → jede Folie endet mit „..“, die letzte mit Pointe. Serifenschrift Crimson Text 54 px, cremeweiß, weicher Schatten, Position je nach Bild (Standard 25 %, nach oben ausweichen, wenn Köpfe/Hände im Weg sind).
 - Bilder per vidIQ image_generate (GPT Image 2.6, 12 Credits pro Bild, 7 Bilder = 84) deutlich stimmiger als die ChatGPT-App: gleiche Figuren, keine Clipping-Fehler. Figurenbeschreibung in jedem Prompt wiederholen (Black Knight / Green Knight).
 - Bild-URLs (S3) sind aus dem Container gesperrt → Nutzer speichert die Bilder aus der Karte und schickt sie, dann pipeline/slide_look.py + Text.
+
+## 22.12. 03:37 – Lern-Test: TikTok Promote (5 €) auf Vel-Oran-Slideshow
+- Nutzer hat bewusst 5 € für einen Boost ausgegeben, um zu lernen, ob es funktioniert (eigene Entscheidung, Lernen für künftige Projekte; Trollheim ist ihm nicht mehr wichtig).
+- Messen bei der Analyse am Mittwoch: Promote-Übersicht (Aufrufe, Kosten pro 1.000, Profilaufrufe, neue Follower, Kosten pro Follower), Traffic-Quelle bezahlt vs. organisch, Wischrate, Likes/Kommentare/Shares der organischen Zuschauer.
+- Vergleich: nächste Slideshow OHNE Boost → zeigt, ob der Boost organisch nachgewirkt hat.
+- Ausgaben-Log: 5 € (22.12., TikTok Promote).
