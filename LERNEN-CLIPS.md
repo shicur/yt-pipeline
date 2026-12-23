@@ -44,3 +44,9 @@
 - Kosten: ~7 € pro 1.000 Aufrufe, ~5 € pro neuem Follower. Promote auf „Likes/Kommentare“ kauft Interaktion von breitem, nicht passendem Publikum (z. B. Sticker-Kommentare), bringt kaum Follower.
 - Lehre: Boost auf Engagement lohnt sich für Wachstum nicht. Organisch lief die Slideshow ca. 1,6× besser als die Gaming-Clips → Format weiter testen, nächste Slideshow ohne Boost als Vergleich.
 - Trollheim_clip (22.12. 08:27): Kampagne genehmigt nur ca. 12 Clips pro Tag → Auszahlung kann Wochen dauern.
+
+## 23.12. Analyse (TikTok, 5 Credits)
+- Vel-Oran-Slideshow: 868 Aufrufe / 90 Likes / 11 Komm. – seit Boost-Ende praktisch stehen geblieben (+1 in ~18 Std.). Organisch ~160.
+- c4 Vollbild „this is MY place.“: 90 Aufrufe, 7 Likes (7,8 %) – nicht besser als Letterbox (87–110). Format egal, alle Gaming-Clips enden bei ~100 = TikToks erster Testpool, keiner bricht aus.
+- Entscheidung (Nutzer 22.12): Trollheim beendet, keine neuen Clips. Fokus: Dark-Fantasy-Slideshows (#sellswordtales). Nächste ohne Boost, Bilder per ChatGPT (kostenlos) mit Referenzbild für die Ritter.
+- Abo-Regel: 0 € Einnahmen → kein Upgrade.
