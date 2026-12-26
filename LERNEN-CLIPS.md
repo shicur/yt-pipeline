@@ -50,3 +50,7 @@
 - c4 Vollbild „this is MY place.“: 90 Aufrufe, 7 Likes (7,8 %) – nicht besser als Letterbox (87–110). Format egal, alle Gaming-Clips enden bei ~100 = TikToks erster Testpool, keiner bricht aus.
 - Entscheidung (Nutzer 22.12): Trollheim beendet, keine neuen Clips. Fokus: Dark-Fantasy-Slideshows (#sellswordtales). Nächste ohne Boost, Bilder per ChatGPT (kostenlos) mit Referenzbild für die Ritter.
 - Abo-Regel: 0 € Einnahmen → kein Upgrade.
+
+## 26.12. Analyse (5 Credits)
+- Slideshow #2 „Midnight Tavern“ noch nicht gepostet (Weihnachten). Vel Oran 870 Aufrufe (+2 seit 23.12), steht. Kein neuer Post seit 22.12.
+- Abo-Regel: 0 € → kein Upgrade. Nächste Analyse Mi 30.12 11:07.
