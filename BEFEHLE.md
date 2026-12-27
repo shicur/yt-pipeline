@@ -65,3 +65,7 @@ Dieselbe Maschine funktioniert für Musik-Promotion:
 **YouTube ab 20.12 selbst hochladen (Test, User ok 01:17) – Ergebnis 21.12: kein Unterschied zu vidIQ, Entscheidung in Analyse:** p1/p5/p2 vidIQ-Versionen löscht der User in Studio; er lädt YouTube zur Postzeit selbst in der App hoch, sofort öffentlich. Titel im neuen Stil (natürlich, Ironie-Emoji, keine Hashtags im Titel), Hashtags in die Beschreibung. Regel „tagesbasierte vidIQ-Uploads“ ruht, bis der Test ausgewertet ist (Mo 20:30).
 
 **Still-Modus (21.12 23:10, Befehl):** User nicht zuspammen. Tägliche 09:07-Session läuft still (nur Credits + Notizen); Nachrichten/Erinnerungen nur bei echten Terminen (Analyse, Posts) oder Dringendem. Trollheim: keine neuen Clips, alte bleiben online. Offene Trollheim-Post-Erinnerungen abgehakt; eine Erinnerung Mi 23.12 11:00 „neue Richtung festlegen“.
+
+## 27.12. 04:04 – Clipping gestoppt
+- Nutzer hat das ganze Clipping-Projekt vorerst gestoppt. Keine Analysen, keine Stats, keine Clips, keine Uploads, keine Nachrichten.
+- Einzige tägliche Aufgabe: vidIQ-Daily-Credits abholen (send_later-Kette 09:07, nur claim).
